@@ -809,7 +809,7 @@ th{position:sticky;top:0;background:var(--g);border-bottom:2px solid #808080;fon
       </div>
       <div id="fe-net" class="trp" hidden></div>
       <canvas id="fe" width="320" height="180" aria-label="Pixel Duel"></canvas>
-      <p class="note" style="padding:0 8px"><b>A / D</b> move · <b>W</b> jump · <b>S</b> duck · <b>← / →</b> face left or right · <b>↑ / ↓</b> weapon height (high, middle, low) · <b>Space</b> throw your sword or shoot · <b>E</b> shield (front only, 1.5 s). Everyone has 3 armor; a hit takes one, a pit takes all. Same height = parry. Thrown swords bounce off blades and shields, then walk over yours to pick it up. Spears can't be thrown. Pick <b>Gun</b> and both players get guns: slow shots, and a bullet that hits the other gun at its height bounces back. First to 5. Tick <b>Endless</b> for an auto-scrolling level that keeps building new ground; fall behind the left edge and you're out. Make your own arenas in <b>Map editor</b>. Click the game first so it gets the keyboard.</p>
+      <p class="note" style="padding:0 8px"><b>A / D</b> move · <b>W</b> jump · <b>S</b> duck · <b>← / →</b> face left or right · <b>↑ / ↓</b> weapon height (high, middle, low) · <b>Space</b> throw your sword or shoot · <b>E</b> shield (front only, 1.5 s) · <b>Q</b> hit your vape: a smoke cloud that slows enemies (7 s cooldown) · threw your sword? you can still punch (short range). Everyone has 3 armor; a hit takes one, a pit takes all. Same height = parry. Thrown swords bounce off blades and shields, then walk over yours to pick it up. Spears can't be thrown. Pick <b>Gun</b> and both players get guns: slow shots, and a bullet that hits the other gun at its height bounces back. First to 5. Tick <b>Endless</b> for an auto-scrolling level that keeps building new ground; fall behind the left edge and you're out. Make your own arenas in <b>Map editor</b>. Click the game first so it gets the keyboard.</p>
     </div>
     <div id="fe-nopc" hidden><p class="note" style="padding:12px">Pixel Duel needs a keyboard. Play it on a PC.</p></div>
   </div>
@@ -3333,7 +3333,7 @@ $('tr-ctl').hidden=EDIT;
   function teamOf(i,n){return dm==='ctf'||dm==='brawl'&&fsize==='2v2'?i%2:i}
   let camX=0,endless=false,eseed=1,genTo=W,scrollT=0,base=MAPS[0];
   let map=MAPS[0],bg=null,P=[],phase='menu',phT=0,score=[0,0],banner='',mode='cpu',sparks=[],blood=[],winner=-1,cpuLvl=1,proj=[],items=[],respawn=[],pid=0;
-  const keys={l:0,r:0,j:0,d:0,e:0,fire:0,fl:0,fr:0},pressed=new Set();
+  const keys={l:0,r:0,j:0,d:0,e:0,q:0,fire:0,fl:0,fr:0},pressed=new Set();let smoke=[];
 
   function drawBG(){const b=document.createElement('canvas');b.width=W;b.height=H;const g=b.getContext('2d');
     const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,map.sky[0]);gr.addColorStop(1,map.sky[1]);g.fillStyle=gr;g.fillRect(0,0,W,H);
@@ -3369,20 +3369,24 @@ $('tr-ctl').hidden=EDIT;
     hp:HP,inv:0,armed:1,sh:0,shT:0,shCd:0,fireCd:0,lastFire:0}}
   const bodyH=f=>f.du?9:14;
   const hit=f=>({x0:f.x-3,x1:f.x+3,y0:f.y-bodyH(f),y1:f.y});
-  function blade(f){const hy=f.du?[f.y-7,f.y-5,f.y-2][f.st]:[f.y-11,f.y-8,f.y-4][f.st],hx=f.x+f.face*3;return {hx,hy,tx:hx+f.face*WPN[f.wpn].reach,ty:hy}}
-  const isBlade=f=>f.armed&&f.wpn!=='gun';
+  const fist=f=>!f.armed&&f.wpn==='sword';                      // sword thrown away: you can still punch (shorter reach)
+  function blade(f){const hy=f.du?[f.y-7,f.y-5,f.y-2][f.st]:[f.y-11,f.y-8,f.y-4][f.st],hx=f.x+f.face*3;return {hx,hy,tx:hx+f.face*(fist(f)?6:WPN[f.wpn].reach),ty:hy}}
+  const isBlade=f=>f.armed&&f.wpn!=='gun'||fist(f);
   function stance(f,d){if(f.cool>0||f.dead)return;const n=Math.max(0,Math.min(2,f.st+d));if(n!==f.st){f.st=n;f.cool=WPN[f.wpn].cool;if(f.me)beep(700+120*(2-n),0,.02,'square')}}
   function move(f,k,dt){
     if(f.dead){f.vy+=520*dt;f.y+=f.vy*dt;f.x+=f.vx*dt;f.vx*=.9;landing(f,f.y-f.vy*dt);return}
     f.cool=Math.max(0,f.cool-dt);f.inv=Math.max(0,f.inv-dt);f.fireCd=Math.max(0,f.fireCd-dt);f.shCd=Math.max(0,f.shCd-dt);
     if(k.fl)f.face=-1;if(k.fr)f.face=1;                                  // ← / → turn you around
+    f.vCd=Math.max(0,(f.vCd||0)-dt);if(f.vT>0){f.vT-=dt;if(f.vT<=.4&&!f.puff){f.puff=1;const cl={x:f.x+f.face*16,y:f.y-9,r:24,t:4.5,team:f.team};smoke.push(cl);if(mode==='online'&&f.me)net.send('smk',{x:Math.round(cl.x),y:Math.round(cl.y),t:f.team});if(f.me||mode!=='online')beep(200,0,.25,'triangle')}}
+    if(k.q&&!f.vCd&&!f.dead){f.vT=1.2;f.vCd=7;f.puff=0}
+    const smoked=smoke.some(cl=>cl.team!==f.team&&Math.abs(cl.x-f.x)<cl.r&&f.y>cl.y-cl.r&&f.y-10<cl.y+cl.r);f.slow=smoked;
     if(k.e&&!f.shCd){f.sh=1;f.shT+=dt;if(f.shT>1.5){f.sh=0;f.shT=0;f.shCd=1.5}}            // shield: up to 1.5 s, then recharge
     else{if(f.sh)f.shCd=.4;f.sh=0;f.shT=0}
     if(k.fire&&!f.lastFire)fire(f);f.lastFire=k.fire;
     f.du=k.d&&f.ground?1:0;
-    f.geekT=Math.max(0,(f.geekT||0)-dt);const sp=WPN[f.wpn].speed*(f.du?0:1)*(f.sh?.4:1)*(f.geekT>0?1.45:1)*advV(map,'spd','duel');
+    f.geekT=Math.max(0,(f.geekT||0)-dt);const sp=WPN[f.wpn].speed*(f.du?0:1)*(f.sh?.4:1)*(f.geekT>0?1.45:1)*advV(map,'spd','duel')*(f.slow?.45:1);
     if(f.stun>0){f.stun-=dt;f.vx*=.9}else f.vx=(k.r-k.l)*sp;
-    if(k.j&&f.ground&&!f.du&&f.stun<=0){f.vy=(f.geekT>0?-228:-195)*advV(map,'jump','duel');f.ground=false;if(f.me)beep(500,0,.04,'triangle')}
+    if(k.j&&f.ground&&!f.du&&f.stun<=0){f.vy=(f.geekT>0?-228:-195)*advV(map,'jump','duel')*(f.slow?.75:1);f.ground=false;if(f.me)beep(500,0,.04,'triangle')}
     f.vy=Math.min(f.vy+520*advV(map,'grav','duel')*dt,400);
     const oy=f.y;f.x+=f.vx*dt;
     map.solid.forEach(([bx,by,bw,bh])=>{if(f.y>by+1&&f.y-bodyH(f)<by+bh){if(f.x+3>bx&&f.x-3<bx+bw){f.x=f.x<bx+bw/2?bx-3:bx+bw+3}}});
@@ -3480,6 +3484,7 @@ $('tr-ctl').hidden=EDIT;
     const ob=objX(f),carrying=dm==='ctf'&&flags&&flags[1-f.team].by===f.i,busy=!carrying&&!o.dead&&Math.abs(o.x-f.x)<(dm==='ctf'?26:44)&&Math.abs(o.y-f.y)<24;
     if(ob!=null&&!busy){const d=Math.sign(ob-f.x),K=ai.k;K.l=d<0?1:0;K.r=d>0?1:0;if(d)d>0?(K.fr=f.face<0?1:0):(K.fl=f.face>0?1:0);if(f.ground&&(dm==='lava'&&Math.abs(ob-f.x)<22||groundY(f.x+d*8,f.y-2)>f.y+20||Math.random()<.02))K.j=1}
     if(dm==='lava'&&f.ground&&f.y>lavaY-30)ai.k.j=1;
+    if(!o.dead&&Math.abs(o.x-f.x)<40&&Math.abs(o.y-f.y)<20&&!f.vCd&&Math.random()<dt*[.15,.35,.6][cpuLvl])ai.k.q=1;else ai.k.q=0;
     const k=Object.assign({},ai.k);ai.k.fl=ai.k.fr=0;return k}
 
   /* ---- rounds ---- */
@@ -3491,7 +3496,7 @@ $('tr-ctl').hidden=EDIT;
     else{const gun=w0==='gun',n=localN();P=[fighter(0,w0,DCOL[0],(typeof cName==='function'?cName():'You').slice(0,10),teamOf(0,n))];
       for(let i=1;i<n;i++)P.push(fighter(i,gun?'gun':['sword','spear'][Math.random()*2|0],DCOL[i%4],n>2?'CPU '+i:'CPU',teamOf(i,n)));P[0].me=1}
     if(dm==='ctf'){const me=P.find(f=>f.me);camX=Math.max(0,Math.min(ctfW-W,(me?me.x:0)-W/2))}
-    proj=[];items=[];vapes=[];vT=6;respawn=[];sparks=[];blood=[];phase='ready';phT=1.1;banner=dm==='ctf'?'CAPTURE THE FLAG!':dm==='lava'?'THE LAVA IS RISING!':P.length>2?'BRAWL!':'EN GARDE!';beep(440,0,.08);beep(660,.12,.08)}
+    proj=[];items=[];vapes=[];vT=6;smoke=[];respawn=[];sparks=[];blood=[];phase='ready';phT=1.1;banner=dm==='ctf'?'CAPTURE THE FLAG!':dm==='lava'?'THE LAVA IS RISING!':P.length>2?'BRAWL!':'EN GARDE!';beep(440,0,.08);beep(660,.12,.08)}
   function killed(v,how){
     if(phase!=='fight'&&phase!=='ready')return;const f=P[v];if(f.dead)return;f.dead=1;f.hp=0;f.vy=-120;f.vx=-f.face*60;
     for(let k=0;k<14;k++)blood.push([f.x,f.y-8,(Math.random()-.5)*90,-Math.random()*120,1]);beep(180,0,.15,'sawtooth');beep(90,.1,.2,'square');
@@ -3570,6 +3575,8 @@ $('tr-ctl').hidden=EDIT;
       if(f.wpn==='sword'){c.fillStyle='#ffe259';c.fillRect(B.hx+(F>0?1:-2),B.hy-2,1,4);c.fillStyle='#dfe8ff';c.fillRect(Math.min(B.hx+F*2,B.tx),B.hy,Math.abs(B.tx-B.hx)-1,1);c.fillStyle='#fff';c.fillRect(B.tx-(F>0?1:0),B.ty,1,1)}
       else if(f.wpn==='spear'){c.fillStyle='#8a5a2b';c.fillRect(Math.min(B.hx-F*4,B.tx),B.hy,Math.abs(B.tx-B.hx)+3,1);c.fillStyle='#dfe8ff';c.fillRect(F>0?B.tx-2:B.tx,B.ty-1,3,3)}
       else{c.fillStyle='#333';c.fillRect(Math.min(B.hx,B.tx),B.hy-1,Math.abs(B.tx-B.hx),2);c.fillRect(B.hx-(F>0?0:1),B.hy,2,3);c.fillStyle=f.fireCd>0?'#555':'#ffe259';c.fillRect(B.tx-(F>0?1:0),B.hy-1,1,1)}}
+    else if(fist(f)){c.fillStyle='#f2c79a';c.fillRect(Math.min(B.hx,B.tx),B.hy,Math.abs(B.tx-B.hx),1);c.fillStyle='#000';c.fillRect(B.tx-(F>0?2:0),B.hy-1,3,3);c.fillStyle='#f2c79a';c.fillRect(B.tx-(F>0?1:0),B.hy,2,2)}
+    if(f.vT>0){const k=Math.min(1,(1.2-f.vT)/.3),hy=y-h+3;c.fillStyle='#f2c79a';c.fillRect(F>0?x+2:x-4,hy+4-3*k|0,2,3);c.fillStyle='#000';c.fillRect(F>0?x+3:x-5,hy-1+2*(1-k)|0,3,6);c.fillStyle='#ff5fc8';c.fillRect(F>0?x+3:x-4,hy+(2*(1-k)|0),2,4)}
     if(f.sh){c.fillStyle='#9ef6ff';c.fillRect(shieldX(f)-1,y-h-1,3,h+1);c.fillStyle='#fff';c.fillRect(shieldX(f)-(F>0?1:-1),y-h,1,h-1)}
     if(f.me&&mode==='online'){c.fillStyle='#ffe259';c.fillRect(x-1,y-h-9,3,2)}}
   function draw(){
@@ -3577,6 +3584,7 @@ $('tr-ctl').hidden=EDIT;
     c.save();c.translate(-Math.round(camX),-Math.round(dm==='lava'?camY:0));drawTerrain();
     if(phase==='edit')ed.draw();
     blood.forEach(p=>{c.fillStyle='#c0002a';c.fillRect(p[0]|0,p[1]|0,2,2)});
+    smoke=smoke.filter(cl=>(cl.t-=1/60)>0);smoke.forEach(cl=>{const a=Math.min(.32,cl.t/5);for(let k=0;k<6;k++){const ox=Math.sin(k*2.1+cl.t)*cl.r*.55,oy=Math.cos(k*1.7+cl.t*.8)*cl.r*.45;c.fillStyle=`rgba(${cl.team?'200,240,255':'255,200,240'},${a})`;c.beginPath();c.arc(cl.x+ox,cl.y+oy,cl.r*.55,0,6.283);c.fill()}});
     vapes.forEach(v=>{const b=Math.sin(performance.now()/200+v.x)*1;(v.k==='geek'?drawGeek:drawCart)(c,v.x,v.y-9+b,.75)});
     items.forEach(it=>{c.fillStyle='#dfe8ff';c.fillRect(it.x-5,it.y-1,9,1);c.fillStyle='#ffe259';c.fillRect(it.x+3,it.y-2,1,3);if((performance.now()/300|0)%2){c.fillStyle='#fff';c.fillRect(it.x-4,it.y-2,1,1)}});
     if(dm==='ctf'&&flags)flags.forEach(fl=>{const col=fl.t?'#26f0e0':'#ff2fa0';c.fillStyle='#ffffff55';c.fillRect(fl.hx-6,fl.hy-1,12,2);const x=fl.by>=0?fl.x-1:fl.x,y=fl.by>=0?fl.y-18:fl.y;
@@ -3593,7 +3601,7 @@ $('tr-ctl').hidden=EDIT;
       c.textAlign='center';c.fillStyle='#fff';c.fillText('FIRST TO '+winN(),W/2,9)}
     else if(P.length){c.font='6px "Press Start 2P",monospace';const T=score.length;for(let t=0;t<T;t++){const L=P.filter(f=>f.team===t),nm=T===2&&L.length>1?(t?'CYAN':'PINK'):(L[0]?L[0].me?'YOU':L[0].name.slice(0,6):'?');c.fillStyle=L[0]?L[0].col:'#fff';c.fillText(nm+' '+(score[t]||0),4+t*(W-60)/T,9)}c.textAlign='right';c.fillStyle='#fff';c.fillText('TO '+winN(),W-4,9);c.font='8px "Press Start 2P",monospace'}
     if(phase==='menu'){c.fillStyle='#000b';c.fillRect(24,46,272,92);c.textAlign='center';c.fillStyle='#ffe259';c.fillText(DNAME[dm],W/2,62);c.fillStyle='#fff';
-      c.font='6px "Press Start 2P",monospace';c.fillText('A/D MOVE  W JUMP  S DUCK',W/2,78);c.fillText('LEFT/RIGHT FACE  UP/DOWN WEAPON HEIGHT',W/2,90);c.fillText('SPACE THROW SWORD / SHOOT   E SHIELD',W/2,102);c.fillText(dm==='lava'?'CLIMB! THE LAVA RISES  LAST ALIVE WINS':dm==='ctf'?'GRAB THEIR FLAG, BRING IT HOME  FIRST TO 3':dm==='brawl'?'UP TO 4 FIGHTERS  LAST STANDING  FIRST TO 3':'3 ARMOR EACH  FIRST TO 5',W/2,114);
+      c.font='6px "Press Start 2P",monospace';c.fillText('A/D MOVE  W JUMP  S DUCK',W/2,78);c.fillText('LEFT/RIGHT FACE  UP/DOWN WEAPON HEIGHT',W/2,90);c.fillText('SPACE THROW/SHOOT  E SHIELD  Q VAPE SMOKE',W/2,102);c.fillText(dm==='lava'?'CLIMB! THE LAVA RISES  LAST ALIVE WINS':dm==='ctf'?'GRAB THEIR FLAG, BRING IT HOME  FIRST TO 3':dm==='brawl'?'UP TO 4 FIGHTERS  LAST STANDING  FIRST TO 3':'3 ARMOR EACH  FIRST TO 5',W/2,114);
       c.font='8px "Press Start 2P",monospace';c.fillText(mode==='online'?(net.room?(net.host()?(net.players.length<2?'waiting for players':'press start'):'waiting for host'):'make or join a room'):'press start',W/2,130)}
     if(banner){c.fillStyle='#000b';c.fillRect(30,74,260,24);c.textAlign='center';c.fillStyle='#ffe259';c.fillText(banner,W/2,90)}
     if(phase==='over'){c.fillStyle='#fff';c.textAlign='center';c.fillText(mode==='online'&&!net.host()?'waiting for host':'press start for a rematch',W/2,112)}
@@ -3624,8 +3632,9 @@ $('tr-ctl').hidden=EDIT;
         .on('broadcast',{event:'map'},({payload:q})=>{if(this.host())return;this.applyMap(q);if(phase==='menu'||phase==='over'){P=[];banner=''}})
         .on('broadcast',{event:'start'},({payload:q})=>{if(!Array.isArray(q.w)||!Array.isArray(q.n))return;this.begin(q)})
         .on('broadcast',{event:'s'},({payload:q})=>{const f=R(q);if(!f)return;
-          Object.assign(f,{tx:+q.x,ty:+q.y,vx:+q.vx,vy:+q.vy,st:Math.max(0,Math.min(2,q.st|0)),du:q.du|0,ground:!!q.g,face:q.f<0?-1:1,armed:q.a?1:0,sh:q.sh?1:0,hp:Math.max(0,Math.min(HP,q.hp|0)),inv:q.iv?.3:0});
+          if(q.vq&&!(f.vT>0))f.vT=1.2;else if(!q.vq&&f.vT>0&&f.remote)f.vT=Math.min(f.vT,.05);Object.assign(f,{tx:+q.x,ty:+q.y,vx:+q.vx,vy:+q.vy,st:Math.max(0,Math.min(2,q.st|0)),du:q.du|0,ground:!!q.g,face:q.f<0?-1:1,armed:q.a?1:0,sh:q.sh?1:0,hp:Math.max(0,Math.min(HP,q.hp|0)),inv:q.iv?.3:0});
           if(q.dead&&!f.dead){f.dead=1;f.vy=-120}else if(!q.dead&&f.dead&&dm==='ctf'){f.dead=0;f.hp=HP;f.x=f.tx;f.y=f.ty}})
+        .on('broadcast',{event:'smk'},({payload:q})=>{if(q&&smoke.length<12)smoke.push({x:+q.x||0,y:+q.y||0,r:24,t:4.5,team:q.t|0})})
         .on('broadcast',{event:'vp'},({payload:q})=>{if(this.host()||!q||vapes.length>4)return;vapes.push({id:String(q.id).slice(0,20),k:q.k==='cart'?'cart':'geek',x:+q.x||0,y:+q.y||0})})
         .on('broadcast',{event:'vt'},({payload:q})=>{if(q)vapes=vapes.filter(v=>v.id!==String(q.id))})
         .on('broadcast',{event:'flags'},({payload:q})=>{if(this.host()||!flags||!q||!Array.isArray(q.f))return;q.f.slice(0,2).forEach((a,t)=>{const fl=flags[t];fl.x=+a[0]||fl.hx;fl.y=+a[1]||fl.hy;fl.by=a[2]|0;fl.home=a[3]?1:0;if(fl.by>=P.length)fl.by=-1})})
@@ -3655,9 +3664,9 @@ $('tr-ctl').hidden=EDIT;
     begin(q){this.side=this.players.findIndex(p=>p.id===this.myId);if(this.side<0)return;
       const gun=q.w.includes('gun');this.weapons=q.w.slice(0,4).map(w=>gun?'gun':(w==='spear'?'spear':'sword'));this.names=q.n.slice(0,4).map(n=>String(n).slice(0,12));
       if(!this.host())this.applyMap(q);base=selDef();endless=!!q.e&&(dm==='duel'||dm==='brawl');eseed=q.seed|0||1;score=new Array(nTeams(this.names.length)).fill(0);winner=-1;round();hud()},
-    interp(f,dt){if(f.tx==null)return;f.tx+=f.vx*dt;f.ty+=Math.min(f.vy,400)*dt;const k=Math.min(1,dt*14);f.x+=(f.tx-f.x)*k;f.y+=(f.ty-f.y)*k;f.inv=Math.max(0,f.inv-dt);if(Math.abs(f.vx)>1&&f.ground)f.walk+=dt*10},
+    interp(f,dt){if(f.vT>0)f.vT-=dt;if(f.tx==null)return;f.tx+=f.vx*dt;f.ty+=Math.min(f.vy,400)*dt;const k=Math.min(1,dt*14);f.x+=(f.tx-f.x)*k;f.y+=(f.ty-f.y)*k;f.inv=Math.max(0,f.inv-dt);if(Math.abs(f.vx)>1&&f.ground)f.walk+=dt*10},
     tick(me,dt){this.sendT-=dt;if(this.sendT>0)return;this.sendT=.05;
-      this.send('s',{i:this.side,x:+me.x.toFixed(1),y:+me.y.toFixed(1),vx:Math.round(me.vx),vy:Math.round(me.vy),st:me.st,du:me.du,g:me.ground?1:0,f:me.face,a:me.armed,sh:me.sh,hp:me.hp,iv:me.inv>0?1:0,dead:me.dead})}};
+      this.send('s',{i:this.side,x:+me.x.toFixed(1),y:+me.y.toFixed(1),vx:Math.round(me.vx),vy:Math.round(me.vy),st:me.st,du:me.du,g:me.ground?1:0,f:me.face,a:me.armed,sh:me.sh,hp:me.hp,iv:me.inv>0?1:0,dead:me.dead,vq:me.vT>0?1:0})}};
 
   /* ---- map editor: drag to draw blocks / platforms, erase, place spawns, pick the background ---- */
   const ed={d:null,tool:'block',drag:null,
@@ -3718,7 +3727,7 @@ $('tr-ctl').hidden=EDIT;
   $('fe-endless').onchange=e=>{e.target.blur();if(mode==='online'&&net.host())net.sendMap()};
   $('fe-wpn').onchange=e=>{e.target.blur();net.retrack()};$('fe-cpu').onchange=e=>e.target.blur();
   const mine=()=>pageId()==='p-vf'&&!window.vfMenuOpen&&GAME==='fe'&&!/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName);
-  const K={a:'l',d:'r',w:'j',s:'d',e:'e'};
+  const K={a:'l',d:'r',w:'j',s:'d',e:'e',q:'q'};
   document.addEventListener('keydown',e=>{if(!mine())return;const k=e.key.toLowerCase();
     if(K[k]){keys[K[k]]=1;e.preventDefault()}
     if(e.code==='Space'){e.preventDefault();keys.fire=1}
