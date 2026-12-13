@@ -1,0 +1,19 @@
+# dclol's blinker counter: to-do
+
+## Next up: chat moderation (mods = dclol + Discord accounts dclol adds)
+- [ ] `moderators` table: `user_id` (Discord account's Supabase user id), `added_by`, `added_at`
+- [ ] Only dclol's account can add/remove mods (RLS: owner id hard-coded in the policy)
+- [ ] Mod panel on the site (only shows for mods): add a mod by Discord username, remove a mod
+- [ ] `hidden` column on `messages`; mods can hide any message (RLS update policy: `exists (select 1 from moderators where user_id = auth.uid())`)
+- [ ] `bans` table; the chat insert policy refuses banned users; mods can ban/unban
+- [ ] Timeout (mute for X minutes) as a ban with an end time
+- [ ] Word filter in the `chat_guard` trigger
+- [ ] Report button for everyone; reports show in the mod panel
+
+## Later
+- [ ] Leaderboard (weekly + all-time, opt-in)
+- [ ] Google login
+- [ ] Stream hub: OBS overlay + !blinkers bot
+- [ ] Puffco Link: read and mirror a real device
+- [ ] Donation links (Ko-fi / Cash App)
+- [ ] More games
