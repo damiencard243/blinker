@@ -20,6 +20,8 @@ Live: https://damiencard243.github.io/blinker/ · Repo: damiencard243/blinker ·
 ## Games
 - Minesweeper (pixel art), Neon Racer (dodger), Track Racer.
 - Track Racer: two-key steering, auto cornering slowdown, walls, lap times, Street & Snow maps, Random track generator, difficulty (Chill 0.7× / Normal / Fast 1.3× / Insane 1.65×), Space / BRK brake, best laps per map + difficulty.
+- Track Racer levels: 10 Street + 10 Snow hand-made tracks, level picker, par time per level (beat it to unlock the next), best lap per level + difficulty. Snow gets slipperier as you go.
+- Track Racer random tracks: corners joined by straights, smooth curves, a straight at the start line; every track is test-driven by an autopilot before you get it.
 - High Scores window: local top 5 + online top 10 per game (best run per Discord player).
 - The keyboard goes only to the game window you last clicked (yellow outline).
 
@@ -27,4 +29,4 @@ Live: https://damiencard243.github.io/blinker/ · Repo: damiencard243/blinker ·
 - PDFs: How it was made, HTML tutorial, Python tutorial, 25-page Capstone guide; tutorial code (mini-blinker.html, pygame version + tests).
 
 ## Plan
-See TODO.md (moderation, Patreon, Discord server bot, track levels, skill roadmap).
+See TODO.md (moderation, Patreon, Discord server bot, skill roadmap).

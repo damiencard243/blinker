@@ -35,8 +35,8 @@
   - Needs: a bot token kept server-side (a Supabase Edge Function), never in the website code.
 
 ## Track Racer levels
-- [ ] **Better random track generation**: random tracks look weird and don't play well. Make them flow better: no tiny zig-zags, a smoother mix of straights and corners, a decent straight at the start line, and corners that are always wide enough to take.
-- [ ] **10 levels each for Street and Snow** (20 hand-made tracks total), with a level picker, a best lap saved for each level, and levels that unlock as you beat the one before.
+- [x] **Better random track generation** (done): random tracks look weird and don't play well. Make them flow better: no tiny zig-zags, a smoother mix of straights and corners, a decent straight at the start line, and corners that are always wide enough to take.
+- [x] **10 levels each for Street and Snow** (done) (20 hand-made tracks total), with a level picker, a best lap saved for each level, and levels that unlock as you beat the one before.
 
 ## Skill-building roadmap (build here, show the pieces separately)
 Recommended order: 3 → 2 → 5.

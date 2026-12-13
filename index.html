@@ -606,10 +606,10 @@ th{position:sticky;top:0;background:var(--g);border-bottom:2px solid #808080;fon
  <div class="stack2">
   <div class="win" id="trwin">
     <div class="bar"><span>Track Racer</span><i>_</i><button class="tb maxw" aria-label="Maximize window" title="Maximize">□</button><i>×</i></div>
-    <div class="row" style="padding:8px"><button class="trm on" data-m="street">Street</button><button class="trm" data-m="snow">Snow</button><button class="trm" data-m="random">Random</button><select id="tr-diff" aria-label="Difficulty"><option value=".7">Chill</option><option value="1" selected>Normal</option><option value="1.3">Fast</option><option value="1.65">Insane</option></select><span class="ms-lcd in" id="tr-lap" style="font-size:26px">0.00</span></div>
+    <div class="row" style="padding:8px"><button class="trm on" data-m="street">Street</button><button class="trm" data-m="snow">Snow</button><button class="trm" data-m="random">Random</button><select id="tr-lvl" aria-label="Level"></select><select id="tr-diff" aria-label="Difficulty"><option value=".7">Chill</option><option value="1" selected>Normal</option><option value="1.3">Fast</option><option value="1.65">Insane</option></select><span class="ms-lcd in" id="tr-lap" style="font-size:26px">0.00</span></div>
     <canvas id="tr" width="240" height="240" aria-label="Track racer. Hold left or right to steer"></canvas>
     <div class="rc-ctl"><button id="tr-l" aria-label="Steer left">◀</button><button id="tr-go">Start</button><button id="tr-b" aria-label="Brake">BRK</button><button id="tr-r" aria-label="Steer right">▶</button></div>
-    <p class="note" style="margin:0 8px 8px;font-size:12px">Hold A / D, the arrow keys, or the left / right side of the track. Space (or BRK) brakes. You speed up on your own and slow down in corners. Last <b id="tr-last">—</b> · Best <b id="tr-best">—</b></p>
+    <p class="note" style="margin:0 8px 8px;font-size:12px">Hold A / D, the arrow keys, or the left / right side of the track. Space (or BRK) brakes. You speed up on your own and slow down in corners. Last <b id="tr-last">—</b> · Best <b id="tr-best">—</b> · Par <b id="tr-par">—</b><br><span id="tr-info">Beat par to unlock the next level.</span></p>
   </div>
   <div class="win" id="lbwin">
     <div class="bar"><span>High Scores</span><i>_</i><button class="tb maxw" aria-label="Maximize window" title="Maximize">□</button><i>×</i></div>
@@ -1765,47 +1765,149 @@ $('chform').addEventListener('submit',async e=>{
 
 
 /* ---------- games: track racer ---------- */
-{
-  const cv=$('tr'),c=cv.getContext('2d');
-  const MAPS={
-    street:{pts:[[40,30],[200,30],[215,50],[215,110],[195,125],[140,125],[125,140],[140,160],[200,165],[215,185],[205,215],[40,215],[25,195],[25,50]],w:26,grip:12,
-      bg:'#1a0b33',road:'#3a2a5e',edge:'#ff6ad5',line:'#ffe259',grass:'#2a0d4a'},
-    snow:{pts:[[50,40],[190,40],[215,70],[180,100],[215,130],[190,210],[50,210],[25,170],[70,125],[25,80]],w:30,grip:2.2,
-      bg:'#dff4ff',road:'#9fb8cc',edge:'#ffffff',line:'#26a0f0',grass:'#eefaff'}};
-  if(!S.games.lap)S.games.lap={};
-  let SPD=1;
-  function randomTrack(){                                 // points around a circle with random radii = a closed loop that never crosses itself
-    const n=10+Math.floor(Math.random()*5),snow=Math.random()<.4;let r=[];
-    for(let i=0;i<n;i++)r.push(i%2&&Math.random()<.6?32+Math.random()*30:70+Math.random()*38);
-    r=r.map((v,i)=>(v*4+r[(i+1)%n]+r[(i+n-1)%n])/6);       // smooth so corners are drivable
-    const pts=r.map((v,i)=>{const a=i/n*Math.PI*2-Math.PI/2+(Math.random()-.5)*.25;return [Math.round(120+Math.cos(a)*v),Math.round(120+Math.sin(a)*v)]});
-    return Object.assign({pts,w:26+Math.floor(Math.random()*6)},snow?{grip:2.2,bg:'#dff4ff',road:'#9fb8cc',edge:'#ffffff',line:'#26a0f0',grass:'#eefaff'}
-      :{grip:12,bg:'#1a0b33',road:'#3a2a5e',edge:['#ff6ad5','#26f0e0','#ffe259'][Math.floor(Math.random()*3)],line:'#ffe259',grass:'#2a0d4a'});
-  }
-  let mk='street',M=MAPS.street,car,keys={l:0,r:0,b:0},run=false,last=0,lapT=0,seen=new Set(),prevSeg=0,lastLap=null,trail=[];
-  const fmt=t=>t==null?'—':t.toFixed(2)+'s';
-  const bkey=()=>mk+'@'+SPD;
-  const DN={'0.7':'Chill','1':'Normal','1.3':'Fast','1.65':'Insane'};
-  function reset(){const [a,b]=M.pts;car={x:a[0]+6,y:a[1],a:Math.atan2(b[1]-a[1],b[0]-a[0]),v:0,vx:0,vy:0};lapT=0;seen=new Set();prevSeg=0;trail=[];
-    $('tr-lap').textContent='0.00';$('tr-best').textContent=mk==='random'?'(random)':fmt(S.games.lap[bkey()]);$('tr-last').textContent=fmt(lastLap)}
-  function nearest(x,y){let bd=1e9,bi=0,nx=x,ny=y;const P=M.pts;for(let i=0;i<P.length;i++){const [ax,ay]=P[i],[bx,by]=P[(i+1)%P.length],dx=bx-ax,dy=by-ay;
-    const t=Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy))),px=ax+t*dx,py=ay+t*dy,d=Math.hypot(x-px,y-py);if(d<bd){bd=d;bi=i;nx=px;ny=py}}return [bd,bi,nx,ny]}
-  function step(dt){
+const TR={
+  // closed Catmull-Rom spline through control points, resampled every ~sp px -> smooth dense loop
+  spline(C,sp=5){
+    const n=C.length,raw=[];
+    for(let i=0;i<n;i++){const p0=C[(i+n-1)%n],p1=C[i],p2=C[(i+1)%n],p3=C[(i+2)%n];
+      for(let t=0;t<1;t+=1/24){const t2=t*t,t3=t2*t;
+        raw.push([0,1].map(k=>.5*(2*p1[k]+(-p0[k]+p2[k])*t+(2*p0[k]-5*p1[k]+4*p2[k]-p3[k])*t2+(-p0[k]+3*p1[k]-3*p2[k]+p3[k])*t3)))}}
+    return TR.resample(raw,sp)},
+  resample(raw,sp){
+    const n=raw.length,cum=[0];for(let i=1;i<=n;i++)cum.push(cum[i-1]+Math.hypot(raw[i%n][0]-raw[i-1][0],raw[i%n][1]-raw[i-1][1]));
+    const L=cum[n],m=Math.max(12,Math.round(L/sp)),out=[];let j=0;
+    for(let k=0;k<m;k++){const s=k*L/m;while(cum[j+1]<s)j++;const t=(s-cum[j])/((cum[j+1]-cum[j])||1),a=raw[j],b=raw[(j+1)%n];
+      out.push([+(a[0]+(b[0]-a[0])*t).toFixed(1),+(a[1]+(b[1]-a[1])*t).toFixed(1)])}
+    return out},
+  // turn radius at each point (circle through neighbours ~k points away)
+  radii(P,k=3){const n=P.length;return P.map((b,i)=>{const a=P[(i+n-k)%n],c=P[(i+k)%n];
+    const ab=Math.hypot(b[0]-a[0],b[1]-a[1]),bc=Math.hypot(c[0]-b[0],c[1]-b[1]),ca=Math.hypot(a[0]-c[0],a[1]-c[1]);
+    const cr=Math.abs((b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]));return cr<1e-6?1e9:ab*bc*ca/(2*cr)})},
+  // checks: tightest corner, closest approach of two parts of the road, stays on screen, length, longest straight
+  analyze(P,w){
+    const n=P.length,R=TR.radii(P),sp=Math.hypot(P[1][0]-P[0][0],P[1][1]-P[0][1]);let minSep=1e9,len=0,out=0;
+    const gap=Math.ceil(w*2.2/sp);
+    for(let i=0;i<n;i++){len+=Math.hypot(P[(i+1)%n][0]-P[i][0],P[(i+1)%n][1]-P[i][1]);
+      const [x,y]=P[i];if(x<w/2+3||y<w/2+3||x>237-w/2||y>237-w/2)out++;
+      for(let j=i+gap;j<n;j++){if(n-(j-i)<gap)break;const d=Math.hypot(P[j][0]-x,P[j][1]-y);if(d<minSep)minSep=d}}
+    let best=0,bi=0,run=0;for(let i=0;i<2*n;i++){if(R[i%n]>140){run++;if(run>best){best=run;bi=(i-run+1)%n}}else run=0}
+    return {minR:Math.min(...R),minSep,len,out,straight:Math.min(best,n)*sp,straightAt:bi}},
+  // rotate the loop so the lap starts at the beginning of its longest straight
+  startOnStraight(P,w){const a=TR.analyze(P,w),k=(a.straightAt+2)%P.length;return P.slice(k).concat(P.slice(0,k))},
+  // round every corner of a polygon: straight between corners, a curve of size f (px along each side) at each corner
+  fillet(C,f=34){
+    const n=C.length,raw=[],F=Array.isArray(f)?f:C.map(()=>f);
+    for(let i=0;i<n;i++){const p=C[(i+n-1)%n],v=C[i],q=C[(i+1)%n],
+      l1=Math.hypot(v[0]-p[0],v[1]-p[1]),l2=Math.hypot(q[0]-v[0],q[1]-v[1]),
+      g1=Math.min(F[i],l1*.48,F[(i+n-1)%n]>l1*.48?l1*.48:l1-F[(i+n-1)%n]),g2=Math.min(F[i],l2*.48,l2-Math.min(F[(i+1)%n],l2*.48)),
+      a=[v[0]+(p[0]-v[0])*g1/l1,v[1]+(p[1]-v[1])*g1/l1],b=[v[0]+(q[0]-v[0])*g2/l2,v[1]+(q[1]-v[1])*g2/l2];
+      for(let t=0;t<1;t+=1/20){const u=1-t;raw.push([u*u*a[0]+2*u*t*v[0]+t*t*b[0],u*u*a[1]+2*u*t*v[1]+t*t*b[1]])}}
+    return TR.resample(TR.smooth(TR.resample(raw,3),14),5)},
+  smooth(P,it){const n=P.length;for(let k=0;k<it;k++)P=P.map((b,i)=>{const a=P[(i+n-1)%n],c=P[(i+1)%n];return [(a[0]+2*b[0]+c[0])/4,(a[1]+2*b[1]+c[1])/4]});return P},
+  fit(P,w){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;P.forEach(([x,y])=>{x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)});
+    const pad=w/2+6,s=Math.min((240-2*pad)/(x1-x0),(240-2*pad)/(y1-y0));
+    return P.map(([x,y])=>[+(120+(x-(x0+x1)/2)*s).toFixed(1),+(120+(y-(y0+y1)/2)*s).toFixed(1)])},
+  // random track: 5-9 corners around the middle (some pulled in for bends), straights between, every corner rounded wide enough,
+  // then checked: no tight corners, no two parts of the road too close, a proper straight for the start line
+  random(snow,rnd=Math.random){
+    for(let tries=0;tries<80;tries++){
+      const n=5+(rnd()*5|0),w=snow?30:26+(rnd()*4|0),C=[];let inward=0;
+      for(let i=0;i<n;i++){const a=(i+(rnd()-.5)*.5)/n*6.283;let r=.75+rnd()*.35;
+        if(n>5&&inward<2&&rnd()<.3){r=.38+rnd()*.15;inward++}
+        C.push([Math.cos(a)*r*100*(1+(rnd()-.5)*.3),Math.sin(a)*r*100])}
+      const f=C.map(()=>24+rnd()*22);
+      const P=TR.fit(TR.fillet(C,f),w),A=TR.analyze(P,w);
+      if(!(A.minR>=(snow?30:25)&&A.minSep>=w+10&&A.out===0&&A.straight>=55))continue;
+      const M=Object.assign({pts:TR.startOnStraight(P,w),w},snow?TR.SNOW:Object.assign({},TR.STREET,{edge:['#ff6ad5','#26f0e0','#ffe259'][rnd()*3|0]}));
+      const d=TR.drive(M,1);if(d&&!d.walls)return M}
+    return null},
+  STREET:{grip:12,bg:'#1a0b33',road:'#3a2a5e',edge:'#ff6ad5',line:'#ffe259',grass:'#2a0d4a'},
+  SNOW:{grip:2.2,bg:'#dff4ff',road:'#9fb8cc',edge:'#ffffff',line:'#26a0f0',grass:'#eefaff'},
+  near(P,x,y){let bd=1e9,bi=0,nx=x,ny=y;for(let i=0;i<P.length;i++){const [ax,ay]=P[i],[bx,by]=P[(i+1)%P.length],dx=bx-ax,dy=by-ay;
+    const t=Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy))),px=ax+t*dx,py=ay+t*dy,d=Math.hypot(x-px,y-py);if(d<bd){bd=d;bi=i;nx=px;ny=py}}return [bd,bi,nx,ny]},
+  // one physics tick; returns 'wall' when the car touched the barrier
+  step(car,M,keys,SPD,dt){
     const steer=keys.r-keys.l;
     car.a+=steer*2.7*Math.sqrt(SPD)*dt*Math.min(1,car.v/30+.3);
-    const top=(steer?56:82)*SPD;                         // automatic cornering deceleration
-    car.v+=(keys.b?-150*SPD:top>car.v?40*SPD:-90)*dt;car.v=Math.max(0,car.v);   // Space = brake
-    const k=Math.min(1,M.grip*dt);                         // grip: low on snow, so the car slides
+    const top=(steer?56:82)*SPD;                           // automatic cornering deceleration
+    car.v+=(keys.b?-150*SPD:top>car.v?40*SPD:-90)*dt;car.v=Math.max(0,car.v);
+    const k=Math.min(1,M.grip*dt);                           // grip: low on snow, so the car slides
     car.vx+=(Math.cos(car.a)*car.v-car.vx)*k;car.vy+=(Math.sin(car.a)*car.v-car.vy)*k;
     car.x+=car.vx*dt;car.y+=car.vy*dt;
-    const [d,seg,nx,ny]=nearest(car.x,car.y),lim=M.w/2-3;
-    if(d>lim){                                             // hit the barrier: push back onto the track and lose speed
-      car.x=nx+(car.x-nx)/d*lim;car.y=ny+(car.y-ny)/d*lim;car.v*=.55;car.vx*=.3;car.vy*=.3;
-      if(!car.hit){beep(140,0,.08,'square');car.hit=1}trail.push([car.x,car.y,1])}else car.hit=0;
+    const [d,seg,nx,ny]=TR.near(M.pts,car.x,car.y),lim=M.w/2-3;car.seg=seg;
+    if(d>lim){car.x=nx+(car.x-nx)/d*lim;car.y=ny+(car.y-ny)/d*lim;car.v*=.55;car.vx*=.3;car.vy*=.3;return 'wall'}},
+  car(M){const [a,b]=M.pts,ang=Math.atan2(b[1]-a[1],b[0]-a[0]);return {x:a[0]+Math.cos(ang)*6,y:a[1]+Math.sin(ang)*6,a:ang,v:0,vx:0,vy:0,seg:0}},
+  // autopilot used to test tracks: steers at a point ahead; returns {time,walls} or null if it can't finish
+  drive(M,SPD=1,maxT=90){
+    const car=TR.car(M),n=M.pts.length,dt=1/60,seen=new Set([0]);let t=0,walls=0,prev=0,hit=0;
+    while(t<maxT){const p=M.pts[(car.seg+4+Math.round(car.v/25))%n];
+      let e=Math.atan2(p[1]-car.y,p[0]-car.x)-car.a;e=Math.atan2(Math.sin(e),Math.cos(e));
+      const q=M.pts[(car.seg+14)%n],h=Math.atan2(q[1]-p[1],q[0]-p[0])-car.a,turn=Math.abs(Math.atan2(Math.sin(h),Math.cos(h)));
+      const slide=Math.hypot(car.vx,car.vy)>1?Math.abs(Math.atan2(Math.sin(Math.atan2(car.vy,car.vx)-car.a),Math.cos(Math.atan2(car.vy,car.vx)-car.a))):0;
+      const r=TR.step(car,M,{l:e<-.06?1:0,r:e>.06?1:0,b:(turn>.9||slide>.5)&&car.v>40*SPD?1:0},SPD,dt);t+=dt;
+      if(r==='wall'){if(!hit)walls++;hit=1}else hit=0;seen.add(car.seg);
+      if(TR.lapDone(prev,car.seg,seen,n))return {time:+t.toFixed(2),walls};prev=car.seg}
+    return null},
+  // a lap counts when you cross the start line going forward after driving most of the track
+  lapDone(prev,seg,seen,n){return prev>n-8&&seg<8&&seen.size>=n*.85}
+};
+// hand-made levels: corners (driving order), corner size f, road width w, snow grip g. Later levels = tighter, narrower, slipperier.
+const TR_LEVELS={
+  street:[
+    {n:'Warm-up',c:[[40,50],[200,50],[200,190],[40,190]],f:55,w:30},
+    {n:'Bean',c:[[40,45],[200,45],[200,195],[120,150],[40,195]],f:42,w:30},
+    {n:'Arrow',c:[[35,40],[205,40],[150,120],[205,200],[35,200]],f:[38,46,40,46,38],w:28},
+    {n:'Elbow',c:[[30,30],[210,30],[210,125],[125,125],[125,210],[30,210]],f:36,w:28},
+    {n:'Downtown',c:[[40,30],[200,30],[215,50],[215,110],[195,125],[140,125],[125,142],[140,160],[200,165],[215,185],[205,215],[40,215],[25,195],[25,50]],f:16,w:26},
+    {n:'Horseshoe',c:[[30,30],[210,30],[210,210],[155,210],[155,95],[85,95],[85,210],[30,210]],f:30,w:26},
+    {n:'Switchback',c:[[30,30],[210,30],[210,95],[85,95],[85,150],[210,150],[210,210],[30,210]],f:27,w:25},
+    {n:'Crossroads',c:[[88,25],[152,25],[152,88],[215,88],[215,152],[152,152],[152,215],[88,215],[88,152],[25,152],[25,88],[88,88]],f:24,w:24},
+    {n:'Teeth',c:[[25,25],[70,25],[115,82],[160,25],[215,25],[215,215],[170,215],[125,158],[80,215],[25,215]],f:[30,22,42,22,30,30,22,42,22,30],w:23},
+    {n:'Gauntlet',c:[[25,25],[115,25],[115,85],[160,85],[160,25],[215,25],[215,215],[160,215],[160,145],[115,145],[115,215],[25,215]],f:28,w:24}],
+  snow:[
+    {n:'Bunny Hill',c:[[40,60],[200,60],[200,180],[40,180]],f:70,w:34,g:2.6},
+    {n:'Pond',c:[[50,40],[190,40],[215,70],[180,100],[215,130],[190,210],[50,210],[25,170],[70,125],[25,80]],f:30,w:32,g:2.4},
+    {n:'Diamond',c:[[120,22],[218,120],[120,218],[22,120]],f:55,w:32,g:2.3},
+    {n:'Kidney',c:[[35,45],[205,45],[205,195],[120,140],[35,195]],f:50,w:32,g:2.2},
+    {n:'Ridge',c:[[30,40],[120,80],[210,40],[210,200],[30,200]],f:46,w:31,g:2.1},
+    {n:'Chalet',c:[[30,30],[210,30],[210,125],[120,125],[120,210],[30,210]],f:44,w:30,g:2},
+    {n:'Igloo',c:[[30,30],[210,30],[210,210],[160,210],[160,100],[80,100],[80,210],[30,210]],f:36,w:29,g:1.95},
+    {n:'Slalom',c:[[25,40],[80,40],[120,90],[160,40],[215,40],[215,200],[160,200],[120,150],[80,200],[25,200]],f:34,w:28,g:1.9},
+    {n:'Avalanche',c:[[30,30],[210,30],[210,100],[90,100],[90,145],[210,145],[210,210],[30,210]],f:30,w:28,g:1.8},
+    {n:'Summit',c:[[25,30],[78,30],[120,82],[162,30],[215,30],[215,210],[165,210],[165,130],[75,130],[75,210],[25,210]],f:[32,32,44,32,32,32,32,32,32,32,32],w:27,g:1.7}]};
+{
+  const cv=$('tr'),c=cv.getContext('2d');
+  const LAPS=()=>S.games.lap||(S.games.lap={}),TLV=()=>S.games.tlv||(S.games.tlv={street:1,snow:1});   // best laps; how many levels are unlocked per map
+  let SPD=1,lvl={street:0,snow:0};
+  const built={};
+  function level(m,i){const k=m+i;if(built[k])return built[k];const L=TR_LEVELS[m][i];   // corners -> smooth track; par from a test drive
+    const pts=TR.startOnStraight(TR.fit(TR.fillet(L.c,L.f),L.w),L.w),M=Object.assign({},m==='snow'?TR.SNOW:TR.STREET,{pts,w:L.w,name:L.n},L.g?{grip:L.g}:{});
+    const d=TR.drive(M,1);M.par=Math.ceil((d?d.time:30)*1.15*2)/2;return built[k]=M}
+  function randomTrack(){return TR.random(Math.random()<.4)||level('street',0)}
+  let mk='street',M=level('street',0),car,keys={l:0,r:0,b:0},run=false,last=0,lapT=0,seen=new Set(),prevSeg=0,lastLap=null,trail=[],msg='',msgT=0;
+  const fmt=t=>t==null?'—':t.toFixed(2)+'s';
+  const lv=()=>lvl[mk]+1;
+  const bkey=()=>mk+lv()+'@'+SPD;
+  const par=()=>mk==='random'?null:Math.ceil(M.par/SPD*2)/2;
+  const DN={'0.7':'Chill','1':'Normal','1.3':'Fast','1.65':'Insane'};
+  function lvlUI(){const sel=$('tr-lvl');sel.hidden=mk==='random';if(mk==='random'){$('tr-info').textContent='Random: press Random again for a new track.';return}
+    const un=TLV()[mk];sel.innerHTML=TR_LEVELS[mk].map((L,i)=>{const b=LAPS()[mk+(i+1)+'@'+SPD];
+      return `<option value="${i}" ${i>=un?'disabled':''}>${i>=un?'🔒 ':''}${i+1}. ${L.n}${b?' · '+b.toFixed(2)+'s':''}</option>`}).join('');sel.value=lvl[mk];
+    $('tr-info').textContent=lv()<TR_LEVELS[mk].length?(lv()<un?'Level '+(lv()+1)+' is unlocked.':'Beat par to unlock level '+(lv()+1)+'.'):'Final level!'}
+  function reset(){car=TR.car(M);lapT=0;seen=new Set([0]);prevSeg=0;trail=[];
+    $('tr-lap').textContent='0.00';$('tr-best').textContent=mk==='random'?'(random)':fmt(LAPS()[bkey()]);$('tr-last').textContent=fmt(lastLap);$('tr-par').textContent=mk==='random'?'—':fmt(par());lvlUI()}
+  function step(dt){
+    const hit=TR.step(car,M,keys,SPD,dt),seg=car.seg,n=M.pts.length;
+    if(hit){if(!car.hit){beep(140,0,.08,'square');car.hit=1}trail.push([car.x,car.y,1])}else car.hit=0;
     lapT+=dt;seen.add(seg);
-    if(prevSeg===M.pts.length-1&&seg===0&&seen.size>=M.pts.length-1){lastLap=lapT;
-      addTop('tr',lapT,(mk==='random'?'rand':mk)+' '+DN[String(SPD)],1);if(mk!=='random'&&(!S.games.lap[bkey()]||lapT<S.games.lap[bkey()])){S.games.lap[bkey()]=lapT;save();jingle()}else beep(880,0,.08);
-      lapT=0;seen=new Set([0])}
+    if(TR.lapDone(prevSeg,seg,seen,n)){lastLap=lapT;
+      addTop('tr',lapT,(mk==='random'?'rand':mk+' '+lv())+' '+DN[String(SPD)],1);
+      if(mk!=='random'){const b=LAPS()[bkey()];if(!b||lapT<b){LAPS()[bkey()]=lapT;save()}
+        if(lapT<=par()){
+          if(lv()<TR_LEVELS[mk].length&&TLV()[mk]<=lv()){TLV()[mk]=lv()+1;save();msg='LEVEL '+(lv()+1)+' UNLOCKED!'}else msg='UNDER PAR!';
+          msgT=2.5;jingle()}else{msg='PAR '+par().toFixed(1)+'s';msgT=1.5;beep(880,0,.08)}}
+      else beep(880,0,.08);
+      lapT=0;seen=new Set([0]);$('tr-best').textContent=mk==='random'?'(random)':fmt(LAPS()[bkey()]);$('tr-last').textContent=fmt(lastLap);lvlUI()}
     prevSeg=seg;
   }
   function draw(){
@@ -1818,17 +1920,24 @@ $('chform').addEventListener('submit',async e=>{
     path();c.setLineDash([6,6]);c.strokeStyle=M.line;c.lineWidth=1;c.stroke();c.setLineDash([]);
     const [a,b]=M.pts,ang=Math.atan2(b[1]-a[1],b[0]-a[0]);c.save();c.translate(a[0],a[1]);c.rotate(ang);
     for(let i=-M.w/2;i<M.w/2;i+=3){c.fillStyle=(i/3|0)%2?'#000':'#fff';c.fillRect(-1,i,3,3)}c.restore();
-    trail=trail.filter(t=>(t[2]-=.02)>0);trail.forEach(t=>{c.fillStyle=mk==='snow'?'rgba(255,255,255,'+t[2]+')':'rgba(180,160,220,'+t[2]+')';c.fillRect(t[0]|0,t[1]|0,3,3)});
+    trail=trail.filter(t=>(t[2]-=.02)>0);trail.forEach(t=>{c.fillStyle=M.grip<5?'rgba(255,255,255,'+t[2]+')':'rgba(180,160,220,'+t[2]+')';c.fillRect(t[0]|0,t[1]|0,3,3)});
     c.save();c.translate(car.x|0,car.y|0);c.rotate(car.a);
     c.fillStyle='#000';c.fillRect(-6,-4,12,8);c.fillStyle='#ff2fa0';c.fillRect(-5,-3,10,6);c.fillStyle='#9ef6ff';c.fillRect(1,-2,3,4);
     c.fillStyle='#111';c.fillRect(-5,-5,3,1);c.fillRect(2,-5,3,1);c.fillRect(-5,4,3,1);c.fillRect(2,4,3,1);c.restore();
-    if(!run){c.fillStyle='#000a';c.fillRect(50,100,140,40);c.fillStyle='#ffe259';c.font='8px "Press Start 2P",monospace';c.fillText('TRACK RACER',76,118);c.fillStyle='#fff';c.fillText('press start',78,132)}
+    c.font='8px "Press Start 2P",monospace';c.textAlign='center';
+    if(msgT>0){c.fillStyle='#000a';c.fillRect(20,104,200,24);c.fillStyle='#ffe259';c.fillText(msg,120,120)}
+    else if(!run){c.fillStyle='#000a';c.fillRect(30,96,180,48);c.fillStyle='#ffe259';c.fillText(mk==='random'?'RANDOM TRACK':('LEVEL '+lv()+': '+M.name).toUpperCase(),120,114);
+      c.fillStyle='#fff';c.fillText(mk==='random'?'press start':'par '+par().toFixed(1)+'s · press start',120,132)}
+    c.textAlign='left';
   }
-  function loop(now){const dt=Math.min(.05,(now-last)/1000||0);last=now;if(run){step(dt);$('tr-lap').textContent=lapT.toFixed(2)}draw();requestAnimationFrame(loop)}
-  const go=()=>{reset();run=true;$('tr-go').textContent='Restart';beep(523,0,.08);beep(784,.12,.1)};
+  function loop(now){const dt=Math.min(.05,(now-last)/1000||0);last=now;if(msgT>0)msgT-=dt;if(run){step(dt);$('tr-lap').textContent=lapT.toFixed(2)}draw();requestAnimationFrame(loop)}
+  const go=()=>{reset();run=true;msgT=0;$('tr-go').textContent='Restart';beep(523,0,.08);beep(784,.12,.1)};
+  const stop=()=>{run=false;lastLap=null;msgT=0;reset();$('tr-go').textContent='Start'};
   $('tr-go').onclick=go;
-  $('tr-diff').onchange=e=>{SPD=+e.target.value;run=false;lastLap=null;reset();$('tr-go').textContent='Start'};
-  document.querySelectorAll('.trm').forEach(b=>b.onclick=()=>{mk=b.dataset.m;M=mk==='random'?randomTrack():MAPS[mk];document.querySelectorAll('.trm').forEach(x=>x.classList.toggle('on',x===b));run=false;lastLap=null;reset();$('tr-go').textContent='Start'});
+  $('tr-diff').onchange=e=>{SPD=+e.target.value;stop()};
+  $('tr-lvl').onchange=e=>{lvl[mk]=+e.target.value;M=level(mk,lvl[mk]);stop()};
+  document.querySelectorAll('.trm').forEach(b=>b.onclick=()=>{mk=b.dataset.m;lvl[mk]=mk==='random'?0:Math.min(lvl[mk],TLV()[mk]-1);
+    M=mk==='random'?randomTrack():level(mk,lvl[mk]);document.querySelectorAll('.trm').forEach(x=>x.classList.toggle('on',x===b));stop()});
   const hold=(el,k)=>{el.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=1});['pointerup','pointerleave','pointercancel'].forEach(ev=>el.addEventListener(ev,()=>keys[k]=0))};
   hold($('tr-l'),'l');hold($('tr-r'),'r');hold($('tr-b'),'b');
   cv.addEventListener('pointerdown',e=>{e.preventDefault();if(!run){go();return}const r=cv.getBoundingClientRect();keys[e.clientX<r.left+r.width/2?'l':'r']=1});
