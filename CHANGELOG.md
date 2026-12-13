@@ -30,7 +30,7 @@ Live: https://damiencard243.github.io/blinker/ · Repo: damiencard243/blinker ·
 - Track Racer: two-key steering, auto cornering slowdown, walls, lap times, Street & Snow maps, Random track generator, difficulty (Chill 0.7× / Normal / Fast 1.3× / Insane 1.65×), Space / BRK brake, best laps per map + difficulty.
 - Track Racer levels: 10 Street + 10 Snow hand-made tracks, level picker, par time per level (beat it to unlock the next), best lap per level + difficulty. Snow gets slipperier as you go.
 - Track Racer random tracks: corners joined by straights, smooth curves, a straight at the start line; every track is test-driven by an autopilot before you get it.
-- Track Racer modes: Time trial, Race vs AI (3 bots, 3 laps, 10 Race tracks that unlock by winning, random races), Online race (room codes, up to 8, live cars via Supabase Realtime), Track editor (draw, test, save, share codes). Car collisions in AI and online races: bumps trade momentum, side hits twist you, sparks.
+- Track Racer modes: Time trial, Race vs AI (3 bots, 3 laps, 10 Race tracks that unlock by winning, random races), Online race (room codes, up to 8, live cars via Supabase Realtime), Track editor (draw, test, save, share codes). Online best laps per track + difficulty (Time trial laps post automatically when logged in; top 10 under the track and on the Leaderboard page; server floor = 60% of the autopilot lap, so impossible times are refused; SQL in laps.sql). Car collisions in AI and online races: bumps trade momentum, side hits twist you, sparks.
 - High Scores window: local top 5 + online top 10 per game (best run per Discord player).
 - The keyboard goes only to the game window you last clicked (yellow outline).
 

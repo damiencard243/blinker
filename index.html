@@ -638,6 +638,13 @@ th{position:sticky;top:0;background:var(--g);border-bottom:2px solid #808080;fon
       <p class="note">Game high scores live on the <a href="#games">Games</a> page.</p>
     </div>
   </div>
+  <div class="win" id="lapwin">
+    <div class="bar"><span>Track Racer best laps</span><i>_</i><button class="tb maxw" aria-label="Maximize window" title="Maximize">□</button><i>×</i></div>
+    <div class="demo">
+      <div class="row" style="flex-wrap:wrap"><select id="lpb-track" aria-label="Track"></select><select id="lpb-diff" aria-label="Difficulty"><option value="0.7">Chill</option><option value="1" selected>Normal</option><option value="1.3">Fast</option><option value="1.65">Insane</option></select></div>
+      <div id="lpb-box"></div>
+    </div>
+  </div>
 </section>
 <section class="page" id="p-games">
  <div class="duo">
@@ -678,6 +685,7 @@ th{position:sticky;top:0;background:var(--g);border-bottom:2px solid #808080;fon
     <canvas id="tr" width="240" height="240" aria-label="Track racer. Hold left or right to steer"></canvas>
     <div class="rc-ctl" id="tr-ctl"><button id="tr-l" aria-label="Steer left">◀</button><button id="tr-go">Start</button><button id="tr-b" aria-label="Brake">BRK</button><button id="tr-r" aria-label="Steer right">▶</button></div>
     <p class="note" style="margin:0 8px 8px;font-size:12px">Hold A / D, the arrow keys, or the left / right side of the track. Space (or BRK) brakes. You speed up on your own and slow down in corners. Last <b id="tr-last">—</b> · Best <b id="tr-best">—</b> · Par <b id="tr-par">—</b><br><span id="tr-info">Beat par to unlock the next level.</span></p>
+    <div id="tr-lb" class="trp" hidden></div>
   </div>
   <div class="win" id="lbwin">
     <div class="bar"><span>High Scores</span><i>_</i><button class="tb maxw" aria-label="Maximize window" title="Maximize">□</button><i>×</i></div>
@@ -1512,7 +1520,7 @@ function show(p){
   document.querySelectorAll('.view .cloud,.view .pop,.view .ring,.view .tier').forEach(x=>x.remove());
   document.querySelectorAll('.page').forEach(s=>s.classList.toggle('on',s.id==='p-'+p));
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.go===p));
-  closeStart();if(p==='board'&&window.lbShow)lbShow();
+  closeStart();if(p==='board'&&window.lbShow){lbShow();if(window.lpbShow)lpbShow()}
 }
 function go(p){let h='';try{h=location.hash.slice(1)}catch(e){}if(h===p)show(p);else{try{location.hash=p}catch(e){show(p)}}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){go(b.dataset.go);beep(440,0,.04)}});
@@ -1730,7 +1738,7 @@ async function loadProfile(){
       if(!user){profile=null}
       acctUI();
     });
-    if(location.hash==='#board')setTimeout(()=>window.lbShow&&lbShow(),300);
+    if(location.hash==='#board')setTimeout(()=>{window.lbShow&&lbShow();window.lpbShow&&lpbShow()},300);
     if(location.search.includes('code=')){try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}}
     acctUI();
   }catch(e){syncMsg='Accounts work on the live site (damiencard243.github.io/blinker).';acctUI();$('chstat').textContent='offline';$('chnote').textContent='Chat works on the live site.'}
@@ -1877,6 +1885,22 @@ window.lbShow=async()=>{
 };
 document.querySelectorAll('.lbb').forEach(b=>b.onclick=()=>{document.querySelectorAll('.lbb').forEach(x=>x.classList.toggle('on',x===b));lbBoard=b.dataset.b;lbShow()});
 $('lb-per').onchange=lbShow;$('lb-met').onchange=lbShow;$('lb-ref').onclick=lbShow;
+
+/* Track Racer online best laps (laps.sql) */
+window.lapBoard=async(track,spd,el,title)=>{
+  if(!el)return;if(!track){el.innerHTML='<p class="note">Random tracks have no online board. Pick a level or one of your tracks.</p>';return}
+  if(!sb){el.innerHTML='<p class="note">Online best laps load on the live site.</p>';return}
+  el.innerHTML=`<b>${esc(title||'Online best laps')}</b><p class="note">Loading…</p>`;
+  const {data,error}=await sb.rpc('lap_board',{p_track:track,p_spd:spd});
+  if(error){el.innerHTML=`<b>${esc(title||'Online best laps')}</b><p class="note">Couldn't load: ${esc(error.message)}</p>`;return}
+  el.innerHTML=`<b>${esc(title||'Online best laps')}</b><table class="lb"><thead><tr><th>#</th><th>Player</th><th>Best lap</th></tr></thead><tbody>${data.map((x,i)=>`<tr class="${user&&x.user_id===user.id?'you':''}"><td>${i+1}</td><td><span class="cn" data-uid="${x.user_id}">${avatar(x.avatar,'lbav')}${esc(x.name)}</span></td><td>${(+x.lap).toFixed(2)}s</td></tr>`).join('')||'<tr><td colspan="3">No laps yet. Set the first one!</td></tr>'}</tbody></table>
+    <p class="note">${user?'Your Time trial laps post here automatically.':'Log in with Discord (Home page) to post your laps.'}</p>`;
+  el.querySelectorAll('[data-uid]').forEach(x=>x.onclick=()=>showProfile(x.dataset.uid))};
+window.submitLap=async(track,spd,lap)=>{if(!sb||!user||!track)return null;const {data,error}=await sb.rpc('submit_lap',{p_track:track,p_spd:spd,p_lap:Math.round(lap*100)/100});return error?null:data};
+window.lpbShow=()=>{const sel=$('lpb-track');if(!sel)return;
+  if(!sel.options.length)sel.innerHTML=[['street','Street'],['snow','Snow'],['race','Race']].map(([k,n])=>`<optgroup label="${n}">${(k==='race'?TR_RACE:TR_LEVELS[k]).map((L,i)=>`<option value="${k}:${i+1}">${n} ${i+1}. ${esc(L.n)}</option>`).join('')}</optgroup>`).join('');
+  const go=()=>{const d=$('lpb-diff');lapBoard(sel.value,+d.value,$('lpb-box'),sel.options[sel.selectedIndex].text+' · '+d.options[d.selectedIndex].text)};
+  sel.onchange=go;$('lpb-diff').onchange=go;go()};
 
 /* show the background: hide every window */
 function peek(on){document.body.classList.toggle('peek',on);$('peekback').hidden=!on;if(on)$('peekback').focus()}
@@ -2175,6 +2199,11 @@ const TR_RACE=[
     const k=spec.set+spec.i;if(built[k])return built[k];
     const L=list(spec.set)[spec.i];return built[k]=makeTrack(L,spec.set==='snow'||L.s?TR.SNOW:spec.set==='race'?TR.RACE:TR.STREET,true)}
   function curSpec(){if(set==='random')return {set,seed,snow:seedSnow};const s={set,i:idx[set]};if(set==='mine'&&MINE()[s.i])s.def=MINE()[s.i];return s}
+  const hash8=t=>{let h=0x811c9dc5;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(16).padStart(8,'0')};
+  function onlineKey(){if(set==='random')return null;if(set==='mine'){const d=MINE()[idx.mine];return d?'mine:'+hash8(JSON.stringify([d.c,d.f,d.w,d.s?1:0])):null}return set+':'+(idx[set]+1)}
+  let lbTimer=0;
+  function lapUI(){const el=$('tr-lb');el.hidden=mode!=='solo';if(mode!=='solo'||!window.lapBoard)return;clearTimeout(lbTimer);
+    lbTimer=setTimeout(()=>lapBoard(onlineKey(),SPD,el,'Online best laps · '+(M.name||'')+' · '+DN[String(SPD)]),250)}
   const bkey=()=>set==='mine'?'mine:'+(M.name||'')+'@'+SPD:set+(idx[set]+1)+'@'+SPD;
   const par=()=>M.par&&(set==='street'||set==='snow')?Math.ceil(M.par/SPD*2)/2:null;
 
@@ -2225,7 +2254,7 @@ const TR_RACE=[
   /* ---- starting things ---- */
   function load(){                                         // the track shown when nothing is running
     M=track(curSpec());phase='idle';results=null;cars=[];me=null;msgT=0;
-    solo={car:TR.car(M)};lapT=0;seen=new Set([0]);prevSeg=0;trail=[];hud();setsUI();if(mode==='online'&&net.host())net.sel()}
+    solo={car:TR.car(M)};lapT=0;seen=new Set([0]);prevSeg=0;trail=[];hud();setsUI();lapUI();if(mode==='online'&&net.host())net.sel()}
   function startSolo(){M=track(curSpec());solo={car:TR.car(M)};lapT=0;seen=new Set([0]);prevSeg=0;trail=[];results=null;phase='solo';msgT=0;hud();beep(523,0,.08);beep(784,.12,.1)}
   function startRace(spec,roster){                         // roster: [{id,name,color,bot?,skill?,mistake?}]
     raceSpec=spec;M=track(spec);trail=[];sparks=[];touching.clear();results=null;endT=0;
@@ -2255,6 +2284,7 @@ const TR_RACE=[
         const P=par();if(P&&lapT<=P){const L=list(set);if(idx[set]+1<L.length&&TLV()[set]<=idx[set]+1){TLV()[set]=idx[set]+2;save();msg='LEVEL '+(idx[set]+2)+' UNLOCKED!'}else msg='UNDER PAR!';msgT=2.5;jingle()}
         else if(P){msg='PAR '+P.toFixed(1)+'s';msgT=1.5;beep(880,0,.08)}else beep(880,0,.08)}
       else beep(880,0,.08);
+      if(window.submitLap){const k=onlineKey(),t=lapT;submitLap(k,SPD,t).then(r=>{if(r==='best'){if(msgT<=0){msg='ONLINE PB!';msgT=1.5}lapUI()}})}
       lapT=0;seen=new Set([0]);hud();setsUI()}
     prevSeg=seg}
   function stepRace(dt){
