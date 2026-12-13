@@ -556,7 +556,7 @@ th{position:sticky;top:0;background:var(--g);border-bottom:2px solid #808080;fon
 .ms-grid button.boom{background:#f00}
 .n1{color:#0000ff}.n2{color:#008000}.n3{color:#f00}.n4{color:#000080}.n5{color:#800000}.n6{color:#008080}.n7{color:#000}.n8{color:#808080}
 #tr{display:block;width:100%;max-width:480px;margin:0 auto 8px;image-rendering:pixelated;touch-action:none}
-#trwin .row,#trwin .note,#trwin button{font-family:"Press Start 2P",monospace;font-size:9px;line-height:1.7}
+#trwin .row,#trwin .note,#trwin button,#trwin select{font-family:"Press Start 2P",monospace;font-size:9px;line-height:1.7}
 #rc{display:block;width:100%;max-width:360px;margin:8px auto;image-rendering:pixelated;background:#14062b;touch-action:none}
 .rc-ctl{display:flex;gap:8px;padding:0 8px 8px}.rc-ctl button{flex:1;min-height:56px;font-size:20px}
 </style>
@@ -586,7 +586,7 @@ th{position:sticky;top:0;background:var(--g);border-bottom:2px solid #808080;fon
  <div class="stack2">
   <div class="win" id="trwin">
     <div class="bar"><span>Track Racer</span><i>_</i><button class="tb maxw" aria-label="Maximize window" title="Maximize">□</button><i>×</i></div>
-    <div class="row" style="padding:8px"><button class="trm on" data-m="street">Street</button><button class="trm" data-m="snow">Snow</button><span class="ms-lcd in" id="tr-lap" style="font-size:26px">0.00</span></div>
+    <div class="row" style="padding:8px"><button class="trm on" data-m="street">Street</button><button class="trm" data-m="snow">Snow</button><button class="trm" data-m="random">Random</button><select id="tr-diff" aria-label="Difficulty"><option value=".7">Chill</option><option value="1" selected>Normal</option><option value="1.3">Fast</option><option value="1.65">Insane</option></select><span class="ms-lcd in" id="tr-lap" style="font-size:26px">0.00</span></div>
     <canvas id="tr" width="240" height="240" aria-label="Track racer. Hold left or right to steer"></canvas>
     <div class="rc-ctl"><button id="tr-l" aria-label="Steer left">◀</button><button id="tr-go">Start</button><button id="tr-r" aria-label="Steer right">▶</button></div>
     <p class="note" style="margin:0 8px 8px;font-size:12px">Hold A / D, the arrow keys, or the left / right side of the track. You speed up on your own and slow down in corners. Last <b id="tr-last">—</b> · Best <b id="tr-best">—</b></p>
@@ -1725,17 +1725,27 @@ $('chform').addEventListener('submit',async e=>{
     snow:{pts:[[50,40],[190,40],[215,70],[180,100],[215,130],[190,210],[50,210],[25,170],[70,125],[25,80]],w:30,grip:2.2,
       bg:'#dff4ff',road:'#9fb8cc',edge:'#ffffff',line:'#26a0f0',grass:'#eefaff'}};
   if(!S.games.lap)S.games.lap={};
+  let SPD=1;
+  function randomTrack(){                                 // points around a circle with random radii = a closed loop that never crosses itself
+    const n=10+Math.floor(Math.random()*5),snow=Math.random()<.4;let r=[];
+    for(let i=0;i<n;i++)r.push(i%2&&Math.random()<.6?32+Math.random()*30:70+Math.random()*38);
+    r=r.map((v,i)=>(v*4+r[(i+1)%n]+r[(i+n-1)%n])/6);       // smooth so corners are drivable
+    const pts=r.map((v,i)=>{const a=i/n*Math.PI*2-Math.PI/2+(Math.random()-.5)*.25;return [Math.round(120+Math.cos(a)*v),Math.round(120+Math.sin(a)*v)]});
+    return Object.assign({pts,w:26+Math.floor(Math.random()*6)},snow?{grip:2.2,bg:'#dff4ff',road:'#9fb8cc',edge:'#ffffff',line:'#26a0f0',grass:'#eefaff'}
+      :{grip:12,bg:'#1a0b33',road:'#3a2a5e',edge:['#ff6ad5','#26f0e0','#ffe259'][Math.floor(Math.random()*3)],line:'#ffe259',grass:'#2a0d4a'});
+  }
   let mk='street',M=MAPS.street,car,keys={l:0,r:0},run=false,last=0,lapT=0,seen=new Set(),prevSeg=0,lastLap=null,trail=[];
   const fmt=t=>t==null?'—':t.toFixed(2)+'s';
+  const bkey=()=>mk+'@'+SPD;
   function reset(){const [a,b]=M.pts;car={x:a[0]+6,y:a[1],a:Math.atan2(b[1]-a[1],b[0]-a[0]),v:0,vx:0,vy:0};lapT=0;seen=new Set();prevSeg=0;trail=[];
-    $('tr-lap').textContent='0.00';$('tr-best').textContent=fmt(S.games.lap[mk]);$('tr-last').textContent=fmt(lastLap)}
+    $('tr-lap').textContent='0.00';$('tr-best').textContent=mk==='random'?'(random)':fmt(S.games.lap[bkey()]);$('tr-last').textContent=fmt(lastLap)}
   function nearest(x,y){let bd=1e9,bi=0,nx=x,ny=y;const P=M.pts;for(let i=0;i<P.length;i++){const [ax,ay]=P[i],[bx,by]=P[(i+1)%P.length],dx=bx-ax,dy=by-ay;
     const t=Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy))),px=ax+t*dx,py=ay+t*dy,d=Math.hypot(x-px,y-py);if(d<bd){bd=d;bi=i;nx=px;ny=py}}return [bd,bi,nx,ny]}
   function step(dt){
     const steer=keys.r-keys.l;
-    car.a+=steer*2.7*dt*Math.min(1,car.v/30+.3);
-    const top=steer?56:82;                         // automatic cornering deceleration
-    car.v+=(top>car.v?40:-90)*dt;car.v=Math.max(0,car.v);
+    car.a+=steer*2.7*Math.sqrt(SPD)*dt*Math.min(1,car.v/30+.3);
+    const top=(steer?56:82)*SPD;                         // automatic cornering deceleration
+    car.v+=(top>car.v?40*SPD:-90)*dt;car.v=Math.max(0,car.v);
     const k=Math.min(1,M.grip*dt);                         // grip: low on snow, so the car slides
     car.vx+=(Math.cos(car.a)*car.v-car.vx)*k;car.vy+=(Math.sin(car.a)*car.v-car.vy)*k;
     car.x+=car.vx*dt;car.y+=car.vy*dt;
@@ -1745,7 +1755,7 @@ $('chform').addEventListener('submit',async e=>{
       if(!car.hit){beep(140,0,.08,'square');car.hit=1}trail.push([car.x,car.y,1])}else car.hit=0;
     lapT+=dt;seen.add(seg);
     if(prevSeg===M.pts.length-1&&seg===0&&seen.size>=M.pts.length-1){lastLap=lapT;
-      if(!S.games.lap[mk]||lapT<S.games.lap[mk]){S.games.lap[mk]=lapT;save();jingle()}else beep(880,0,.08);
+      if(mk!=='random'&&(!S.games.lap[bkey()]||lapT<S.games.lap[bkey()])){S.games.lap[bkey()]=lapT;save();jingle()}else beep(880,0,.08);
       lapT=0;seen=new Set([0])}
     prevSeg=seg;
   }
@@ -1768,7 +1778,8 @@ $('chform').addEventListener('submit',async e=>{
   function loop(now){const dt=Math.min(.05,(now-last)/1000||0);last=now;if(run){step(dt);$('tr-lap').textContent=lapT.toFixed(2)}draw();requestAnimationFrame(loop)}
   const go=()=>{reset();run=true;$('tr-go').textContent='Restart';beep(523,0,.08);beep(784,.12,.1)};
   $('tr-go').onclick=go;
-  document.querySelectorAll('.trm').forEach(b=>b.onclick=()=>{mk=b.dataset.m;M=MAPS[mk];document.querySelectorAll('.trm').forEach(x=>x.classList.toggle('on',x===b));run=false;lastLap=null;reset();$('tr-go').textContent='Start'});
+  $('tr-diff').onchange=e=>{SPD=+e.target.value;run=false;lastLap=null;reset();$('tr-go').textContent='Start'};
+  document.querySelectorAll('.trm').forEach(b=>b.onclick=()=>{mk=b.dataset.m;M=mk==='random'?randomTrack():MAPS[mk];document.querySelectorAll('.trm').forEach(x=>x.classList.toggle('on',x===b));run=false;lastLap=null;reset();$('tr-go').textContent='Start'});
   const hold=(el,k)=>{el.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=1});['pointerup','pointerleave','pointercancel'].forEach(ev=>el.addEventListener(ev,()=>keys[k]=0))};
   hold($('tr-l'),'l');hold($('tr-r'),'r');
   cv.addEventListener('pointerdown',e=>{e.preventDefault();if(!run){go();return}const r=cv.getBoundingClientRect();keys[e.clientX<r.left+r.width/2?'l':'r']=1});
