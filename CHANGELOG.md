@@ -8,6 +8,19 @@ Live: https://damiencard243.github.io/blinker/ · Repo: damiencard243/blinker ·
 - Background themes in Settings: Vapor sunset, Midnight purple, Teal grid, Mall pink, Win95 teal (saved with your other settings).
 - Pixel dancing man, Concepts page (About Me in progress: bi flag + Switch 2 friend code slot), 🖼 show-background button, Homepage with Chat / Account / Stream / Donate boxes.
 
+## shooter.exe (the main Vapor Frenzy mode)
+- Its own highlighted **🔫 SHOOTER.EXE · MAIN MODE** tab, first in the Vapor Frenzy menu (quick play buttons, stats), plus entries in Play / Multiplayer / Custom.
+- Top-down arena shooter: WASD move, mouse aim, click/hold to shoot, R reload, 1-6 pick a class (changes on your next life); phones: left side moves, right side aims + shoots, buttons for reload / hit cart / car.
+- 6 classes: Triggerman (rifle), Shotgun (8 pellets), Sniper, Spray N' Pray (SMG), Rocketeer (splash), Vapor Blaster (bouncing shots).
+- **V = hit your cart**: your character lifts a cart and blows a vapor cloud (works while moving, heals a little).
+- **Cars**: E to get in/out, W/S/A/D drive, keep aiming + shooting out the window, run people over, cars take damage and explode, respawn after 12 s.
+- Modes: Free-for-All, Team Deathmatch, Zone; **custom rules** (score to win, time limit, health %, move speed, cars on/off, power-ups on/off, friendly fire, which classes are allowed).
+- 20 generated maps (Neon Arena, Mall Rats, Rooftops, Vapor Maze, Crossfire, Ring Road, Islands, Parking Lot, Food Court, Arcade, Dead Mall, Glitch City, Neon Labyrinth, Sunset Pillars, Bowl, Chrome Yard, Synth Highway, Pixel Garden, Blinker Bunker, Vaporwave Plaza), follow camera.
+- Respawns, kill feed, kill streaks (Killing Spree → Blinker Legend), health regen, Geek Bar (speed) + cart (+40 HP) power-ups.
+- 0-11 bots (easy/normal/hard) that path around walls, aim and use the zone; online rooms up to 12 (host fills with bots, picks the map/mode/rules; everyone decides hits on themselves); room chat + moderation work here too.
+- Map editor: walls, spawns, cars, zone, 4 sizes, colors, remix a generated map, advanced options, save 20, share codes, community upload + official maps.
+- Your kills / deaths / wins / best streak and class choice save to your account. Own soundtrack: Trigger Happy FM.
+
 ## Vapor Frenzy tab (full screen)
 - Vapor Frenzy has its own taskbar tab and fills the whole screen. In-game menu (☰ Menu or Esc): Play (time trial, race vs AI, bumper cars vs AI, Pixel Duel vs CPU), Multiplayer (online race, bumper cars, Pixel Duel rooms), Custom (track, arena and duel map editors, play your own maps), Leaderboards. ⚙ Options (or O) opens a side panel with every setting for the current mode (track/level/arena/map, difficulty, weapon, endless, auto-restart, room codes, editor tools). The menu pauses offline games. Minesweeper and Neon Racer stay on the Games page.
 - **Bump Royale** (Bumper Cars): 16 cars on big zoomed-out arenas (Royale Bowl, Mega Plaza, Donut XL, Ice Rink XL), no shrinking. Power-ups spawn over time: Speed, Giant (bigger, heavier, hits harder), Shield, Shockwave (blasts nearby cars away), +3 Boosts. Traps pop up after a 1 s blink: oil (slow + slippery), ice (freezes you 1.3 s), barriers (block you for a few seconds). Last car standing wins the round, first to 2; after 100 s the car closest to the middle wins. vs 15 bots, or online rooms of up to 16 where the host can fill empty spots with bots (host spawns power-ups/traps and runs the bots for everyone).
