@@ -8,6 +8,10 @@ Live: https://damiencard243.github.io/blinker/ · Repo: damiencard243/blinker ·
 - Background themes in Settings: Vapor sunset, Midnight purple, Teal grid, Mall pink, Win95 teal (saved with your other settings).
 - Pixel dancing man, Concepts page (About Me in progress: bi flag + Switch 2 friend code slot), 🖼 show-background button, Homepage with Chat / Account / Stream / Donate boxes.
 
+## Lite mode
+- First visit asks: Full site or Lite (recommends Lite on Kindle/Silk and low-memory devices). Lite = cart + Geek Bar only, flat background, no music autoplay, screensaver, dancer or desktop icons. Switch back with "Full site" on the taskbar, or Settings > Lite mode.
+- Older-browser safety: removed ?. and ?? syntax, CSS fallbacks for inset / aspect-ratio / overflow clip.
+
 ## Music
 - VaporAmp: 18 chiptune / vaporwave songs synthesized live with the Web Audio API.
 - Autoplays after the first click, loops, Music on/off; picks a random song every time the site opens.
