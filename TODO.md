@@ -46,7 +46,7 @@
   - [x] Vapor Tron (neon light-cycles, trails, crash = out)
   - [x] Snake Royale (8–16 snakes, pellets, cut each other off)
   - [x] Pixel Tanks (top-down tanks, bouncing shots)
-- [x] **shooter.exe** (done Dec 13; still to do: an online shooter.exe leaderboard needs a small SQL change to the scores table): Vertix.io-style top-down shooter and the MAIN Vapor Frenzy game mode
+- [x] **shooter.exe** (done Dec 13; online leaderboard via sx.sql; bots don't drive cars): Vertix.io-style top-down shooter and the MAIN Vapor Frenzy game mode
   - Its own highlighted section in Vapor Frenzy (featured at the top of the menu, styled as the headline game)
   - WASD move + mouse aim/shoot (twin sticks on phones); ~6 classes (Sniper, Shotgun, SMG, Rocket, Pistol, bouncing Vapor Blaster) with different damage / fire rate / spread / range / reload
   - **Cars you can drive and shoot out of** (hop in/out with a key; drive with the bumper-car physics while aiming and shooting from the window; cars can be blown up)

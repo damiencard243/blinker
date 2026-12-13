@@ -19,6 +19,9 @@ Live: https://damiencard243.github.io/blinker/ · Repo: damiencard243/blinker ·
 - Respawns, kill feed, kill streaks (Killing Spree → Blinker Legend), health regen, Geek Bar (speed) + cart (+40 HP) power-ups.
 - 0-11 bots (easy/normal/hard) that path around walls, aim and use the zone; online rooms up to 12 (host fills with bots, picks the map/mode/rules; everyone decides hits on themselves); room chat + moderation work here too.
 - Map editor: walls, spawns, cars, zone, 4 sizes, colors, remix a generated map, advanced options, save 20, share codes, community upload + official maps.
+- **V hits your cart: +30 HP** (6 s cooldown, shown in the HUD; bots use it when hurt). Cart power-ups give +40 HP.
+- **Owner Aimbot** class (key 7), only for the site owner's account: Spray N' Pray stats, but every bullet homes straight into the nearest enemy. Other players' games only accept it from the owner's account.
+- **Online shooter.exe leaderboard**: your kills in each match post automatically when you're logged in (best match per player, top 10) under Leaderboards and on the shooter.exe tab, plus the High Scores window (sx.sql).
 - Your kills / deaths / wins / best streak and class choice save to your account. Own soundtrack: Trigger Happy FM.
 
 ## Vapor Frenzy tab (full screen)
