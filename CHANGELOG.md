@@ -15,6 +15,7 @@ Live: https://damiencard243.github.io/blinker/ · Repo: damiencard243/blinker ·
 ## Accounts & online (Supabase + Discord login)
 - Discord OAuth login, cloud save sync (saves table), profiles with display names.
 - Live chatroom (messages table, realtime, 3 s slow mode, server-set names).
+- Leaderboard page in the taskbar (blinkers: preset vs custom, all-time/week).
 - Online games leaderboard (scores table, server-set names, RLS). SQL in scores.sql.
 - Public profiles + Edit profile (name, bio, opt-in stats). Blinker leaderboard (Preset 10 s vs Custom, all-time/week, blinkers/longest) from a `rips` table.
 - Anti-spam: site cooldown on +1 / quick hits, plus a server trigger that refuses overlapping rips (400/day cap). Blinker length 5–20 s.
@@ -25,6 +26,7 @@ Live: https://damiencard243.github.io/blinker/ · Repo: damiencard243/blinker ·
 - Track Racer: two-key steering, auto cornering slowdown, walls, lap times, Street & Snow maps, Random track generator, difficulty (Chill 0.7× / Normal / Fast 1.3× / Insane 1.65×), Space / BRK brake, best laps per map + difficulty.
 - Track Racer levels: 10 Street + 10 Snow hand-made tracks, level picker, par time per level (beat it to unlock the next), best lap per level + difficulty. Snow gets slipperier as you go.
 - Track Racer random tracks: corners joined by straights, smooth curves, a straight at the start line; every track is test-driven by an autopilot before you get it.
+- Track Racer modes: Time trial, Race vs AI (3 bots, 3 laps, 10 Race tracks that unlock by winning, random races), Online race (room codes, up to 8, live cars via Supabase Realtime), Track editor (draw, test, save, share codes).
 - High Scores window: local top 5 + online top 10 per game (best run per Discord player).
 - The keyboard goes only to the game window you last clicked (yellow outline).
 

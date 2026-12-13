@@ -17,8 +17,16 @@
 - [ ] Puffco Link: read and mirror a real device
 - [ ] Donation links (Ko-fi / Cash App)
 - [ ] Track Racer: post lap times to an online leaderboard (needs a `laps` table)
-- [ ] Track Racer: custom map editor (draw street/snow tracks, save and share them)
+- [x] Track Racer: custom map editor (draw street/snow tracks, save and share them)
 - [ ] More games
+
+## Added Dec 13 (round 3) — done
+- [x] Leaderboard has its own page (taskbar), out of Concepts
+- [x] Track Racer modes: Time trial · Race vs AI · Online race · Track editor
+- [x] Race vs AI: 3 bots, 3 laps, countdown, positions, bumping; 10 wide Race tracks (win to unlock the next) + random tracks
+- [x] Online race: 4-letter room codes, up to 8 players, host picks the track (levels, random, or their own), live ghost cars, results (Supabase Realtime, no tables)
+- [x] Track editor: place/drag corners, road width, corner size, snow, live checks, autopilot test drive, save (30), share codes, play in any mode
+- [ ] Ask: what else for backgrounds? (themes are done)
 
 ## Added Dec 13 (round 2) — code done, run online.sql
 - [x] Public profiles: click a name in chat or on the leaderboard (avatar, bio, blinker stats if they opted in)
