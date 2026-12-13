@@ -635,6 +635,14 @@ th{position:sticky;top:0;background:var(--g);border-bottom:2px solid #808080;fon
 #gd{display:block;width:100%;image-rendering:pixelated;background:#000;touch-action:none}#p-vf #gd{width:min(100%,calc((100vh - 200px)*4/3));margin:6px auto}
 #p-vf #fe{width:min(100%,calc((100vh - 120px)*16/9));max-width:none;margin:6px auto}
 #p-vf .rc-ctl{max-width:520px;margin:0 auto 6px}
+#vf-chat{position:absolute;left:0;bottom:0;width:min(360px,96vw);height:min(52%,420px);z-index:5;display:flex;flex-direction:column;background:var(--face,#c0c0c0);border:2px solid;border-color:var(--hi) var(--lo) var(--lo) var(--hi);box-shadow:6px 0 24px rgba(0,0,0,.5)}
+#vf-chat[hidden]{display:none!important}#vf-chat .bar{display:flex;justify-content:space-between;align-items:center}
+.vfc-tabs{display:flex;gap:4px;padding:4px}.vfc-tabs button{flex:1;min-height:30px}.vfc-tabs button.on{background:#fff;font-weight:700}
+#vfc-room,#vfc-site{flex:1;min-height:0;display:flex;flex-direction:column;padding:0 4px 4px}#vfc-room[hidden],#vfc-site[hidden]{display:none!important}
+#vfc-log{flex:1;overflow:auto;background:#fff;border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo);padding:4px;font-size:13px}#vfc-log p{margin:2px 0;word-break:break-word}
+#vfc-site .hchat{flex:1;height:auto!important;min-height:0}
+#vf-toast{position:absolute;left:8px;bottom:8px;z-index:4;display:grid;gap:4px;pointer-events:none;max-width:min(360px,80vw)}#vf-toast p{margin:0;background:#000b;color:#fff;padding:4px 8px;font-size:13px;border-left:3px solid #ff2fa0}
+.vfm-mini{min-height:22px!important;padding:0 6px;font-size:11px;margin-left:4px}
 #vf-opts{position:absolute;right:0;top:48px;bottom:0;width:min(380px,94vw);z-index:4;display:flex;flex-direction:column;background:var(--face,#c0c0c0);border:2px solid;border-color:var(--hi) var(--lo) var(--lo) var(--hi);box-shadow:-6px 0 24px rgba(0,0,0,.5)}
 #vf-opts[hidden]{display:none!important}
 #vf-opts .bar{display:flex;justify-content:space-between;align-items:center}
@@ -698,7 +706,7 @@ th{position:sticky;top:0;background:var(--g);border-bottom:2px solid #808080;fon
 </section>
 <section class="page" id="p-vf">
   <div class="win kbd" id="vfwin">
-    <div id="vf-hud"><button id="vf-menub" title="Menu (Esc)">☰ Menu</button><b id="vf-now">Vapor Frenzy</b><button id="vf-optb" title="Options for this mode (O)">⚙ Options</button></div>
+    <div id="vf-hud"><button id="vf-menub" title="Menu (Esc)">☰ Menu</button><b id="vf-now">Vapor Frenzy</b><button id="vf-chatb" title="Chat (T)">💬 Chat</button><button id="vf-optb" title="Options for this mode (O)">⚙ Options</button></div>
     <div class="bar"><span>Vapor Frenzy</span><i>_</i><button class="tb maxw" aria-label="Maximize window" title="Maximize">□</button><i>×</i></div>
     <div class="vf-tabs" role="tablist" aria-label="Game"><button class="vft on" data-vf="race" role="tab">Racing</button><button class="vft" data-vf="bump" role="tab">Bumper Cars</button><button class="vft" data-vf="duel" role="tab">Pixel Duel</button><button class="vft" data-vf="edit" role="tab">Track Editor</button></div>
     <div class="vf-sub" id="vf-sub"></div>
@@ -776,6 +784,11 @@ th{position:sticky;top:0;background:var(--g);border-bottom:2px solid #808080;fon
   </div>
   </div>
     <div id="vf-opts" hidden><div class="bar"><span id="vf-optt">Options</span><button class="tb" id="vf-optx" aria-label="Close options">×</button></div><div id="vf-optsb"><div id="vf-opts-tr"></div><div id="vf-opts-fe"></div><div id="vf-opts-gd"></div></div></div>
+    <div id="vf-chat" hidden><div class="bar"><span>💬 Chat</span><button class="tb" id="vfc-x" aria-label="Close chat">×</button></div>
+      <div class="vfc-tabs"><button data-ct="room" class="on">Room</button><button data-ct="site">Site chatroom</button></div>
+      <div id="vfc-room"><div id="vfc-log" aria-live="polite"></div><form id="vfc-form" class="row"><input id="vfc-in" maxlength="120" placeholder="Talk to your room" autocomplete="off" aria-label="Room chat message"><button>Send</button></form><p class="note" id="vfc-note">Room chat is only for the online room you're in. Press T to chat, Enter to send.</p></div>
+      <div id="vfc-site" hidden></div></div>
+    <div id="vf-toast" aria-live="polite"></div>
     <div id="vf-menu" role="dialog" aria-label="Vapor Frenzy menu"><div class="vfm-box">
       <h2 class="vfm-t">VAPOR FRENZY</h2>
       <div class="vfm-tabs" role="tablist"><button data-mt="play" class="on">Play</button><button data-mt="multi">Multiplayer</button><button data-mt="custom">Custom</button><button data-mt="community">Community</button><button data-mt="boards">Leaderboards</button></div>
@@ -2802,14 +2815,14 @@ $('tr-ctl').hidden=EDIT;
         $('tn-new').onclick=()=>this.join(Array.from({length:4},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.random()*24|0]).join(''));
         $('tn-join').onclick=()=>{const v=$('tn-code').value.trim().toUpperCase();if(/^[A-Z]{4}$/.test(v))this.join(v);else $('tn-msg').textContent='Codes are 4 letters.'};return}
       box.innerHTML=`<div class="row"><b>Room ${this.room}</b><button id="tn-copy">Copy code</button><button id="tn-leave">Leave</button></div>
-        <div>${this.players.map((p,i)=>`<span style="display:inline-block;margin:2px 8px 2px 0"><b style="color:${COLORS[i%8]};text-shadow:1px 1px 0 #000">■</b> ${esc(p.name)}${i===0?' (host)':''}${p.id===this.myId?' (you)':''}</span>`).join('')}</div>
+        <div>${this.players.map((p,i)=>`<span style="display:inline-block;margin:2px 8px 2px 0"><b style="color:${COLORS[i%8]};text-shadow:1px 1px 0 #000">■</b> ${esc(p.name)}${i===0?' (host)':''}${p.id===this.myId?' (you)':''}${vfModBtns(p.id,this.myId)}</span>`).join('')}</div>
         ${(royale||partyOn)&&this.host()?`<label class="f"><input type="checkbox" id="tn-bots" ${botFill?'checked':''}> Fill empty spots with bots (up to ${royale?16:8} cars)</label>`:''}
-        <p class="note">${royale?(this.host()?'You\'re the host: pick an arena above, then press Start. Up to 16 players.':'Waiting for the host to start. Up to 16 players.'):this.host()?'You\'re the host: pick a track above, then press Start race.':'Waiting for the host to pick a track and start.'}</p>`;
+        <p class="note">${royale?(this.host()?'You\'re the host: pick an arena above, then press Start. Up to 16 players.':'Waiting for the host to start. Up to 16 players.'):this.host()?'You\'re the host: pick the track or field above, then press Start.':'Waiting for the host to pick a track and start.'}</p>`;
       if($('tn-bots'))$('tn-bots').onchange=e=>{botFill=e.target.checked};
       $('tn-leave').onclick=()=>{this.leave();load()};$('tn-copy').onclick=()=>{try{navigator.clipboard.writeText(this.room)}catch(e){}}},
-    join(code){
+    join(code){if(window.vfJoinBlocked&&vfJoinBlocked(code))return;
       this.leave();const me=this.who();this.room=code;this.joined=Date.now();
-      const ch=sb.channel('tr-'+code,{config:{broadcast:{self:false},presence:{key:me.id}}});this.ch=ch;
+      const ch=sb.channel('tr-'+code,{config:{broadcast:{self:false},presence:{key:me.id}}});this.ch=ch;window.vfNet=this;ch.on('broadcast',{event:'chat'},({payload:q})=>window.vfChatIn&&vfChatIn(q,this));ch.on('broadcast',{event:'kick'},({payload:q})=>window.vfKickIn&&vfKickIn(q,this));
       ch.on('presence',{event:'sync'},()=>{const st=ch.presenceState();
           this.players=Object.values(st).map(a=>a[0]).filter(Boolean).sort((a,b)=>a.t-b.t||(a.id<b.id?-1:1)).slice(0,royale?16:8);
           cars.forEach(r=>{if(r.remote&&!this.players.some(p=>p.id===r.id))r.gone=true});
@@ -3528,13 +3541,13 @@ $('tr-ctl').hidden=EDIT;
         $('fn-new').onclick=()=>this.join(Array.from({length:4},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.random()*24|0]).join(''));
         $('fn-join').onclick=()=>{const v=$('fn-code').value.trim().toUpperCase();if(/^[A-Z]{4}$/.test(v))this.join(v);else $('fn-msg').textContent='Codes are 4 letters.'};return}
       const gun=this.players.some(p=>p.w==='gun');
-      box.innerHTML=`<div class="row"><b>Room ${this.room}</b><button id="fn-leave">Leave</button></div><div>${this.players.map((p,i)=>`<span style="margin-right:12px"><b style="color:${i?'#26f0e0':'#ff2fa0'};text-shadow:1px 1px 0 #000">■</b> ${esc(p.name)} (${gun?'Gun':WPN[p.w]?WPN[p.w].name:'Sword'})${i===0?' (host)':''}${p.id===this.myId?' (you)':''}</span>`).join('')}</div>
+      box.innerHTML=`<div class="row"><b>Room ${this.room}</b><button id="fn-leave">Leave</button></div><div>${this.players.map((p,i)=>`<span style="margin-right:12px"><b style="color:${i?'#26f0e0':'#ff2fa0'};text-shadow:1px 1px 0 #000">■</b> ${esc(p.name)} (${gun?'Gun':WPN[p.w]?WPN[p.w].name:'Sword'})${i===0?' (host)':''}${p.id===this.myId?' (you)':''}${vfModBtns(p.id,this.myId)}</span>`).join('')}</div>
         <p class="note">${this.players.length<2?'Waiting for an opponent…':this.host()?'Pick the map, then press Start.':'The host picks the map and starts.'}${gun?' Gun match: both players get guns.':''}</p>`;
       $('fn-leave').onclick=()=>{this.leave();phase='menu';P=[];this.ui();hud()}},
     who(){let id='';try{id=sessionStorage.getItem('fe-id')}catch(e){}if(!id){id='p'+Math.random().toString(36).slice(2,9);try{sessionStorage.setItem('fe-id',id)}catch(e){}}
       this.myId=(typeof user!=='undefined'&&user)?user.id:id;return {id:this.myId,name:((typeof profile!=='undefined'&&profile&&profile.display_name)||cName()).slice(0,12),w:$('fe-wpn').value}},
-    join(code){this.leave();const me=this.who();this.room=code;this.t=Date.now();
-      const ch=sb.channel('duel-'+code,{config:{broadcast:{self:false},presence:{key:me.id}}});this.ch=ch;
+    join(code){if(window.vfJoinBlocked&&vfJoinBlocked(code))return;this.leave();const me=this.who();this.room=code;this.t=Date.now();
+      const ch=sb.channel('duel-'+code,{config:{broadcast:{self:false},presence:{key:me.id}}});this.ch=ch;window.vfNet=this;ch.on('broadcast',{event:'chat'},({payload:q})=>window.vfChatIn&&vfChatIn(q,this));ch.on('broadcast',{event:'kick'},({payload:q})=>window.vfKickIn&&vfKickIn(q,this));
       const R=q=>{const f=P[(q&&q.i)|0];return f&&f.remote?f:null};
       ch.on('presence',{event:'sync'},()=>{const all=Object.values(ch.presenceState()).map(a=>a[0]).filter(Boolean).sort((a,b)=>a.t-b.t||(a.id<b.id?-1:1));
           if(all.findIndex(p=>p.id===this.myId)>=maxP()){this.leave();$('fe-net').innerHTML=`<p class="note">That room is full (${maxP()} players).</p>`;return}
@@ -3764,7 +3777,7 @@ $('tr-ctl').hidden=EDIT;
     P=[{id:'me',name:cName()}].concat(Array.from({length:nbots},(_,i)=>({id:'b'+i,name:BN[i%15]+' Bot',bot:true,skill:sk})));wins={};rnd=1;results=null;roundStart();ui()}
   $('gd-go').onclick=()=>{$('gd-go').blur();if(mode==='ai')startAI();else if(mode==='online')net.start()};
   /* ---- online rooms (Supabase Realtime) ---- */
-  const net={room:null,ch:null,players:[],
+  const net={room:null,ch:null,players:[],get myId(){return myId},
     host(){return this.room&&this.players.length&&this.players[0].id===myId},
     who(){let id='';try{id=sessionStorage.getItem('gd-id')}catch(e){}if(!id){id='g'+Math.random().toString(36).slice(2,9);try{sessionStorage.setItem('gd-id',id)}catch(e){}}
       myId=(typeof user!=='undefined'&&user)?user.id:id;return {id:myId,name:((typeof profile!=='undefined'&&profile&&profile.display_name)||cName()).slice(0,16)}},
@@ -3772,11 +3785,11 @@ $('tr-ctl').hidden=EDIT;
       if(!this.room){box.innerHTML=`<div class="row"><button id="gn-new">Make room</button><input id="gn-code" maxlength="4" placeholder="CODE" aria-label="Room code" style="width:7em;text-transform:uppercase"><button id="gn-join">Join</button></div><p class="note" id="gn-msg">Up to 16 players. Bots can fill empty spots.</p>`;
         $('gn-new').onclick=()=>this.join(Array.from({length:4},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.random()*24|0]).join(''));
         $('gn-join').onclick=()=>{const v=$('gn-code').value.trim().toUpperCase();if(/^[A-Z]{4}$/.test(v))this.join(v);else $('gn-msg').textContent='Codes are 4 letters.'};return}
-      box.innerHTML=`<div class="row"><b>Room ${this.room}</b><button id="gn-copy">Copy code</button><button id="gn-leave">Leave</button></div><div>${this.players.map((p,i)=>`<span style="display:inline-block;margin:2px 8px 2px 0"><b style="color:${COL[i%16]};text-shadow:1px 1px 0 #000">■</b> ${esc(p.name)}${i===0?' (host)':''}${p.id===myId?' (you)':''}</span>`).join('')}</div>
+      box.innerHTML=`<div class="row"><b>Room ${this.room}</b><button id="gn-copy">Copy code</button><button id="gn-leave">Leave</button></div><div>${this.players.map((p,i)=>`<span style="display:inline-block;margin:2px 8px 2px 0"><b style="color:${COL[i%16]};text-shadow:1px 1px 0 #000">■</b> ${esc(p.name)}${i===0?' (host)':''}${p.id===myId?' (you)':''}${vfModBtns(p.id,this.myId)}</span>`).join('')}</div>
         ${this.host()?`<label class="f"><input type="checkbox" id="gn-bots" ${botFill?'checked':''}> Fill with bots (Bots setting)</label>`:''}<p class="note">${this.host()?'You\'re the host: pick a map, then press Start.':'Waiting for the host to start.'}</p>`;
       $('gn-leave').onclick=()=>{this.leave();ui()};$('gn-copy').onclick=()=>{try{navigator.clipboard.writeText(this.room)}catch(e){}};if($('gn-bots'))$('gn-bots').onchange=e=>{botFill=e.target.checked}},
-    join(code){this.leave();const me=this.who();this.room=code;this.joined=Date.now();
-      const ch=sb.channel('gd-'+code,{config:{broadcast:{self:false},presence:{key:me.id}}});this.ch=ch;
+    join(code){if(window.vfJoinBlocked&&vfJoinBlocked(code))return;this.leave();const me=this.who();this.room=code;this.joined=Date.now();
+      const ch=sb.channel('gd-'+code,{config:{broadcast:{self:false},presence:{key:me.id}}});this.ch=ch;window.vfNet=this;ch.on('broadcast',{event:'chat'},({payload:q})=>window.vfChatIn&&vfChatIn(q,this));ch.on('broadcast',{event:'kick'},({payload:q})=>window.vfKickIn&&vfKickIn(q,this));
       ch.on('presence',{event:'sync'},()=>{this.players=Object.values(ch.presenceState()).map(a=>a[0]).filter(Boolean).sort((a,b)=>a.t-b.t||(a.id<b.id?-1:1)).slice(0,16);ui()})
         .on('broadcast',{event:'full'},({payload:q})=>{if(!this.host())this.applyFull(q)})
         .on('broadcast',{event:'t'},({payload:q})=>{if(!this.host())this.applyTick(q)})
@@ -3911,6 +3924,45 @@ $('tr-ctl').hidden=EDIT;
   window.vfGo=(g,sb2)=>{pick(g,sb2);started=true;hud();menu(false);setOpts(false)};
   window.vfShow=()=>{GAME=MODES[tab].p;if(!started)menu(true)};
   hud();menu(false);
+}
+
+/* ---------- Vapor Frenzy in-game chat (room chat + the site chatroom) and moderation for the owner and mods ---------- */
+{
+  let open=false,tab='room',ignore=new Set(),lastSend=0,home=null,kicked={};
+  window.vfBanned=false;
+  async function banCheck(){try{if(typeof sb==='undefined'||!sb||!user){vfBanned=false;return}const {data}=await sb.from('bans').select('until').eq('user_id',user.id).maybeSingle();vfBanned=!!(data&&(!data.until||new Date(data.until)>new Date()))}catch(e){}}
+  setInterval(banCheck,60000);setTimeout(banCheck,4000);
+  const toast=(h,ms)=>{const t=$('vf-toast');if(!t||open)return;const p=document.createElement('p');p.innerHTML=h;t.append(p);while(t.children.length>4)t.firstChild.remove();setTimeout(()=>p.remove(),ms||5000)};
+  window.vfSay=t=>{toast(esc(t),5000);const n=$('vfc-note');if(n)n.textContent=t};
+  window.vfJoinBlocked=code=>{if(vfBanned){vfSay('You are banned from chat and online play right now.');return true}if(kicked[code]&&Date.now()-kicked[code]<600000){vfSay('A moderator removed you from that room. Try another room.');return true}return false};
+  const isUser=id=>/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(id));
+  window.vfModBtns=(id,me)=>{if(!MOD.me||id===me)return '';return ` <button class="vfm-mini" data-vfkick="${esc(id)}" title="Remove from this room">Kick</button>`+(isUser(id)?`<button class="vfm-mini" data-vfprof="${esc(id)}" title="Profile, timeout, ban">Ban…</button>`:'')};
+  function line(q){const uid=isUser(q.uid)?q.uid:null,badge=uid&&MOD.ids.has(uid)?(uid===MOD.ownerId?' <span class="badge own">OWNER</span>':' <span class="badge">MOD</span>'):'';
+    return `<b>${esc(String(q.name||'player').slice(0,16))}</b>${badge}: ${esc(String(q.t||'').slice(0,120))}`}
+  window.vfChatIn=(q,net)=>{if(!q||typeof q.t!=='string'||ignore.has(String(q.id)))return;const L=$('vfc-log');if(!L)return;const p=document.createElement('p');
+    p.innerHTML=line(q)+` <button class="vfm-mini" data-vfmute="${esc(String(q.id))}" title="Hide this player's messages">Mute</button>`+(MOD.me?vfModBtns(String(q.id),net.myId):'');
+    L.append(p);while(L.children.length>80)L.firstChild.remove();L.scrollTop=L.scrollHeight;toast(line(q));beep(1200,0,.03)};
+  window.vfKickIn=(q,net)=>{if(!q||String(q.id)!==String(net.myId))return;if(!MOD.ids.has(String(q.by)))return;kicked[net.room]=Date.now();try{net.leave();net.ui&&net.ui()}catch(e){}vfSay('A moderator removed you from the room.')};
+  function send(e){e.preventDefault();const inp=$('vfc-in'),t=inp.value.trim().slice(0,120);if(!t)return;const net=window.vfNet;
+    if(!net||!net.room){$('vfc-note').textContent='Join an online room first (Menu → Multiplayer). Use the Site chatroom tab to talk to everyone.';return}
+    if(vfBanned){$('vfc-note').textContent='You are banned from chat right now.';return}
+    if(Date.now()-lastSend<1200){$('vfc-note').textContent='Slow down a little.';return}lastSend=Date.now();
+    const q={id:net.myId,uid:typeof user!=='undefined'&&user?user.id:null,name:((typeof profile!=='undefined'&&profile&&profile.display_name)||cName()).slice(0,16),t};
+    net.send('chat',q);vfChatIn(q,net);inp.value=''}
+  function siteIn(){if(home)return;const L=$('chlog');if(!L)return;home=L.parentNode;['chlog','chform','chnote'].forEach(id=>$('vfc-site').append($(id)))}
+  function siteOut(){if(!home)return;['chlog','chform','chnote'].forEach(id=>home.append($(id)));home=null}
+  function setTab(t){tab=t;document.querySelectorAll('[data-ct]').forEach(b=>b.classList.toggle('on',b.dataset.ct===t));$('vfc-room').hidden=t!=='room';$('vfc-site').hidden=t!=='site';if(t==='site')siteIn();else siteOut()}
+  function show(on){open=on;$('vf-chat').hidden=!on;if(on){setTab(tab);setTimeout(()=>{const i=tab==='room'?$('vfc-in'):$('chin');if(i&&!i.disabled)i.focus()},0);$('vf-toast').innerHTML=''}else{siteOut();document.activeElement&&document.activeElement.blur()}}
+  $('vf-chatb').onclick=e=>{e.currentTarget.blur();show(!open)};$('vfc-x').onclick=()=>show(false);
+  document.querySelectorAll('[data-ct]').forEach(b=>b.onclick=()=>setTab(b.dataset.ct));
+  $('vfc-form').addEventListener('submit',send);
+  addEventListener('keydown',e=>{if(pageId()!=='p-vf'||window.vfMenuOpen)return;const typing=/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName);if(!typing&&e.key.toLowerCase()==='t'&&!e.ctrlKey&&!e.metaKey){e.preventDefault();show(true)}if(typing&&e.key==='Escape'&&open){e.stopImmediatePropagation();show(false)}},true);
+  addEventListener('hashchange',()=>{if(open&&location.hash!=='#vf')show(false)});
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-vfkick],[data-vfprof],[data-vfmute]');if(!b)return;e.preventDefault();
+    if(b.dataset.vfmute){ignore.add(b.dataset.vfmute);b.closest('p')&&b.closest('p').remove();return}
+    if(!MOD.me)return;
+    if(b.dataset.vfprof){showProfile(b.dataset.vfprof);return}
+    const net=window.vfNet;if(net&&net.room&&user){net.send('kick',{id:b.dataset.vfkick,by:user.id});vfSay('Kicked them from the room. Use Ban… for a timeout or ban.')}});
 }
 
 /* ---------- Vapor Frenzy community maps (maps.sql): share, review queue, official maps, plays + likes ---------- */
