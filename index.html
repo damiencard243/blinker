@@ -623,6 +623,36 @@ th{position:sticky;top:0;background:var(--g);border-bottom:2px solid #808080;fon
 #tr{display:block;width:100%;max-width:480px;margin:0 auto 8px;image-rendering:pixelated;touch-action:none}
 #fe{display:block;width:100%;max-width:640px;margin:0 auto 6px;image-rendering:pixelated;background:#000}
 #trwin[hidden],#fewin[hidden]{display:none!important}
+#p-vf.on{position:fixed;left:0;top:0;right:0;bottom:40px;z-index:6;background:#07021a}
+#p-vf #vfwin{position:absolute;inset:0;margin:0;display:flex;flex-direction:column;border:0;box-shadow:none;background:radial-gradient(ellipse at 50% 120%,#3a0a5e,#07021a 70%)}
+#p-vf .vf-tabs,#p-vf .vf-sub,#p-vf #vfwin>.bar{display:none!important}
+#vf-hud{display:flex;align-items:center;gap:8px;padding:6px 8px;background:rgba(10,0,30,.75);border-bottom:2px solid #ff2fa0;z-index:3}
+#vf-hud b{flex:1;text-align:center;color:#7cf9ff;font:10px 'Press Start 2P',monospace;text-shadow:2px 2px #ff2fa0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#vf-hud button{min-height:34px;font:9px 'Press Start 2P',monospace}
+#vf-stage{flex:1;min-height:0;position:relative;overflow:auto;display:flex;flex-direction:column;justify-content:center;transition:padding .2s}
+#vf-stage .note,#vf-stage label.f{color:#e8e0ff}
+#p-vf #tr{width:min(100%,calc(100vh - 210px));max-width:none;margin:6px auto}
+#p-vf #fe{width:min(100%,calc((100vh - 120px)*16/9));max-width:none;margin:6px auto}
+#p-vf .rc-ctl{max-width:520px;margin:0 auto 6px}
+#vf-opts{position:absolute;right:0;top:48px;bottom:0;width:min(380px,94vw);z-index:4;display:flex;flex-direction:column;background:var(--face,#c0c0c0);border:2px solid;border-color:var(--hi) var(--lo) var(--lo) var(--hi);box-shadow:-6px 0 24px rgba(0,0,0,.5)}
+#vf-opts[hidden]{display:none!important}
+#vf-opts .bar{display:flex;justify-content:space-between;align-items:center}
+#vf-optsb{overflow:auto;padding:4px;flex:1}#vf-optsb .trp{display:grid;gap:6px}#vf-optsb .row{flex-wrap:wrap}
+#vf-optsb select,#vf-optsb input[type=text],#vf-optsb textarea{max-width:100%}
+@media(min-width:900px){#vfwin.optson #vf-stage{padding-right:min(380px,94vw)}}
+#vf-menu{position:absolute;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;background:rgba(7,2,26,.72);backdrop-filter:blur(2px);padding:12px}
+#vf-menu[hidden]{display:none!important}
+.vfm-box{width:min(640px,100%);max-height:100%;overflow:auto;background:linear-gradient(#1a0640,#2b0a5a);border:3px solid #ff2fa0;box-shadow:0 0 0 3px #7cf9ff,0 0 40px #ff2fa0;padding:14px;color:#fff}
+.vfm-t{margin:0 0 12px;text-align:center;font:20px 'Press Start 2P',monospace;color:#ffe259;text-shadow:3px 3px #ff2fa0,6px 6px #3a0a5e}
+.vfm-tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:10px}.vfm-tabs button{flex:1 1 120px;min-height:38px;font:9px 'Press Start 2P',monospace}
+.vfm-tabs button.on{background:#ffe259;color:#3a0a5e}
+#vfm-list{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+#vfm-list h3{grid-column:1/-1;margin:6px 0 0;font:10px 'Press Start 2P',monospace;color:#7cf9ff}
+.vfm-i{display:grid;gap:4px;text-align:left;min-height:64px;padding:8px 10px;background:#c0c0c0}
+.vfm-i b{font:10px 'Press Start 2P',monospace;color:#000080}.vfm-i small{color:#222;line-height:1.3}
+.vfm-i.cur{outline:3px solid #ffe259}.vfm-i:disabled{opacity:.55}
+.vfm-foot{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:12px;flex-wrap:wrap}.vfm-foot small{color:#cbb8ff}
+#vfm-resume{min-height:40px;font:10px 'Press Start 2P',monospace}
 .vf-tabs{display:flex;gap:4px;padding:8px 8px 0;flex-wrap:wrap}.vft{flex:1 1 110px;min-height:40px;font:10px 'Press Start 2P',monospace}
 .vft.on{border-color:var(--lo) var(--hi) var(--hi) var(--lo);background:#fff;color:#000080}
 .vf-sub{display:flex;gap:4px;padding:6px 8px 0;flex-wrap:wrap}.vfs{min-height:32px;padding:0 14px}.vfs.on{border-color:var(--lo) var(--hi) var(--hi) var(--lo);background:#fff;font-weight:700}
@@ -642,7 +672,7 @@ th{position:sticky;top:0;background:var(--g);border-bottom:2px solid #808080;fon
         <button id="lb-ref">Refresh</button></div>
       <div id="lb-box"></div>
       <p class="note" id="lb-note">Only rips made while logged in count. Turn on "Show my stats" in Edit profile (Account box on Home) to appear here. Preset = the standard 10 s blinker; Custom = any other length (5–20 s). Click a name to see their profile.</p>
-      <p class="note">Game high scores live on the <a href="#games">Games</a> page.</p>
+      <p class="note">Play Vapor Frenzy in its own <a href="#vf">Vapor Frenzy</a> tab; Minesweeper and Neon Racer high scores are on the <a href="#games">Games</a> page.</p>
     </div>
   </div>
   <div class="win" id="lapwin">
@@ -660,34 +690,13 @@ th{position:sticky;top:0;background:var(--g);border-bottom:2px solid #808080;fon
     </div>
   </div>
 </section>
-<section class="page" id="p-games">
- <div class="duo">
-  <div class="win" id="mswin">
-    <div class="bar"><span>Minesweeper</span><i>_</i><button class="tb maxw" aria-label="Maximize window" title="Maximize">□</button><i>×</i></div>
-    <div class="ms-top">
-      <span class="ms-lcd in" id="ms-left">010</span>
-      <button id="ms-face" aria-label="New game"></button>
-      <span class="ms-lcd in" id="ms-time">000</span>
-    </div>
-    <div class="row" style="padding:0 8px 8px">
-      <select id="ms-lvl" aria-label="Difficulty"><option value="9,9,10">Beginner</option><option value="16,16,40">Intermediate</option><option value="16,30,99">Expert</option></select>
-      <button id="ms-flag" aria-pressed="false">Flag mode: off</button>
-    </div>
-    <div class="ms-grid in" id="ms-grid"></div>
-    <p class="note" style="margin:0 8px 8px;font-size:12px">Right-click (or Flag mode on a phone) to flag. Best: <b id="ms-best">—</b></p>
-  </div>
-  <div class="win" id="rcwin">
-    <div class="bar"><span>Neon Racer</span><i>_</i><button class="tb maxw" aria-label="Maximize window" title="Maximize">□</button><i>×</i></div>
-    <canvas id="rc" width="120" height="180" aria-label="Neon Racer game. Use left and right arrows to dodge"></canvas>
-    <div class="rc-ctl"><button id="rc-l" aria-label="Steer left">◀</button><button id="rc-go">Start</button><button id="rc-r" aria-label="Steer right">▶</button></div>
-    <p class="note" style="margin:0 8px 8px;font-size:12px">Arrow keys or A / D to dodge. Best: <b id="rc-best">0</b></p>
-  </div>
- </div>
- <div class="stack2">
-  <div class="win" id="vfwin">
+<section class="page" id="p-vf">
+  <div class="win kbd" id="vfwin">
+    <div id="vf-hud"><button id="vf-menub" title="Menu (Esc)">☰ Menu</button><b id="vf-now">Vapor Frenzy</b><button id="vf-optb" title="Options for this mode (O)">⚙ Options</button></div>
     <div class="bar"><span>Vapor Frenzy</span><i>_</i><button class="tb maxw" aria-label="Maximize window" title="Maximize">□</button><i>×</i></div>
     <div class="vf-tabs" role="tablist" aria-label="Game"><button class="vft on" data-vf="race" role="tab">Racing</button><button class="vft" data-vf="bump" role="tab">Bumper Cars</button><button class="vft" data-vf="duel" role="tab">Pixel Duel</button><button class="vft" data-vf="edit" role="tab">Track Editor</button></div>
     <div class="vf-sub" id="vf-sub"></div>
+    <div id="vf-stage">
     <div id="trwin">
     <div class="row" style="padding:8px;flex-wrap:wrap"><select id="tr-mode" aria-label="Game mode" hidden><option value="solo">Time trial</option><option value="ai">Race vs AI</option><option value="online">Online race</option><option value="bump">Bumper cars vs AI</option><option value="bumpon">Bumper cars online</option><option value="bedit">Arena editor</option><option value="edit">Track editor</option></select><span id="tr-sets" class="row" style="gap:4px;flex-wrap:wrap"></span><select id="tr-lvl" aria-label="Level"></select><select id="tr-diff" aria-label="Difficulty"><option value=".7">Chill</option><option value="1" selected>Normal</option><option value="1.3">Fast</option><option value="1.65">Insane</option></select><span class="ms-lcd in" id="tr-lap" style="font-size:26px">0.00</span></div>
     <div id="tr-net" class="trp" hidden></div>
@@ -737,6 +746,39 @@ th{position:sticky;top:0;background:var(--g);border-bottom:2px solid #808080;fon
     <div id="fe-nopc" hidden><p class="note" style="padding:12px">Pixel Duel needs a keyboard. Play it on a PC.</p></div>
   </div>
   </div>
+    <div id="vf-opts" hidden><div class="bar"><span id="vf-optt">Options</span><button class="tb" id="vf-optx" aria-label="Close options">×</button></div><div id="vf-optsb"><div id="vf-opts-tr"></div><div id="vf-opts-fe"></div></div></div>
+    <div id="vf-menu" role="dialog" aria-label="Vapor Frenzy menu"><div class="vfm-box">
+      <h2 class="vfm-t">VAPOR FRENZY</h2>
+      <div class="vfm-tabs" role="tablist"><button data-mt="play" class="on">Play</button><button data-mt="multi">Multiplayer</button><button data-mt="custom">Custom</button><button data-mt="boards">Leaderboards</button></div>
+      <div id="vfm-list"></div>
+      <div class="vfm-foot"><button id="vfm-resume">▶ Resume</button><small>Esc opens this menu · O opens options</small></div>
+    </div></div>
+  </div>
+</section>
+<section class="page" id="p-games">
+ <div class="duo">
+  <div class="win" id="mswin">
+    <div class="bar"><span>Minesweeper</span><i>_</i><button class="tb maxw" aria-label="Maximize window" title="Maximize">□</button><i>×</i></div>
+    <div class="ms-top">
+      <span class="ms-lcd in" id="ms-left">010</span>
+      <button id="ms-face" aria-label="New game"></button>
+      <span class="ms-lcd in" id="ms-time">000</span>
+    </div>
+    <div class="row" style="padding:0 8px 8px">
+      <select id="ms-lvl" aria-label="Difficulty"><option value="9,9,10">Beginner</option><option value="16,16,40">Intermediate</option><option value="16,30,99">Expert</option></select>
+      <button id="ms-flag" aria-pressed="false">Flag mode: off</button>
+    </div>
+    <div class="ms-grid in" id="ms-grid"></div>
+    <p class="note" style="margin:0 8px 8px;font-size:12px">Right-click (or Flag mode on a phone) to flag. Best: <b id="ms-best">—</b></p>
+  </div>
+  <div class="win" id="rcwin">
+    <div class="bar"><span>Neon Racer</span><i>_</i><button class="tb maxw" aria-label="Maximize window" title="Maximize">□</button><i>×</i></div>
+    <canvas id="rc" width="120" height="180" aria-label="Neon Racer game. Use left and right arrows to dodge"></canvas>
+    <div class="rc-ctl"><button id="rc-l" aria-label="Steer left">◀</button><button id="rc-go">Start</button><button id="rc-r" aria-label="Steer right">▶</button></div>
+    <p class="note" style="margin:0 8px 8px;font-size:12px">Arrow keys or A / D to dodge. Best: <b id="rc-best">0</b></p>
+  </div>
+ </div>
+ <div class="stack2">
   <div class="win" id="lbwin">
     <div class="bar"><span>High Scores</span><i>_</i><button class="tb maxw" aria-label="Maximize window" title="Maximize">□</button><i>×</i></div>
     <div id="lb" style="padding:8px;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));font-family:'Press Start 2P',monospace;font-size:9px;line-height:1.8"></div>
@@ -838,6 +880,7 @@ body.peek .wrap,body.peek .icons,body.peek .task,body.peek .smenu{display:none!i
 .dancer{position:fixed;right:10px;bottom:46px;z-index:35;width:32px;height:48px;background:none;border:0;box-shadow:none;padding:0;min-height:0;filter:drop-shadow(2px 2px 0 #3b0a6b) drop-shadow(0 0 6px #ff6ad5)}
 .dancer:active{background:none}
 .dancer[hidden]{display:none}
+body:has(#p-vf.on) .dancer,body:has(#p-vf.on) .peekb{display:none!important}
 .dancer svg{width:100%;height:100%;animation:bob .4s steps(2) infinite;overflow:visible;shape-rendering:crispEdges}
 .dancer g{visibility:hidden;animation:fr var(--sp,.8s) infinite}
 .dancer g:nth-of-type(1){animation-delay:calc(var(--sp,.8s) * -1)}
@@ -1543,6 +1586,7 @@ $('dlgok').addEventListener('click',()=>showDlg(false));$('dlgx').addEventListen
 
 /* ---------- pages, taskbar, start menu ---------- */
 const IC={
+  vf:'<rect x="1" y="4" width="14" height="9" fill="#3a0a5e"/><rect x="2" y="5" width="12" height="7" fill="#ff2fa0"/><rect x="3" y="9" width="10" height="2" fill="#7cf9ff"/><rect x="6" y="6" width="4" height="3" fill="#ffe259"/><rect x="3" y="12" width="3" height="3" fill="#000"/><rect x="10" y="12" width="3" height="3" fill="#000"/>',
   board:'<rect x="3" y="2" width="10" height="5" fill="#ffd34d"/><rect x="1" y="3" width="2" height="3" fill="#ffd34d"/><rect x="13" y="3" width="2" height="3" fill="#ffd34d"/><rect x="4" y="7" width="8" height="2" fill="#e0a800"/><rect x="7" y="9" width="2" height="3" fill="#e0a800"/><rect x="4" y="12" width="8" height="2" fill="#000"/><rect x="5" y="3" width="1" height="3" fill="#fff"/>',
   games:'<rect x="2" y="5" width="12" height="7" fill="#808080"/><rect x="3" y="6" width="10" height="5" fill="#c0c0c0"/><rect x="4" y="8" width="3" height="1" fill="#000"/><rect x="5" y="7" width="1" height="3" fill="#000"/><rect x="10" y="7" width="1" height="1" fill="#c00"/><rect x="11" y="9" width="1" height="1" fill="#00c"/>',
   home:'<rect x="7" y="1" width="2" height="1" fill="#c00"/><rect x="5" y="2" width="6" height="2" fill="#c00"/><rect x="3" y="4" width="10" height="2" fill="#c00"/><rect x="4" y="6" width="8" height="9" fill="#ffd800"/><rect x="7" y="10" width="2" height="5" fill="#8a5a3a"/><rect x="5" y="8" width="2" height="2" fill="#26a0f0"/><rect x="9" y="8" width="2" height="2" fill="#26a0f0"/>',
@@ -1559,7 +1603,7 @@ const IC={
   off:'<rect x="3" y="3" width="10" height="10" fill="#c00"/><rect x="7" y="1" width="2" height="7" fill="#fff"/>'
 };
 const ic=k=>`<svg class="ic" viewBox="0 0 16 16" aria-hidden="true">${IC[k]}</svg>`;
-const PAGES=[['home','Home'],['rip','Rip'],['stats','Stats'],['shelf','Shelf'],['geek','Geek Bar'],['puffco','Puffco'],['extras','Extras'],['games','Games'],['board','Leaderboard'],['concepts','Concepts'],['config','Settings']];
+const PAGES=[['home','Home'],['rip','Rip'],['stats','Stats'],['shelf','Shelf'],['geek','Geek Bar'],['puffco','Puffco'],['extras','Extras'],['vf','Vapor Frenzy'],['games','Games'],['board','Leaderboard'],['concepts','Concepts'],['config','Settings']];
 $('tabs').innerHTML=PAGES.map(([k,n])=>`<button data-go="${k}" aria-label="${n}">${ic(k)}<span>${n}</span></button>`).join('');
 $('snav').innerHTML=PAGES.map(([k,n])=>`<button role="menuitem" data-go="${k}">${ic(k)}${n}</button>`).join('')+
   `<hr><button role="menuitem" id="smmusic" class="mtoggle">${ic('extras')}<span>Music: On</span></button><button role="menuitem" id="smss">${ic('ss')}Screensaver</button><button role="menuitem" class="fsbtn">${ic('fs')}Fullscreen</button><hr><button role="menuitem" id="smoff">${ic('off')}Shut Down…</button>`;
@@ -1571,7 +1615,7 @@ function show(p){
   document.querySelectorAll('.view .cloud,.view .pop,.view .ring,.view .tier').forEach(x=>x.remove());
   document.querySelectorAll('.page').forEach(s=>s.classList.toggle('on',s.id==='p-'+p));
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.go===p));
-  closeStart();if(p==='board'&&window.lbShow){lbShow();if(window.lpbShow)lpbShow();if(window.bpbShow)bpbShow()}
+  closeStart();if(p==='vf'&&window.vfShow)vfShow();if(p==='board'&&window.lbShow){lbShow();if(window.lpbShow)lpbShow();if(window.bpbShow)bpbShow()}
 }
 function go(p){let h='';try{h=location.hash.slice(1)}catch(e){}if(h===p)show(p);else{try{location.hash=p}catch(e){show(p)}}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){go(b.dataset.go);beep(440,0,.04)}});
@@ -2738,6 +2782,7 @@ const TR_RACE=[
   /* ---- loop + controls ---- */
   function loop(now){const dt=Math.min(.05,(now-last)/1000||0);last=now;if(msgT>0)msgT-=dt;
     if($('trwin').hidden){requestAnimationFrame(loop);return}
+    if(window.vfPaused){draw();requestAnimationFrame(loop);return}
     if(phase==='solo'){stepSolo(dt);$('tr-lap').textContent=lapT.toFixed(2)}else if(phase==='count'||phase==='go'){if(M.arena)stepBump(dt);else stepRace(dt);$('tr-lap').textContent=raceT.toFixed(2)}
     draw();requestAnimationFrame(loop)}
   const hold=(el,k)=>{el.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=1});['pointerup','pointerleave','pointercancel'].forEach(ev=>el.addEventListener(ev,()=>keys[k]=0))};
@@ -2748,7 +2793,7 @@ const TR_RACE=[
     if(!driving()){if(!$('tr-go').disabled)$('tr-go').click();return}const r=cv.getBoundingClientRect();keys[e.clientX<r.left+r.width/2?'l':'r']=1});
   cv.addEventListener('pointermove',e=>{if(mode==='edit')ed.move(e);if(mode==='bedit')bed.move(e)});
   ['pointerup','pointerleave','pointercancel'].forEach(ev=>cv.addEventListener(ev,()=>{keys.l=keys.r=0;if(mode==='edit')ed.up();if(mode==='bedit')bed.up()}));
-  const onGames=()=>pageId()==='p-games';
+  const onGames=()=>pageId()==='p-vf'&&!window.vfMenuOpen;
   document.addEventListener('keydown',e=>{if(!onGames()||GAME!=='tr'||mode==='edit'||mode==='bedit'||/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName))return;const k=e.key.toLowerCase();if(k==='a'||k==='arrowleft')keys.l=1;if(k==='d'||k==='arrowright')keys.r=1;
     if(M&&M.arena){if(k==='w'||k==='arrowup'){keys.f=1;e.preventDefault()}if(k==='s'||k==='arrowdown'){keys.k=1;e.preventDefault()}if(e.code==='Space'){e.preventDefault();keys.u=1}return}
     if(e.code==='Space'&&driving()){e.preventDefault();keys.b=1}});
@@ -3116,7 +3161,7 @@ const TR_RACE=[
   $('fe-map').onchange=e=>{e.target.blur();if(phase==='menu'||phase==='over'){loadMap(selDef());P=[];banner=''}if(mode==='online'&&net.host())net.sendMap()};
   $('fe-endless').onchange=e=>{e.target.blur();if(mode==='online'&&net.host())net.sendMap()};
   $('fe-wpn').onchange=e=>{e.target.blur();net.retrack()};$('fe-cpu').onchange=e=>e.target.blur();
-  const mine=()=>pageId()==='p-games'&&GAME==='fe'&&!/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName);
+  const mine=()=>pageId()==='p-vf'&&!window.vfMenuOpen&&GAME==='fe'&&!/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName);
   const K={a:'l',d:'r',w:'j',s:'d',e:'e'};
   document.addEventListener('keydown',e=>{if(!mine())return;const k=e.key.toLowerCase();
     if(K[k]){keys[K[k]]=1;e.preventDefault()}
@@ -3128,7 +3173,7 @@ const TR_RACE=[
   cv.addEventListener('pointerdown',e=>{if(mode==='edit'){ed.down(e);return}if(phase==='menu'&&!$('fe-go').disabled)$('fe-go').click()});
   cv.addEventListener('pointermove',e=>{if(mode==='edit')ed.move(e)});cv.addEventListener('pointerup',()=>{if(mode==='edit')ed.up()});
   addEventListener('pagehide',()=>net.leave());
-  let last=0;function loop(now){const dt=Math.min(.033,(now-last)/1000||0);last=now;if(pageId()==='p-games'&&!$('fewin').hidden){step(dt);draw()}requestAnimationFrame(loop)}
+  let last=0;function loop(now){const dt=Math.min(.033,(now-last)/1000||0);last=now;if(pageId()==='p-vf'&&!$('fewin').hidden){if(!window.vfPaused)step(dt);draw()}requestAnimationFrame(loop)}
   hud();requestAnimationFrame(loop);
   }
 }
@@ -3150,10 +3195,52 @@ const TR_RACE=[
   document.querySelector('.vf-tabs').addEventListener('click',e=>{const b=e.target.closest('[data-vf]');if(b){b.blur();pick(b.dataset.vf)}});
   $('vf-sub').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){b.blur();pick(tab,b.dataset.s)}});
   window.vfPick=pick;pick('race');
+
+  /* full-screen page: in-game menu + options drawer (the old on-page controls live in the drawer now) */
+  const mv=(el,to)=>{if(el)$(to).append(el)};
+  [...$('trwin').children].filter(c=>c.classList.contains('row')&&c.querySelector('#tr-mode')).forEach(c=>mv(c,'vf-opts-tr'));
+  ['tr-net','tr-bed','tr-ed','tr-auto','tr-lb'].forEach(i=>mv($(i),'vf-opts-tr'));
+  [...$('fe-pc').children].filter(c=>c.classList.contains('row')&&c.querySelector('#fe-mode')).forEach(c=>mv(c,'vf-opts-fe'));
+  ['fe-ed','fe-net'].forEach(i=>mv($(i),'vf-opts-fe'));
+  [...$('fe-pc').querySelectorAll(':scope>p.note')].forEach(c=>mv(c,'vf-opts-fe'));
+  const ITEMS={
+    play:[['Racing',[['race','solo','Time trial','Beat par to unlock the next of 20 levels'],['race','ai','Race vs AI','10 tracks against CPU racers']]],
+          ['Bumper Cars',[['bump','bump','Bumper cars vs AI','Knock everyone off the arena (W / S / A / D, Space boost)']]],
+          ['Pixel Duel',[['duel','cpu','Pixel Duel vs CPU','Swords, spears and guns. Keyboard only (PC)']]]],
+    multi:[['Online rooms',[['race','online','Online race','Make or join a room with a code'],['bump','bumpon','Online bumper cars','Rooms with friends, bots optional'],['duel','online','Online Pixel Duel','1v1 rooms (PC)']]]],
+    custom:[['Editors',[['edit','edit','Track editor','Draw a racing track, test drive, share codes'],['bump','bedit','Arena editor','Shape, grip, shrink, posts and walls'],['duel','edit','Pixel Duel map editor','Blocks, platforms, spawns, background']]],
+            ['Your maps',[['race','solo','Play your tracks','Pick one of your tracks in Options',1],['bump','bump','Play your arenas','Pick one of your arenas in Options',1],['duel','cpu','Play your duel maps','Pick one of your maps in Options',1]]]]};
+  const NAMES={};Object.values(ITEMS).forEach(gs=>gs.forEach(([,l])=>l.forEach(([g,sb,n])=>{if(!NAMES[g+'/'+sb])NAMES[g+'/'+sb]=n})));
+  const isOnline=()=>/online|bumpon/.test(cur[tab]);
+  let mtab='play',started=false;
+  function setOpts(on){$('vf-opts').hidden=!on;$('vfwin').classList.toggle('optson',on);$('vf-optt').textContent='Options · '+(NAMES[tab+'/'+cur[tab]]||'');
+    const p=MODES[tab].p;$('vf-opts-tr').hidden=p!=='tr';$('vf-opts-fe').hidden=p!=='fe'}
+  function hud(){$('vf-now').textContent=NAMES[tab+'/'+cur[tab]]||'Vapor Frenzy'}
+  function list(){
+    if(mtab==='boards'){$('vfm-list').innerHTML=`<h3>Leaderboards</h3><button class="vfm-i" data-board="1"><b>Racing best laps</b><small>Online best laps per track and speed</small></button><button class="vfm-i" data-board="1"><b>Bumper cars</b><small>Points, bumps and survival time</small></button><button class="vfm-i" data-lap="1"><b>This track's laps</b><small>Opens the lap list for the track you're on (Options)</small></button>`;return}
+    $('vfm-list').innerHTML=ITEMS[mtab].map(([h,l])=>`<h3>${h}</h3>`+l.map(([g,sb,n,d,o])=>`<button class="vfm-i ${g===tab&&sb===cur[g]&&started&&!o?'cur':''}" data-g="${g}" data-s="${sb}" ${o?'data-o="1"':''}><b>${n}</b><small>${d}</small></button>`).join('')).join('')}
+  function menu(on){window.vfMenuOpen=on;$('vf-menu').hidden=!on;window.vfPaused=on&&!isOnline();
+    $('vfm-resume').hidden=!started;if(on){list();setTimeout(()=>{const b=$('vf-menu').querySelector('.vfm-i.cur')||$('vf-menu').querySelector('.vfm-tabs .on');b&&b.focus()},0)}}
+  $('vf-menu').addEventListener('click',e=>{
+    const t=e.target.closest('[data-mt]');if(t){mtab=t.dataset.mt;$('vf-menu').querySelectorAll('[data-mt]').forEach(b=>b.classList.toggle('on',b===t));list();return}
+    if(e.target.closest('[data-board]')){menu(false);go('board');return}
+    if(e.target.closest('[data-lap]')){menu(false);if(tab!=='race')pick('race','solo');setOpts(true);const lb=$('tr-lb');lb&&lb.scrollIntoView({block:'nearest'});return}
+    const b=e.target.closest('[data-g]');if(!b)return;beep(660,0,.05);
+    pick(b.dataset.g,b.dataset.s);started=true;hud();menu(false);
+    setOpts(!!b.dataset.o||isOnline()||/edit/.test(b.dataset.s))});
+  $('vfm-resume').onclick=()=>menu(false);
+  $('vf-menub').onclick=e=>{e.currentTarget.blur();menu(true)};
+  $('vf-optb').onclick=e=>{e.currentTarget.blur();setOpts($('vf-opts').hidden)};
+  $('vf-optx').onclick=()=>setOpts(false);
+  addEventListener('keydown',e=>{if(pageId()!=='p-vf')return;const typing=/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName);
+    if(e.key==='Escape'){e.preventDefault();if(typing)document.activeElement.blur();if(started||!window.vfMenuOpen)menu(!window.vfMenuOpen||!started);return}
+    if(!typing&&!window.vfMenuOpen&&e.key.toLowerCase()==='o'&&!(GAME==='tr'&&/edit/.test(cur[tab]))){setOpts($('vf-opts').hidden)}});
+  window.vfShow=()=>{GAME=MODES[tab].p;if(!started)menu(true)};
+  hud();menu(false);
 }
 
 /* ---------- home ---------- */
-const HOME_DESC={board:'Top blinkers, preset vs custom',games:'Vapor Frenzy (racing, bumper cars, Pixel Duel), Minesweeper, Neon Racer',rip:'Hold the cart, auto rip, skins',stats:'Charts, rip log, totals',shelf:'Finished carts and Geek Bars',geek:'Geek Bar puff counter',
+const HOME_DESC={vf:'Full-screen racing, bumper cars, Pixel Duel, editors and online rooms',board:'Top blinkers, preset vs custom',games:'Minesweeper, Neon Racer',rip:'Hold the cart, auto rip, skins',stats:'Charts, rip log, totals',shelf:'Finished carts and Geek Bars',geek:'Geek Bar puff counter',
   puffco:'Peak Pro and Core simulator',extras:'VaporAmp music, screensaver',concepts:'Ideas being built next',config:'Sounds, sizes, reset'};
 function renderHome(){
   const d=day();

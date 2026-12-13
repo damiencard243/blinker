@@ -8,6 +8,9 @@ Live: https://damiencard243.github.io/blinker/ · Repo: damiencard243/blinker ·
 - Background themes in Settings: Vapor sunset, Midnight purple, Teal grid, Mall pink, Win95 teal (saved with your other settings).
 - Pixel dancing man, Concepts page (About Me in progress: bi flag + Switch 2 friend code slot), 🖼 show-background button, Homepage with Chat / Account / Stream / Donate boxes.
 
+## Vapor Frenzy tab (full screen)
+- Vapor Frenzy has its own taskbar tab and fills the whole screen. In-game menu (☰ Menu or Esc): Play (time trial, race vs AI, bumper cars vs AI, Pixel Duel vs CPU), Multiplayer (online race, bumper cars, Pixel Duel rooms), Custom (track, arena and duel map editors, play your own maps), Leaderboards. ⚙ Options (or O) opens a side panel with every setting for the current mode (track/level/arena/map, difficulty, weapon, endless, auto-restart, room codes, editor tools). The menu pauses offline games. Minesweeper and Neon Racer stay on the Games page.
+
 ## Accounts
 - Log in with Discord OR a website account (email + password: sign up with a display name, confirm by email, log in, forgot password reset link, change password). Both save your whole save (stats, game progress, unlocks, custom tracks/arenas/duel maps, settings, Twitch channel) to the cloud.
 
