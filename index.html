@@ -1729,21 +1729,25 @@ $('chform').addEventListener('submit',async e=>{
   const fmt=t=>t==null?'—':t.toFixed(2)+'s';
   function reset(){const [a,b]=M.pts;car={x:a[0]+6,y:a[1],a:Math.atan2(b[1]-a[1],b[0]-a[0]),v:0,vx:0,vy:0};lapT=0;seen=new Set();prevSeg=0;trail=[];
     $('tr-lap').textContent='0.00';$('tr-best').textContent=fmt(S.games.lap[mk]);$('tr-last').textContent=fmt(lastLap)}
-  function nearest(x,y){let bd=1e9,bi=0;const P=M.pts;for(let i=0;i<P.length;i++){const [ax,ay]=P[i],[bx,by]=P[(i+1)%P.length],dx=bx-ax,dy=by-ay;
-    const t=Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy))),px=ax+t*dx,py=ay+t*dy,d=Math.hypot(x-px,y-py);if(d<bd){bd=d;bi=i}}return [bd,bi]}
+  function nearest(x,y){let bd=1e9,bi=0,nx=x,ny=y;const P=M.pts;for(let i=0;i<P.length;i++){const [ax,ay]=P[i],[bx,by]=P[(i+1)%P.length],dx=bx-ax,dy=by-ay;
+    const t=Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy))),px=ax+t*dx,py=ay+t*dy,d=Math.hypot(x-px,y-py);if(d<bd){bd=d;bi=i;nx=px;ny=py}}return [bd,bi,nx,ny]}
   function step(dt){
-    const steer=keys.r-keys.l,[d,seg]=nearest(car.x,car.y),off=d>M.w/2;
+    const steer=keys.r-keys.l;
     car.a+=steer*2.7*dt*Math.min(1,car.v/30+.3);
-    const top=off?28:steer?56:82;                         // automatic cornering deceleration
+    const top=steer?56:82;                         // automatic cornering deceleration
     car.v+=(top>car.v?40:-90)*dt;car.v=Math.max(0,car.v);
     const k=Math.min(1,M.grip*dt);                         // grip: low on snow, so the car slides
     car.vx+=(Math.cos(car.a)*car.v-car.vx)*k;car.vy+=(Math.sin(car.a)*car.v-car.vy)*k;
-    car.x=Math.max(4,Math.min(236,car.x+car.vx*dt));car.y=Math.max(4,Math.min(236,car.y+car.vy*dt));
+    car.x+=car.vx*dt;car.y+=car.vy*dt;
+    const [d,seg,nx,ny]=nearest(car.x,car.y),lim=M.w/2-3;
+    if(d>lim){                                             // hit the barrier: push back onto the track and lose speed
+      car.x=nx+(car.x-nx)/d*lim;car.y=ny+(car.y-ny)/d*lim;car.v*=.55;car.vx*=.3;car.vy*=.3;
+      if(!car.hit){beep(140,0,.08,'square');car.hit=1}trail.push([car.x,car.y,1])}else car.hit=0;
     lapT+=dt;seen.add(seg);
     if(prevSeg===M.pts.length-1&&seg===0&&seen.size>=M.pts.length-1){lastLap=lapT;
       if(!S.games.lap[mk]||lapT<S.games.lap[mk]){S.games.lap[mk]=lapT;save();jingle()}else beep(880,0,.08);
       lapT=0;seen=new Set([0])}
-    prevSeg=seg;if(off&&Math.random()<.3)trail.push([car.x,car.y,1]);
+    prevSeg=seg;
   }
   function draw(){
     c.fillStyle=M.grass;c.fillRect(0,0,240,240);
