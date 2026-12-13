@@ -588,8 +588,8 @@ th{position:sticky;top:0;background:var(--g);border-bottom:2px solid #808080;fon
     <div class="bar"><span>Track Racer</span><i>_</i><button class="tb maxw" aria-label="Maximize window" title="Maximize">□</button><i>×</i></div>
     <div class="row" style="padding:8px"><button class="trm on" data-m="street">Street</button><button class="trm" data-m="snow">Snow</button><button class="trm" data-m="random">Random</button><select id="tr-diff" aria-label="Difficulty"><option value=".7">Chill</option><option value="1" selected>Normal</option><option value="1.3">Fast</option><option value="1.65">Insane</option></select><span class="ms-lcd in" id="tr-lap" style="font-size:26px">0.00</span></div>
     <canvas id="tr" width="240" height="240" aria-label="Track racer. Hold left or right to steer"></canvas>
-    <div class="rc-ctl"><button id="tr-l" aria-label="Steer left">◀</button><button id="tr-go">Start</button><button id="tr-r" aria-label="Steer right">▶</button></div>
-    <p class="note" style="margin:0 8px 8px;font-size:12px">Hold A / D, the arrow keys, or the left / right side of the track. You speed up on your own and slow down in corners. Last <b id="tr-last">—</b> · Best <b id="tr-best">—</b></p>
+    <div class="rc-ctl"><button id="tr-l" aria-label="Steer left">◀</button><button id="tr-go">Start</button><button id="tr-b" aria-label="Brake">BRK</button><button id="tr-r" aria-label="Steer right">▶</button></div>
+    <p class="note" style="margin:0 8px 8px;font-size:12px">Hold A / D, the arrow keys, or the left / right side of the track. Space (or BRK) brakes. You speed up on your own and slow down in corners. Last <b id="tr-last">—</b> · Best <b id="tr-best">—</b></p>
   </div>
   <div class="win" id="lbwin">
     <div class="bar"><span>High Scores</span><i>_</i><button class="tb maxw" aria-label="Maximize window" title="Maximize">□</button><i>×</i></div>
@@ -1756,7 +1756,7 @@ $('chform').addEventListener('submit',async e=>{
     return Object.assign({pts,w:26+Math.floor(Math.random()*6)},snow?{grip:2.2,bg:'#dff4ff',road:'#9fb8cc',edge:'#ffffff',line:'#26a0f0',grass:'#eefaff'}
       :{grip:12,bg:'#1a0b33',road:'#3a2a5e',edge:['#ff6ad5','#26f0e0','#ffe259'][Math.floor(Math.random()*3)],line:'#ffe259',grass:'#2a0d4a'});
   }
-  let mk='street',M=MAPS.street,car,keys={l:0,r:0},run=false,last=0,lapT=0,seen=new Set(),prevSeg=0,lastLap=null,trail=[];
+  let mk='street',M=MAPS.street,car,keys={l:0,r:0,b:0},run=false,last=0,lapT=0,seen=new Set(),prevSeg=0,lastLap=null,trail=[];
   const fmt=t=>t==null?'—':t.toFixed(2)+'s';
   const bkey=()=>mk+'@'+SPD;
   const DN={'0.7':'Chill','1':'Normal','1.3':'Fast','1.65':'Insane'};
@@ -1768,7 +1768,7 @@ $('chform').addEventListener('submit',async e=>{
     const steer=keys.r-keys.l;
     car.a+=steer*2.7*Math.sqrt(SPD)*dt*Math.min(1,car.v/30+.3);
     const top=(steer?56:82)*SPD;                         // automatic cornering deceleration
-    car.v+=(top>car.v?40*SPD:-90)*dt;car.v=Math.max(0,car.v);
+    car.v+=(keys.b?-150*SPD:top>car.v?40*SPD:-90)*dt;car.v=Math.max(0,car.v);   // Space = brake
     const k=Math.min(1,M.grip*dt);                         // grip: low on snow, so the car slides
     car.vx+=(Math.cos(car.a)*car.v-car.vx)*k;car.vy+=(Math.sin(car.a)*car.v-car.vy)*k;
     car.x+=car.vx*dt;car.y+=car.vy*dt;
@@ -1804,12 +1804,12 @@ $('chform').addEventListener('submit',async e=>{
   $('tr-diff').onchange=e=>{SPD=+e.target.value;run=false;lastLap=null;reset();$('tr-go').textContent='Start'};
   document.querySelectorAll('.trm').forEach(b=>b.onclick=()=>{mk=b.dataset.m;M=mk==='random'?randomTrack():MAPS[mk];document.querySelectorAll('.trm').forEach(x=>x.classList.toggle('on',x===b));run=false;lastLap=null;reset();$('tr-go').textContent='Start'});
   const hold=(el,k)=>{el.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=1});['pointerup','pointerleave','pointercancel'].forEach(ev=>el.addEventListener(ev,()=>keys[k]=0))};
-  hold($('tr-l'),'l');hold($('tr-r'),'r');
+  hold($('tr-l'),'l');hold($('tr-r'),'r');hold($('tr-b'),'b');
   cv.addEventListener('pointerdown',e=>{e.preventDefault();if(!run){go();return}const r=cv.getBoundingClientRect();keys[e.clientX<r.left+r.width/2?'l':'r']=1});
   ['pointerup','pointerleave','pointercancel'].forEach(ev=>cv.addEventListener(ev,()=>{keys.l=keys.r=0}));
   const onGames=()=>document.querySelector('.page.on')?.id==='p-games';
-  document.addEventListener('keydown',e=>{if(!onGames())return;const k=e.key.toLowerCase();if(k==='a'||k==='arrowleft')keys.l=1;if(k==='d'||k==='arrowright')keys.r=1});
-  document.addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(k==='a'||k==='arrowleft')keys.l=0;if(k==='d'||k==='arrowright')keys.r=0});
+  document.addEventListener('keydown',e=>{if(!onGames())return;const k=e.key.toLowerCase();if(k==='a'||k==='arrowleft')keys.l=1;if(k==='d'||k==='arrowright')keys.r=1;if(e.code==='Space'&&run){e.preventDefault();keys.b=1}});
+  document.addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(k==='a'||k==='arrowleft')keys.l=0;if(k==='d'||k==='arrowright')keys.r=0;if(e.code==='Space')keys.b=0});
   reset();requestAnimationFrame(loop);
 }
 
