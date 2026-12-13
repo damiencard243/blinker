@@ -5,6 +5,7 @@ Live: https://damiencard243.github.io/blinker/ · Repo: damiencard243/blinker ·
 - Win95 / vaporwave look, taskbar pages (Home, Rip, Stats, Shelf, Geek Bar, Puffco, Extras, Settings, Concepts, Games), maximize/fullscreen windows.
 - Cart counter: heating cart, hold-to-rip, 2s/5s presets, auto-rip timer, smoke tiers at 5/10/15/20s, Ultra Haze full-screen pixel smoke, 500-hit oil level.
 - Cart skins: Vapor, Classic 510, Gold, White AIO. Geek Bar page. Puffco page: profiles, temps, session timer, boost, stealth, lantern; Peak Pro skins (Onyx, Plasma, Glacier, Daybreak) and Core (Black, Pine).
+- Background themes in Settings: Vapor sunset, Midnight purple, Teal grid, Mall pink, Win95 teal (saved with your other settings).
 - Pixel dancing man, Concepts page, Homepage with Chat / Account / Stream / Donate boxes.
 
 ## Music
@@ -26,4 +27,4 @@ Live: https://damiencard243.github.io/blinker/ · Repo: damiencard243/blinker ·
 - PDFs: How it was made, HTML tutorial, Python tutorial, 25-page Capstone guide; tutorial code (mini-blinker.html, pygame version + tests).
 
 ## Plan
-See TODO.md (moderation, backgrounds, Patreon, Discord server bot, track levels, skill roadmap).
+See TODO.md (moderation, Patreon, Discord server bot, track levels, skill roadmap).

@@ -22,7 +22,7 @@
 
 ## Added Dec 13
 - [x] **Online games leaderboard** (code done; run scores.sql): a Supabase `scores` table (game, value, label, user_id), with RLS so you can only insert your own rows. Top 10 per game in the High Scores window (the local top 5 is already done).
-- [ ] **Background themes**: several colour backgrounds that fit the vaporwave look (sunset, midnight purple, teal grid, mall pink, Win95 teal), plus a dropdown in Settings. Save the choice in `S.bg`.
+- [x] **Background themes** (done: Settings > Background): several colour backgrounds that fit the vaporwave look (sunset, midnight purple, teal grid, mall pink, Win95 teal), plus a dropdown in Settings. Save the choice in `S.bg`.
 - [ ] **Patreon link** in the Donate/support box on the homepage (needs the Patreon page URL).
 - [x] Music picks a random song each time you open the site.
 
