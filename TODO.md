@@ -16,4 +16,6 @@
 - [ ] Stream hub: OBS overlay + !blinkers bot
 - [ ] Puffco Link: read and mirror a real device
 - [ ] Donation links (Ko-fi / Cash App)
+- [ ] Track Racer: post lap times to an online leaderboard (needs a `laps` table)
+- [ ] Track Racer: custom map editor (draw street/snow tracks, save and share them)
 - [ ] More games
