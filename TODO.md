@@ -25,3 +25,11 @@
 - [ ] **Background themes**: several colour backgrounds that fit the vaporwave look (sunset, midnight purple, teal grid, mall pink, Win95 teal), plus a dropdown in Settings. Save the choice in `S.bg`.
 - [ ] **Patreon link** in the Donate/support box on the homepage (needs the Patreon page URL).
 - [x] Music picks a random song each time you open the site.
+
+## When the Discord server is set up
+- [ ] **Connect the website to the Discord server**: add a Discord bot (plugin) to the server and link it to the site. Ideas:
+  - post new leaderboard records to a #high-scores channel
+  - mirror the site chatroom with a Discord channel (both ways)
+  - give a Discord role to site moderators, and use it for chat mod powers
+  - "now live" pings when the Stream Hub goes live
+  - Needs: a bot token kept server-side (a Supabase Edge Function), never in the website code.
