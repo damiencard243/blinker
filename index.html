@@ -594,7 +594,10 @@ th{position:sticky;top:0;background:var(--g);border-bottom:2px solid #808080;fon
   <div class="win" id="lbwin">
     <div class="bar"><span>High Scores</span><i>_</i><button class="tb maxw" aria-label="Maximize window" title="Maximize">□</button><i>×</i></div>
     <div id="lb" style="padding:8px;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));font-family:'Press Start 2P',monospace;font-size:9px;line-height:1.8"></div>
-    <p class="note" style="margin:0 8px 8px;font-size:12px">Your top 5 runs on this device. Online leaderboard coming soon.</p>
+    <p class="note" style="margin:0 8px 4px;font-size:12px">Your top 5 runs on this device.</p>
+    <div class="bar" style="margin:4px 8px 0"><span>Online · Discord players</span><button id="lb-ref" class="tb" style="width:auto;padding:0 6px" title="Refresh">↻</button></div>
+    <div id="lb-on" style="padding:8px;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));font-family:'Press Start 2P',monospace;font-size:9px;line-height:1.8"></div>
+    <p class="note" id="lb-msg" style="margin:0 8px 8px;font-size:12px">Log in with Discord (Account) and your runs post here automatically.</p>
 </div>
  </div>
 </section>
@@ -1656,10 +1659,19 @@ $('chform').addEventListener('submit',async e=>{
   const g=$('ms-grid'),key=()=>R0+'x'+C0;
   if(!S.games)S.games={ms:{},rc:0};
   if(!S.games.top)S.games.top={ms:[],rc:[],tr:[]};
-  window.addTop=(g,v,label,low)=>{const L=S.games.top[g];L.push({v,l:label,d:Date.now()});L.sort((a,b)=>low?a.v-b.v:b.v-a.v);L.length=Math.min(L.length,5);save();lbUI()};
+  window.addTop=(g,v,label,low)=>{if(typeof sb!=='undefined'&&sb&&user)sb.from('scores').insert({game:g,value:v,label:label||null}).then(r=>{if(!r.error)lbOnline()});const L=S.games.top[g];L.push({v,l:label,d:Date.now()});L.sort((a,b)=>low?a.v-b.v:b.v-a.v);L.length=Math.min(L.length,5);save();lbUI()};
   window.lbUI=()=>{const T=S.games.top,col=(t,g,f)=>`<div><b style="color:#ff2fa0">${t}</b><ol style="margin:4px 0 0;padding-left:18px">${T[g].length?T[g].map(r=>`<li>${f(r.v)} <span style="opacity:.6">${r.l}</span></li>`).join(''):'<li style="list-style:none;opacity:.6">no runs yet</li>'}</ol></div>`;
     $('lb').innerHTML=col('MINESWEEPER','ms',v=>v+'s')+col('NEON RACER','rc',v=>v)+col('TRACK RACER','tr',v=>v.toFixed(2)+'s')};
-  lbUI();
+  window.lbOnline=async()=>{const el=$('lb-on');if(typeof sb==='undefined'||!sb){el.innerHTML='<i style="opacity:.6">offline</i>';return}
+    const G=[['MINESWEEPER','ms',true,v=>v+'s'],['NEON RACER','rc',false,v=>v],['TRACK RACER','tr',true,v=>(+v).toFixed(2)+'s']];
+    const cols=await Promise.all(G.map(async([t,g,asc,f])=>{const {data,error}=await sb.from('scores').select('name,value,label').eq('game',g).order('value',{ascending:asc}).limit(60);
+      if(error)return `<div><b style="color:#26f0e0">${t}</b><br><span style="opacity:.6">not set up yet</span></div>`;
+      const seen=new Set,top=data.filter(r=>!seen.has(r.name)&&seen.add(r.name)).slice(0,10);   // best run per player
+      const esc=s=>String(s??'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+      return `<div><b style="color:#26f0e0">${t}</b><ol style="margin:4px 0 0;padding-left:18px">${top.length?top.map(r=>`<li>${esc(r.name)} ${f(r.value)} <span style="opacity:.6">${esc(r.label)}</span></li>`).join(''):'<li style="list-style:none;opacity:.6">no runs yet</li>'}</ol></div>`}));
+    el.innerHTML=cols.join('');$('lb-msg').textContent=user?'Logged in: your runs post here automatically.':'Log in with Discord (Account) and your runs post here automatically.'};
+  $('lb-ref').onclick=()=>lbOnline();
+  lbUI();setTimeout(()=>lbOnline(),2500);
   const best=()=>{const b=S.games.ms[key()];$('ms-best').textContent=b?b+'s':'—'};
   function newGame(){
     [R0,C0,M0]=$('ms-lvl').value.split(',').map(Number);clearInterval(timer);started=over=false;
