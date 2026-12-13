@@ -8,6 +8,9 @@ Live: https://damiencard243.github.io/blinker/ · Repo: damiencard243/blinker ·
 - Background themes in Settings: Vapor sunset, Midnight purple, Teal grid, Mall pink, Win95 teal (saved with your other settings).
 - Pixel dancing man, Concepts page (About Me in progress: bi flag + Switch 2 friend code slot), 🖼 show-background button, Homepage with Chat / Account / Stream / Donate boxes.
 
+## Accounts
+- Log in with Discord OR a website account (email + password: sign up with a display name, confirm by email, log in, forgot password reset link, change password). Both save your whole save (stats, game progress, unlocks, custom tracks/arenas/duel maps, settings, Twitch channel) to the cloud.
+
 ## Lite mode
 - First visit asks: Full site or Lite (recommends Lite on Kindle/Silk and low-memory devices). Lite = cart + Geek Bar only, flat background, no music autoplay, screensaver, dancer or desktop icons. Switch back with "Full site" on the taskbar, or Settings > Lite mode.
 - Older-browser safety: removed ?. and ?? syntax, CSS fallbacks for inset / aspect-ratio / overflow clip.

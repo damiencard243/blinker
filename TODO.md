@@ -12,7 +12,9 @@
 
 ## Later
 - [x] Leaderboard (weekly + all-time, opt-in)
+- [x] Website accounts (email + password sign up, log in, forgot/change password) as a no-Discord option
 - [ ] Google login
+- [ ] Geek Bar / cart power-ups in Vapor Frenzy games (queued for the 4:10 jobs)
 - [ ] Stream hub: OBS overlay + !blinkers bot
 - [ ] Puffco Link: read and mirror a real device
 - [ ] Donation links (Ko-fi / Cash App)

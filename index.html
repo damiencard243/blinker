@@ -204,6 +204,7 @@ body.maxw .win.maxed{visibility:visible;position:fixed;left:0;top:0;right:0;bott
 .acct{display:grid;gap:8px}
 .acct .who{display:flex;align-items:center;gap:10px;background:#fff;padding:8px;border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo)}
 .acct .who img{width:40px;height:40px;image-rendering:pixelated;border:2px solid #000}
+.acct details{background:#fff;padding:6px 8px;border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo)}.acct details summary{cursor:pointer}.acct .ewrap{margin-top:8px}.acct .ewrap input{width:100%;box-sizing:border-box}.acct .ewrap button.on{font-weight:700;border-color:var(--lo) var(--hi) var(--hi) var(--lo)}
 .acct .ok{color:#0a7a2a;font-weight:700}.acct .bad{color:#b00;font-weight:700}
 .discord{background:#5865f2;color:#fff;font-weight:700}
 .discord:active{background:#4752c4}
@@ -1452,7 +1453,7 @@ function wireConcept(id){
     let saved='';try{saved=localStorage.getItem('blinker-twitch')||''}catch(e){}
     $('tw-in').value=saved;
     const load=()=>{const c=$('tw-in').value.trim().toLowerCase();if(!/^[a-z0-9_]{3,25}$/.test(c)){$('tw-box').textContent='Channel names are 3–25 letters, numbers or _';return}
-      try{localStorage.setItem('blinker-twitch',c)}catch(e){}
+      try{localStorage.setItem('blinker-twitch',c)}catch(e){}if(S.twitch!==c){S.twitch=c;save()}
       $('tw-box').innerHTML='';const f=document.createElement('iframe');f.src=`https://player.twitch.tv/?channel=${c}&parent=${location.hostname}&muted=true`;f.allowFullscreen=true;f.title='Twitch player';$('tw-box').append(f)};
     $('tw-go').onclick=load;if(saved)load();
   }
@@ -1722,24 +1723,57 @@ try{SM=Object.assign(SM,JSON.parse(localStorage.getItem(SM_KEY))||{})}catch(e){}
 const saveSM=()=>{try{localStorage.setItem(SM_KEY,JSON.stringify(SM))}catch(e){}};
 const activity=d=>(d.total||0)+(d.hits||0)+((d.g&&d.g.puffs)||0)+((d.pf&&d.pf.dabs)||0);
 const summary=d=>`${d.total||0} blinkers, ${(d.g&&d.g.puffs)||0} puffs, ${(d.pf&&d.pf.dabs)||0} dabs`;
+let emailTab='in',emailOpen=false,recovering=false;
+function isEmail(){const p=user&&user.app_metadata&&user.app_metadata.provider;return p==='email'}
+async function emailGo(){
+  const msg=t=>{if($('ac-msg'))$('ac-msg').textContent=t};
+  const em=($('ac-em').value||'').trim(),pw=$('ac-pw')?$('ac-pw').value:'';
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return msg('Enter a real email address.');
+  const back=location.origin+location.pathname;$('ac-ego').disabled=true;
+  try{
+    if(emailTab==='fg'){const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:back});if(error)throw error;msg('If that email has an account, a reset link is on its way. Open it on this device.');return}
+    if(pw.length<(emailTab==='up'?8:1))return msg(emailTab==='up'?'Use at least 8 characters for the password.':'Enter your password.');
+    if(emailTab==='up'){
+      const nm=($('ac-en').value||'').trim().slice(0,20);if(nm.length<2)return msg('Pick a display name (2–20 characters).');
+      const {data,error}=await sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:back,data:{name:nm}}});if(error)throw error;
+      if(data.session){syncMsg='Account created ✓';return}
+      msg('Almost done! Check your email and click the confirm link, then log in here.');emailTab='in';return}
+    const {error}=await sb.auth.signInWithPassword({email:em,password:pw});if(error)throw error;
+  }catch(e){msg(/confirm/i.test(e.message)?'Confirm your email first (check your inbox), then log in.':/invalid login/i.test(e.message)?'Wrong email or password.':e.message)}
+  finally{if($('ac-ego'))$('ac-ego').disabled=false}
+}
 function acctUI(){
   if(typeof chatUI==='function'&&$('chin'))try{chatUI();initChat()}catch(e){}
   const box=$('acct');if(!box)return;
   if(!sb){box.innerHTML=`<p class="note">${esc(syncMsg||'Loading accounts…')}</p>`;return}
+  if(recovering){
+    box.innerHTML=`<div class="acct"><b>Set a new password</b><input id="ac-np" type="password" autocomplete="new-password" placeholder="New password (8+ characters)" maxlength="72"><div class="row"><button id="ac-npgo">Save password</button></div><p class="note" id="ac-msg">${esc(syncMsg||'')}</p></div>`;
+    $('ac-npgo').onclick=async()=>{const pw=$('ac-np').value;if(pw.length<8){$('ac-msg').textContent='Use at least 8 characters.';return}
+      const {error}=await sb.auth.updateUser({password:pw});if(error){$('ac-msg').textContent=error.message;return}recovering=false;syncMsg='Password changed ✓';acctUI()};return}
   if(!user){
-    box.innerHTML=`<div class="acct"><div class="row"><button class="discord" id="ac-discord">Log in with Discord</button><button disabled class="ghost">Google (soon)</button></div>
-      <p class="note">Logging in saves your stats to the cloud so your phone and PC match. ${syncMsg?esc(syncMsg):''}</p></div>`;
-    $('ac-discord').onclick=login;return}
+    box.innerHTML=`<div class="acct"><div class="row"><button class="discord" id="ac-discord">Log in with Discord</button></div>
+      <details id="ac-web" ${emailOpen?'open':''}><summary><b>No Discord? Use a website account</b></summary>
+        <div class="acct ewrap"><div class="row"><button id="ac-tin" class="${emailTab==='in'?'on':''}">Log in</button><button id="ac-tup" class="${emailTab==='up'?'on':''}">Sign up</button><button id="ac-tfg" class="${emailTab==='fg'?'on':''}">Forgot password</button></div>
+        ${emailTab==='up'?'<input id="ac-en" placeholder="Display name" maxlength="20" autocomplete="nickname">':''}
+        <input id="ac-em" type="email" placeholder="Email" autocomplete="email" maxlength="120">
+        ${emailTab!=='fg'?`<input id="ac-pw" type="password" placeholder="Password${emailTab==='up'?' (8+ characters)':''}" maxlength="72" autocomplete="${emailTab==='up'?'new-password':'current-password'}">`:''}
+        <button id="ac-ego">${emailTab==='up'?'Create account':emailTab==='fg'?'Email me a reset link':'Log in'}</button>
+        <p class="note" id="ac-msg"></p></div></details>
+      <p class="note">Logging in saves your stats, game progress, custom tracks/arenas/maps and settings to the cloud so your phone and PC match. ${syncMsg?esc(syncMsg):''}</p></div>`;
+    $('ac-discord').onclick=login;
+    $('ac-web').ontoggle=e=>{emailOpen=e.target.open};
+    $('ac-tin').onclick=()=>{emailTab='in';acctUI()};$('ac-tup').onclick=()=>{emailTab='up';acctUI()};$('ac-tfg').onclick=()=>{emailTab='fg';acctUI()};
+    $('ac-ego').onclick=emailGo;return}
   const name=(profile&&profile.display_name)||'player',av=user.user_metadata&&user.user_metadata.avatar_url;
-  let html=`<div class="acct"><div class="who">${av?`<img src="${esc(av)}" alt="">`:''}<div><b>${esc(name)}</b><br><small>Logged in with Discord</small></div></div>`;
+  let html=`<div class="acct"><div class="who">${av?`<img src="${esc(av)}" alt="">`:''}<div><b>${esc(name)}</b><br><small>${isEmail()?'Logged in with a website account':'Logged in with Discord'}</small></div></div>`;
   if(conflict){
     html+=`<p><b>Two different saves found.</b><br>Cloud: ${esc(summary(conflict.data))}<br>This device: ${esc(summary(S))}</p>
       <div class="row"><button id="ac-cloud">Keep cloud save</button><button id="ac-local">Keep this device</button></div>`;
   }else html+=`<p class="note">${esc(syncMsg)}</p><div class="row"><button id="ac-sync">Sync now</button><button id="ac-out">Log out</button></div>
-    <div class="row"><button id="ac-prof">My profile</button><button id="ac-edit">Edit profile</button>${MOD.me?'<button id="ac-mod">Mod panel</button>':''}</div>`;
+    <div class="row"><button id="ac-prof">My profile</button><button id="ac-edit">Edit profile</button>${MOD.me?'<button id="ac-mod">Mod panel</button>':''}</div>${isEmail()?'<div class="row"><button id="ac-cpw">Change password</button></div>':''}`;
   box.innerHTML=html+'</div>';
   if(conflict){$('ac-cloud').onclick=()=>{applyRemote(conflict);conflict=null;acctUI()};$('ac-local').onclick=()=>{conflict=null;push()}}
-  else{$('ac-sync').onclick=()=>doSync(true);$('ac-out').onclick=logout;$('ac-prof').onclick=()=>showProfile(user.id);$('ac-edit').onclick=editProfile;if($('ac-mod'))$('ac-mod').onclick=modPanel}
+  else{$('ac-sync').onclick=()=>doSync(true);$('ac-out').onclick=logout;$('ac-prof').onclick=()=>showProfile(user.id);$('ac-edit').onclick=editProfile;if($('ac-mod'))$('ac-mod').onclick=modPanel;if($('ac-cpw'))$('ac-cpw').onclick=()=>{recovering=true;syncMsg='';acctUI()}}
 }
 function loadSB(){return new Promise((res,rej)=>{if(window.supabase)return res(window.supabase);const s=document.createElement('script');
   s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';s.onload=()=>res(window.supabase);s.onerror=rej;document.head.append(s)})}
@@ -1753,6 +1787,7 @@ function applyRemote(row){
   const d=row.data,fresh=JSON.parse(JSON.stringify(DEF));
   S=Object.assign(fresh,d);S.g=Object.assign({},DEF.g,d.g||{});S.pf=Object.assign({},DEF.pf,d.pf||{});if(!S.pf.profs)S.pf.profs=PROFS();
   if(!S.cur)S.cur={start:day(),hits:0,blinks:0};if(!S.g.cur)S.g.cur={start:day(),puffs:0};
+  try{if(S.twitch)localStorage.setItem('blinker-twitch',S.twitch)}catch(e){}
   save();render();applying=false;
   SM={dirty:false,pulledAt:row.updated_at};saveSM();syncMsg='Synced from the cloud ✓';acctUI();
 }
@@ -1783,6 +1818,7 @@ async function loadProfile(){
     const lib=await loadSB();
     sb=lib.createClient(SB_URL,SB_KEY,{auth:{flowType:'pkce',detectSessionInUrl:true,persistSession:true}});
     sb.auth.onAuthStateChange((ev,session)=>{
+      if(ev==='PASSWORD_RECOVERY'){recovering=true;syncMsg='Type your new password below.';setTimeout(()=>{const a=$('hacctwin');if(a)a.scrollIntoView({block:'center'})},400)}
       const was=user&&user.id;user=session?session.user:null;
       if(user&&user.id!==was){setTimeout(async()=>{await loadProfile();await loadMods();acctUI();doSync();redrawChat()},0)}
       if(!user){profile=null}
