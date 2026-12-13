@@ -646,6 +646,10 @@ th{position:sticky;top:0;background:var(--g);border-bottom:2px solid #808080;fon
 .vfm-t{margin:0 0 12px;text-align:center;font:20px 'Press Start 2P',monospace;color:#ffe259;text-shadow:3px 3px #ff2fa0,6px 6px #3a0a5e}
 .vfm-tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:10px}.vfm-tabs button{flex:1 1 120px;min-height:38px;font:9px 'Press Start 2P',monospace}
 .vfm-tabs button.on{background:#ffe259;color:#3a0a5e}
+#vfm-list .cm-bar{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}#vfm-list .cm-note{grid-column:1/-1;color:#e8e0ff;margin:0}
+.cm-card{display:grid;gap:3px;padding:8px;background:#c0c0c0;color:#000;border:2px solid;border-color:var(--hi) var(--lo) var(--lo) var(--hi)}.cm-card b{font:9px 'Press Start 2P',monospace;color:#000080}.cm-card small{color:#222}
+.cm-card .row{gap:4px;flex-wrap:wrap}.cm-card button{min-height:30px;padding:0 8px}.cm-card button.on{background:#ffe259}
+.cm-st{font-weight:700}.cm-st.pending{color:#a06000}.cm-st.approved{color:#0a7a2a}.cm-st.rejected,.cm-st.unpublished{color:#b00}
 #vfm-list{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
 #vfm-list h3{grid-column:1/-1;margin:6px 0 0;font:10px 'Press Start 2P',monospace;color:#7cf9ff}
 .vfm-i{display:grid;gap:4px;text-align:left;min-height:64px;padding:8px 10px;background:#c0c0c0}
@@ -749,7 +753,7 @@ th{position:sticky;top:0;background:var(--g);border-bottom:2px solid #808080;fon
     <div id="vf-opts" hidden><div class="bar"><span id="vf-optt">Options</span><button class="tb" id="vf-optx" aria-label="Close options">×</button></div><div id="vf-optsb"><div id="vf-opts-tr"></div><div id="vf-opts-fe"></div></div></div>
     <div id="vf-menu" role="dialog" aria-label="Vapor Frenzy menu"><div class="vfm-box">
       <h2 class="vfm-t">VAPOR FRENZY</h2>
-      <div class="vfm-tabs" role="tablist"><button data-mt="play" class="on">Play</button><button data-mt="multi">Multiplayer</button><button data-mt="custom">Custom</button><button data-mt="boards">Leaderboards</button></div>
+      <div class="vfm-tabs" role="tablist"><button data-mt="play" class="on">Play</button><button data-mt="multi">Multiplayer</button><button data-mt="custom">Custom</button><button data-mt="community">Community</button><button data-mt="boards">Leaderboards</button></div>
       <div id="vfm-list"></div>
       <div class="vfm-foot"><button id="vfm-resume">▶ Resume</button><small>Esc opens this menu · O opens options</small></div>
     </div></div>
@@ -2333,10 +2337,11 @@ const TR_RACE=[
   const LAPS=()=>G().lap||(G().lap={}),TLV=()=>G().tlv||(G().tlv={street:1,snow:1}),MINE=()=>G().myTracks||(G().myTracks=[]);
   const ALV=()=>G().alv||1;                                  // race levels unlocked vs AI
   const DN={'0.7':'Chill','1':'Normal','1.3':'Fast','1.65':'Insane'};
+  const OFF={track:[],arena:[]};
   const RACE_LAPS=3,COLORS=['#ff2fa0','#26f0e0','#ffe259','#7cff4f','#ff9a3c','#b98cff','#ffffff','#5aa9e6','#ff5f5f','#3cff9a','#c8a2ff','#ffd0a0','#00b3ff','#e0ff4f','#ff8ad8','#9a9aff'];
-  const SETS={solo:['street','snow','race','random','mine'],ai:['race','street','snow','random','mine'],online:['race','street','snow','random','mine','arena','royale'],bump:['arena'],edit:[],bedit:[],royale:['royale']};
-  const SETNAME={street:'Street',snow:'Snow',race:'Race',random:'Random',mine:'My tracks',arena:'Bumper arenas',royale:'Royale arenas'};
-  let mode='solo',set='street',SPD=1,idx={street:0,snow:0,race:0,mine:0,arena:0,royale:0},seed=1+(Math.random()*1e6|0),seedSnow=false;
+  const SETS={solo:['street','snow','race','random','mine','off'],ai:['race','street','snow','random','mine','off'],online:['race','street','snow','random','mine','off','arena','royale'],bump:['arena'],edit:[],bedit:[],royale:['royale']};
+  const SETNAME={street:'Street',snow:'Snow',race:'Race',random:'Random',mine:'My tracks',arena:'Bumper arenas',royale:'Royale arenas',off:'Official'};
+  let mode='solo',set='street',SPD=1,idx={street:0,snow:0,race:0,mine:0,arena:0,royale:0,off:0},seed=1+(Math.random()*1e6|0),seedSnow=false;
   let M,cars=[],me=null,phase='idle',raceT=0,cd=0,lastBeep=0,keys={l:0,r:0,b:0,f:0,k:0,u:0},last=0,trail=[],msg='',msgT=0,results=null,raceSpec=null,endT=0;
   let royale=false,items=[],hazards=[],waves=[],itemT=0,hazT=0,iid=1,botFill=true;
   let bumpOnline=false,bwins={},bround=0,broundOver=false,bT=0,bNext=0;
@@ -2351,16 +2356,18 @@ const TR_RACE=[
     const raw=TR.fillet(def.c,def.f),pts=TR.startOnStraight(fit?TR.fit(raw,def.w):raw,def.w);
     const T=Object.assign({},pal,{pts,w:def.w,name:def.n},def.g?{grip:def.g}:{});const d=TR.drive(T,1);T.par=Math.ceil((d?d.time:30)*1.15*2)/2;return T}
   const MYAR=()=>G().myArenas||(G().myArenas=[]);
-  function list(st){return st==='royale'?ROY_ARENAS:st==='arena'?TR_ARENAS.concat(MYAR().map(a=>Object.assign({},a,{n:'★ '+a.n}))):st==='race'?TR_RACE:st==='mine'?MINE():st==='random'?[]:TR_LEVELS[st]}
-  function unlocked(st,i){if(mode==='online'||st==='mine'||st==='arena'||st==='royale')return true;if(st==='race')return mode==='ai'?i<ALV():true;return i<TLV()[st]}
+  function list(st){return st==='royale'?ROY_ARENAS:st==='off'?OFF.track:st==='arena'?TR_ARENAS.concat(MYAR().map(a=>Object.assign({},a,{n:'★ '+a.n})),OFF.arena.map(a=>Object.assign({},a,{n:'✪ '+a.n}))):st==='race'?TR_RACE:st==='mine'?MINE():st==='random'?[]:TR_LEVELS[st]}
+  function unlocked(st,i){if(mode==='online'||st==='mine'||st==='arena'||st==='royale'||st==='off')return true;if(st==='race')return mode==='ai'?i<ALV():true;return i<TLV()[st]}
+  const arenaDef=i=>i<TR_ARENAS.length?null:i<TR_ARENAS.length+MYAR().length?MYAR()[i-TR_ARENAS.length]:OFF.arena[i-TR_ARENAS.length-MYAR().length]||null;
   function track(spec){
+    if(spec.set==='off'){const d=spec.def&&okDef(spec.def)?spec.def:OFF.track[spec.i];if(!d)return track({set:'street',i:0});return makeTrack(d,d.s?TR.SNOW:TR.STREET,false)}
     if(spec.set==='royale'){const A=ROY_ARENAS[spec.i]||ROY_ARENAS[0];return Object.assign({},A,{arena:true,royale:true,name:A.n,pts:A.poly,w:30,grip:A.grip})}
-    if(spec.set==='arena'){const A=spec.def&&okArena(spec.def)?buildArena(spec.def):spec.i>=TR_ARENAS.length&&MYAR()[spec.i-TR_ARENAS.length]?buildArena(MYAR()[spec.i-TR_ARENAS.length]):TR_ARENAS[spec.i]||TR_ARENAS[0];return Object.assign({},A,{arena:true,name:A.n,pts:A.poly,w:30,grip:A.grip})}
+    if(spec.set==='arena'){const A=spec.def&&okArena(spec.def)?buildArena(spec.def):arenaDef(spec.i)?buildArena(arenaDef(spec.i)):TR_ARENAS[spec.i]||TR_ARENAS[0];return Object.assign({},A,{arena:true,name:A.n,pts:A.poly,w:30,grip:A.grip})}
     if(spec.set==='random'){let s=spec.seed,T=null;for(let k=0;k<5&&!T;k++)T=TR.random(spec.snow,TR.rng(s+k*7919));T=T||track({set:'street',i:0});return Object.assign({},T,{name:'Random #'+spec.seed,par:null})}
     if(spec.set==='mine'){const d=spec.def||MINE()[spec.i];if(!d)return track({set:'street',i:0});return makeTrack(d,d.s?TR.SNOW:TR.STREET,false)}
     const k=spec.set+spec.i;if(built[k])return built[k];
     const L=list(spec.set)[spec.i];return built[k]=makeTrack(L,spec.set==='snow'||L.s?TR.SNOW:spec.set==='race'?TR.RACE:TR.STREET,true)}
-  function curSpec(){if(set==='random')return {set,seed,snow:seedSnow};const s={set,i:idx[set]};if(set==='mine'&&MINE()[s.i])s.def=MINE()[s.i];if(set==='arena'&&s.i>=TR_ARENAS.length&&MYAR()[s.i-TR_ARENAS.length])s.def=MYAR()[s.i-TR_ARENAS.length];return s}
+  function curSpec(){if(set==='random')return {set,seed,snow:seedSnow};const s={set,i:idx[set]};if(set==='mine'&&MINE()[s.i])s.def=MINE()[s.i];if(set==='arena'&&arenaDef(s.i))s.def=arenaDef(s.i);if(set==='off'&&OFF.track[s.i])s.def=OFF.track[s.i];return s}
   const hash8=t=>{let h=0x811c9dc5;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(16).padStart(8,'0')};
   function onlineKey(){if(set==='random')return null;if(set==='mine'){const d=MINE()[idx.mine];return d?'mine:'+hash8(JSON.stringify([d.c,d.f,d.w,d.s?1:0])):null}return set+':'+(idx[set]+1)}
   let lbTimer=0;
@@ -2699,7 +2706,7 @@ const TR_RACE=[
   /* ---- track picker UI ---- */
   function setsUI(){
     const sets=royale?['royale']:mode==='online'?(bumpOnline?['arena']:SETS.online.filter(x=>x!=='arena'&&x!=='royale')):SETS[mode],can=mode!=='online'||!net.room||net.host();
-    $('tr-sets').innerHTML=sets.map(s=>`<button class="trm ${s===set?'on':''}" data-m="${s}" ${can?'':'disabled'}>${SETNAME[s]}</button>`).join('');
+    $('tr-sets').innerHTML=sets.filter(s=>s!=='off'||OFF.track.length||set==='off').map(s=>`<button class="trm ${s===set?'on':''}" data-m="${s}" ${can?'':'disabled'}>${SETNAME[s]}</button>`).join('');
     const EDIT=mode==='edit'||mode==='bedit',sel=$('tr-lvl'),L=list(set);sel.hidden=EDIT||set==='random';sel.disabled=!can;
     sel.innerHTML=set==='mine'&&!L.length?'<option>(make one in the editor)</option>':L.map((d,i)=>{const lock=!unlocked(set,i),b=mode==='solo'?LAPS()[(set==='mine'?'mine:'+d.n:set+(i+1))+'@'+SPD]:null;
       return `<option value="${i}" ${lock?'disabled':''}>${lock?'🔒 ':''}${i+1}. ${esc(d.n)}${b?' · '+b.toFixed(2)+'s':''}</option>`}).join('');
@@ -2769,9 +2776,9 @@ const TR_RACE=[
       this.send('pos',this.pk(me));
       if(royale&&this.host()){const B=cars.filter(r=>r.bot&&!r.remote);if(B.length)this.send('bots',{b:B.map(r=>this.pk(r))})}},
     fin(t){this.sendT=0;this.tick(1)}};
-  function applySpec(sp){royale=sp.set==='royale';set=sp.set;if(sp.set==='random'){seed=sp.seed;seedSnow=!!sp.snow}else if(sp.set!=='mine')idx[sp.set]=sp.i;setsUI()}
+  function applySpec(sp){royale=sp.set==='royale';set=sp.set;if(sp.set==='random'){seed=sp.seed;seedSnow=!!sp.snow}else if(sp.set!=='mine'&&sp.set!=='off'||!sp.def)idx[sp.set]=sp.i;setsUI()}
   function okSpec(sp){if(!sp||!SETS.online.includes(sp.set))return false;if(sp.set==='random')return Number.isFinite(sp.seed);
-    if(sp.set==='mine')return okDef(sp.def);if(sp.set==='arena'&&sp.def)return okArena(sp.def);return Number.isInteger(sp.i)&&sp.i>=0&&sp.i<list(sp.set).length}
+    if(sp.set==='mine'||sp.set==='off')return okDef(sp.def);if(sp.set==='arena'&&sp.def)return okArena(sp.def);return Number.isInteger(sp.i)&&sp.i>=0&&sp.i<list(sp.set).length}
   function okDef(d){return d&&Array.isArray(d.c)&&d.c.length>=3&&d.c.length<=40&&d.c.every(p=>Array.isArray(p)&&p.length===2&&p.every(v=>Number.isFinite(v)&&v>=0&&v<=240))
     &&Number.isFinite(d.f)&&d.f>=12&&d.f<=70&&Number.isFinite(d.w)&&d.w>=22&&d.w<=44&&typeof d.n==='string'&&d.n.length<=24}
 
@@ -2890,6 +2897,11 @@ const TR_RACE=[
     if(e.code==='Space'&&driving()){e.preventDefault();keys.b=1}});
   document.addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(k==='a'||k==='arrowleft')keys.l=0;if(k==='d'||k==='arrowright')keys.r=0;if(k==='w'||k==='arrowup')keys.f=0;if(k==='s'||k==='arrowdown')keys.k=0;if(e.code==='Space')keys.b=keys.u=0});
   addEventListener('pagehide',()=>net.leave());
+  window.VFMAPS=window.VFMAPS||{};
+  VFMAPS.track={label:'Tracks',max:30,mine:MINE,ok:okDef,official:L=>{OFF.track=L;setsUI()},
+    play(i){if(window.vfGo)vfGo('race','solo');set='mine';idx.mine=i;lastLap=null;load()},playOff(i){if(window.vfGo)vfGo('race','solo');set='off';idx.off=i;lastLap=null;load()}};
+  VFMAPS.arena={label:'Bumper arenas',max:20,mine:MYAR,ok:okArena,official:L=>{OFF.arena=L;setsUI()},
+    play(i){if(window.vfGo)vfGo('bump','bump');set='arena';idx.arena=TR_ARENAS.length+i;load()},playOff(i){if(window.vfGo)vfGo('bump','bump');set='arena';idx.arena=TR_ARENAS.length+MYAR().length+i;load()}};
   load();requestAnimationFrame(loop);
 }
 
@@ -2909,16 +2921,16 @@ const TR_RACE=[
     {n:'Vapor Bridge',solid:[[0,160,96,20],[224,160,96,20]],plat:[[96,148,128],[28,118,44],[248,118,44]],sp:[50,270],sky:['#ff6ad5','#26f0e0'],wall:'#8a2be2',floor:'#ffe259',deco:'sun'},
     {n:'Mall',solid:[[0,160,320,20],[0,128,24,32],[296,128,24,32]],plat:[[50,126,56],[214,126,56],[132,98,56]],sp:[70,250],sky:['#ffd6ec','#c8a2ff'],wall:'#ffb3dc',floor:'#c77dff',deco:'mall'},
     {n:'Neon Tower',solid:[[64,160,192,20],[0,148,34,32],[286,148,34,32]],plat:[[108,124,32],[180,124,32],[144,96,32]],sp:[90,230],sky:['#000010','#1a0040'],wall:'#0b0033',floor:'#26f0e0',deco:'grid'}];
-  const DMAPS=()=>S.games.duelMaps||(S.games.duelMaps=[]);                 // your own maps (map editor)
+  const DMAPS=()=>S.games.duelMaps||(S.games.duelMaps=[]);let OFFD=[];                 // your own maps (map editor)
   const DECOS=['dojo','city','sun','mall','grid','none'],HEX=/^#[0-9a-f]{6}$/i;
   function okMap(d){const n=v=>Number.isFinite(v);return !!d&&typeof d.n==='string'&&d.n.length<=24&&DECOS.includes(d.deco)&&Array.isArray(d.sky)&&d.sky.length===2&&d.sky.every(c=>HEX.test(c))&&HEX.test(d.wall)&&HEX.test(d.floor)
     &&Array.isArray(d.solid)&&d.solid.length<=40&&d.solid.every(b=>Array.isArray(b)&&b.length===4&&b.every(n)&&b[2]>0&&b[3]>0&&b[0]>=-10&&b[0]<=W&&b[1]>=0&&b[1]<=H+40)
     &&Array.isArray(d.plat)&&d.plat.length<=40&&d.plat.every(q=>Array.isArray(q)&&q.length===3&&q.every(n)&&q[2]>0&&q[0]>=-10&&q[0]<=W&&q[1]>=0&&q[1]<=H)
     &&Array.isArray(d.sp)&&d.sp.length===2&&d.sp.every(x=>n(x)&&x>=0&&x<=W)}
   let hostDef=null;
-  function mapOpts(){const v=$('fe-map').value;$('fe-map').innerHTML=MAPS.map((m,i)=>`<option value="${i}">${m.n}</option>`).join('')+DMAPS().map((m,i)=>`<option value="c${i}">★ ${esc(m.n)}</option>`).join('')+(hostDef?`<option value="h">★ ${esc(hostDef.n)} (host's map)</option>`:'');
+  function mapOpts(){const v=$('fe-map').value;$('fe-map').innerHTML=MAPS.map((m,i)=>`<option value="${i}">${m.n}</option>`).join('')+DMAPS().map((m,i)=>`<option value="c${i}">★ ${esc(m.n)}</option>`).join('')+OFFD.map((m,i)=>`<option value="o${i}">✪ ${esc(m.n)}</option>`).join('')+(hostDef?`<option value="h">★ ${esc(hostDef.n)} (host's map)</option>`:'');
     if([...$('fe-map').options].some(o=>o.value===v))$('fe-map').value=v}
-  function selDef(){const v=$('fe-map').value;if(v==='h'&&hostDef)return hostDef;if(v[0]==='c'&&DMAPS()[+v.slice(1)])return DMAPS()[+v.slice(1)];return MAPS[+v]||MAPS[0]}
+  function selDef(){const v=$('fe-map').value;if(v==='h'&&hostDef)return hostDef;if(v[0]==='c'&&DMAPS()[+v.slice(1)])return DMAPS()[+v.slice(1)];if(v[0]==='o'&&OFFD[+v.slice(1)])return OFFD[+v.slice(1)];return MAPS[+v]||MAPS[0]}
   mapOpts();
 
   let camX=0,endless=false,eseed=1,genTo=W,scrollT=0,base=MAPS[0];
@@ -3181,7 +3193,7 @@ const TR_RACE=[
         .on('broadcast',{event:'round'},()=>{if(!this.host())round()})
         .subscribe(s=>{if(s==='SUBSCRIBED')ch.track(Object.assign(me,{t:this.t}));else if(s==='CHANNEL_ERROR'||s==='TIMED_OUT'){this.room=null;$('fe-net').innerHTML='<p class="note">Couldn\'t connect. Try again.</p>'}});
       this.ui()},
-    mapMsg(){const v=$('fe-map').value,d=selDef();return {m:v,def:v[0]==='c'||v==='h'?d:null,e:$('fe-endless').checked?1:0}},
+    mapMsg(){const v=$('fe-map').value,d=selDef();return {m:v,def:v[0]==='c'||v[0]==='o'||v==='h'?d:null,e:$('fe-endless').checked?1:0}},
     sendMap(){this.send('map',this.mapMsg())},
     applyMap(q){if(q.def&&okMap(q.def)){hostDef=q.def;mapOpts();$('fe-map').value='h'}else if(MAPS[+q.m]){$('fe-map').value=String(+q.m)}
       $('fe-endless').checked=!!q.e;loadMap(selDef())},
@@ -3235,6 +3247,9 @@ const TR_RACE=[
     if(i>=0)L[i]=d;else{if(L.length>=20){ed.say('You can keep 20 maps. Delete one first.');return}L.push(d)}save();mapOpts();ed.ui();ed.say(`Saved "${d.n}". It's in the map list (★) for vs CPU and online.`)};
   $('fed-play').onclick=()=>{$('fed-save').onclick();const i=DMAPS().findIndex(m=>m.n===ed.d.n);if(i<0)return;
     if(window.vfPick)vfPick('duel','cpu');else{$('fe-mode').value='cpu';$('fe-mode').dispatchEvent(new Event('change'))}$('fe-map').value='c'+i;loadMap(selDef());hud()};
+  window.VFMAPS=window.VFMAPS||{};
+  VFMAPS.duel={label:'Pixel Duel maps',max:20,mine:DMAPS,ok:okMap,official:L=>{OFFD=L;mapOpts()},
+    play(i){if(window.vfGo)vfGo('duel','cpu');$('fe-map').value='c'+i;loadMap(selDef());hud()},playOff(i){if(window.vfGo)vfGo('duel','cpu');$('fe-map').value='o'+i;loadMap(selDef());hud()}};
   $('fed-load').onclick=()=>{const d=DMAPS()[+$('fed-list').value];if(!d)return;ed.d=JSON.parse(JSON.stringify(d));ed.sync();ed.ui();ed.check()};
   $('fed-del').onclick=()=>{const i=+$('fed-list').value,d=DMAPS()[i];if(!d)return;const b=$('fed-del');if(b.dataset.sure!==String(i)){b.dataset.sure=String(i);ed.say(`Press Delete again to remove "${d.n}".`);return}
     delete b.dataset.sure;DMAPS().splice(i,1);save();mapOpts();ed.ui();ed.say(`Deleted "${d.n}".`)};
@@ -3308,6 +3323,7 @@ const TR_RACE=[
     const p=MODES[tab].p;$('vf-opts-tr').hidden=p!=='tr';$('vf-opts-fe').hidden=p!=='fe'}
   function hud(){$('vf-now').textContent=NAMES[tab+'/'+cur[tab]]||'Vapor Frenzy'}
   function list(){
+    if(mtab==='community'){window.commUI&&commUI();return}
     if(mtab==='boards'){$('vfm-list').innerHTML=`<h3>Leaderboards</h3><button class="vfm-i" data-board="1"><b>Racing best laps</b><small>Online best laps per track and speed</small></button><button class="vfm-i" data-board="1"><b>Bumper cars</b><small>Points, bumps and survival time</small></button><button class="vfm-i" data-lap="1"><b>This track's laps</b><small>Opens the lap list for the track you're on (Options)</small></button>`;return}
     $('vfm-list').innerHTML=ITEMS[mtab].map(([h,l])=>`<h3>${h}</h3>`+l.map(([g,sb,n,d,o])=>`<button class="vfm-i ${g===tab&&sb===cur[g]&&started&&!o?'cur':''}" data-g="${g}" data-s="${sb}" ${o?'data-o="1"':''}><b>${n}</b><small>${d}</small></button>`).join('')).join('')}
   function menu(on){window.vfMenuOpen=on;$('vf-menu').hidden=!on;window.vfPaused=on&&!isOnline();
@@ -3326,8 +3342,69 @@ const TR_RACE=[
   addEventListener('keydown',e=>{if(pageId()!=='p-vf')return;const typing=/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName);
     if(e.key==='Escape'){e.preventDefault();if(typing)document.activeElement.blur();if(started||!window.vfMenuOpen)menu(!window.vfMenuOpen||!started);return}
     if(!typing&&!window.vfMenuOpen&&e.key.toLowerCase()==='o'&&!(GAME==='tr'&&/edit/.test(cur[tab]))){setOpts($('vf-opts').hidden)}});
+  window.vfGo=(g,sb2)=>{pick(g,sb2);started=true;hud();menu(false);setOpts(false)};
   window.vfShow=()=>{GAME=MODES[tab].p;if(!started)menu(true)};
   hud();menu(false);
+}
+
+/* ---------- Vapor Frenzy community maps (maps.sql): share, review queue, official maps, plays + likes ---------- */
+{
+  const GN={track:'Tracks',arena:'Bumper arenas',duel:'Pixel Duel maps'};
+  const C={game:'track',sort:'top',rows:[],mine:[],queue:[],qs:'pending',msg:'',busy:false};
+  const V=()=>window.VFMAPS||{};
+  const box=()=>$('vfm-list');
+  const say=t=>{C.msg=t;const m=$('cm-msg');if(m)m.textContent=t};
+  const rpc=async(fn,a)=>{if(!sb)throw new Error('Community maps work on the live site.');const {data,error}=await sb.rpc(fn,a||{});if(error)throw error;return data};
+  const clean=d=>{const o=JSON.parse(JSON.stringify(d));delete o.cid;return o};
+  async function load(){if(!sb)return;try{C.rows=(await rpc('community_list',{p_game:C.game,p_sort:C.sort}))||[]}catch(e){say(e.message)}
+    if(user){try{C.mine=(await rpc('my_maps'))||[]}catch(e){}}
+    if(MOD.owner){try{C.queue=(await rpc('review_queue',{p_status:C.qs}))||[]}catch(e){}}
+    draw()}
+  /* copy a shared map into your own maps (so it also works in online rooms), then play it */
+  function getAndPlay(m,quiet){const g=V()[m.game];if(!g){say('That game needs a PC with a keyboard.');return}
+    const d=clean(m.data);if(!g.ok(d)){say('That map didn\'t load (bad data).');return}
+    const L=g.mine();let i=L.findIndex(x=>x.cid===m.id);
+    if(i<0){if(L.length>=g.max){say(`Your ${g.label.toLowerCase()} list is full (${g.max}). Delete one in the editor first.`);return}
+      d.cid=m.id;let n=d.n,k=2;while(L.some(x=>x.n===n))n=(d.n.slice(0,20)+' '+k++).slice(0,24);d.n=n;L.push(d);save();i=L.length-1}
+    g.play(i);if(!quiet&&sb)rpc('play_map',{p_id:m.id}).catch(()=>{})}
+  function card(m,extra){const g=V()[m.game];return `<div class="cm-card"><b>${esc(m.name)}</b><small>${GN[m.game]||m.game} · by ${esc(m.author||'?')}${m.official?' · ✪ official':''}</small>
+    <small>▶ ${m.plays|0} plays · 👍 ${m.likes|0} · 👎 ${m.dislikes|0}</small><div class="row">${g?`<button data-cp="${m.id}">Play</button>`:''}${extra||''}</div></div>`}
+  function draw(){const el=box();if(!el)return;
+    if(!sb){el.innerHTML='<h3>Community maps</h3><p class="note" style="grid-column:1/-1;color:#fff">Community maps work on the live site (damiencard243.github.io/blinker).</p>';return}
+    const games=Object.keys(GN).filter(k=>V()[k]);if(!games.includes(C.game))C.game=games[0]||'track';
+    let h=`<h3>Community maps</h3><div class="cm-bar"><select id="cm-game" aria-label="Game">${games.map(k=>`<option value="${k}" ${k===C.game?'selected':''}>${GN[k]}</option>`).join('')}</select>
+      <select id="cm-sort" aria-label="Sort"><option value="top">Top rated</option><option value="new">Newest</option><option value="plays">Most played</option></select><button id="cm-ref">↻ Refresh</button></div>
+      <p class="note cm-note" id="cm-msg">${esc(C.msg||'')}</p>`;
+    h+=C.rows.length?C.rows.map(m=>card(m,(user?`<button data-cv="${m.id}" data-v="${m.my_vote===1?0:1}" class="${m.my_vote===1?'on':''}" title="Like">👍</button><button data-cv="${m.id}" data-v="${m.my_vote===-1?0:-1}" class="${m.my_vote===-1?'on':''}" title="Dislike">👎</button>`:'')
+      +(MOD.owner?`<button data-co="${m.id}" data-on="${m.official?0:1}">${m.official?'Un-official':'✪ Make official'}</button><button data-cu="${m.id}">Unpublish</button>`:''))).join(''):'<p class="note cm-note">No maps here yet. Be the first to share one!</p>';
+    h+='<h3>Share your map</h3>';
+    if(!user)h+='<p class="note cm-note">Log in (Account box on Home) to share maps, like and dislike.</p>';
+    else{const g=V()[C.game],L=g?g.mine():[];
+      h+=`<div class="cm-bar"><select id="cm-pick" aria-label="Your map">${L.length?L.map((d,i)=>`<option value="${i}">${esc(d.n)}</option>`).join(''):'<option value="">(make one in the Custom tab)</option>'}</select><button id="cm-up" ${L.length?'':'disabled'}>Upload for review</button></div>
+        <p class="note cm-note">${MOD.owner?'Your uploads go live right away.':'The site owner checks every map before everyone can see it. 5 uploads a day.'}</p>`;
+      if(C.mine.length)h+='<h3>Your uploads</h3>'+C.mine.map(m=>`<div class="cm-card"><b>${esc(m.name)}</b><small>${GN[m.game]||m.game} · <span class="cm-st ${m.status}">${m.status}</span>${m.official?' · ✪ official':''}</small>${m.reason?`<small>Reason: ${esc(m.reason)}</small>`:''}<small>▶ ${m.plays} · 👍 ${m.likes} · 👎 ${m.dislikes}</small><div class="row"><button data-cd="${m.id}">Delete</button></div></div>`).join('')}
+    if(MOD.owner){h+=`<h3>Owner: review</h3><div class="cm-bar"><select id="cm-qs" aria-label="Show"><option value="pending">Waiting for review</option><option value="approved">Approved</option><option value="rejected">Rejected</option><option value="unpublished">Unpublished</option></select></div>`;
+      h+=C.queue.length?C.queue.map(m=>`<div class="cm-card"><b>${esc(m.name)}</b><small>${GN[m.game]||m.game} · by ${esc(m.author)} · ${new Date(m.created_at).toLocaleDateString()}${m.official?' · ✪ official':''}</small><div class="row">${V()[m.game]?`<button data-cq="${m.id}">Try it</button>`:''}
+        ${m.status!=='approved'?`<button data-ca="${m.id}">✔ Approve</button>`:`<button data-co="${m.id}" data-on="${m.official?0:1}">${m.official?'Un-official':'✪ Official'}</button><button data-cu="${m.id}">Unpublish</button>`}${m.status==='pending'?`<button data-cr="${m.id}">✖ Reject</button>`:''}</div></div>`).join(''):'<p class="note cm-note">Nothing here.</p>'}
+    el.innerHTML=h;$('cm-sort').value=C.sort;if($('cm-qs'))$('cm-qs').value=C.qs}
+  const act=async(f,ok)=>{if(C.busy)return;C.busy=true;try{await f();if(ok)say(ok);await load();await loadOfficial()}catch(e){say(e.message||String(e))}finally{C.busy=false}};
+  document.addEventListener('change',e=>{const t=e.target;if(t.id==='cm-game'){C.game=t.value;C.msg='';load()}else if(t.id==='cm-sort'){C.sort=t.value;load()}else if(t.id==='cm-qs'){C.qs=t.value;load()}});
+  document.addEventListener('click',e=>{const b=e.target.closest('#vfm-list button');if(!b)return;const id=k=>+b.dataset[k],find=n=>C.rows.find(m=>m.id===n)||C.queue.find(m=>m.id===n);
+    if(b.id==='cm-ref')load();
+    else if(b.id==='cm-up'){const g=V()[C.game],d=g&&g.mine()[+$('cm-pick').value];if(!d)return;act(()=>rpc('upload_map',{p_game:C.game,p_name:d.n,p_data:clean(d)}),MOD.owner?'Uploaded and live ✓':'Uploaded ✓ It shows up for everyone once it\'s approved.')}
+    else if(b.dataset.cp){const m=find(id('cp'));if(m)getAndPlay(m)}
+    else if(b.dataset.cq){const m=find(id('cq'));if(m)getAndPlay(m,true)}
+    else if(b.dataset.cv)act(()=>rpc('vote_map',{p_id:id('cv'),p_v:+b.dataset.v}));
+    else if(b.dataset.ca)act(()=>rpc('review_map',{p_id:id('ca'),p_approve:true}),'Approved ✓');
+    else if(b.dataset.cr){const r=prompt('Reason for rejecting (optional, the author sees it):','')||'';act(()=>rpc('review_map',{p_id:id('cr'),p_approve:false,p_reason:r}),'Rejected')}
+    else if(b.dataset.cu){if(confirm('Unpublish this map? It disappears for everyone.'))act(()=>rpc('unpublish_map',{p_id:id('cu')}),'Unpublished')}
+    else if(b.dataset.co)act(()=>rpc('set_official',{p_id:id('co'),p_on:b.dataset.on==='1'}),b.dataset.on==='1'?'It\'s official ✓ Everyone sees it in the game\'s list.':'Not official anymore')
+    else if(b.dataset.cd){if(confirm('Delete this upload from the server? (Your own copy stays.)'))act(()=>rpc('delete_my_map',{p_id:id('cd')}),'Deleted')}});
+  /* official maps go into each game's built-in list for everyone */
+  async function loadOfficial(){if(!sb)return;for(const k of Object.keys(GN)){const g=V()[k];if(!g)continue;
+    try{const L=(await rpc('official_maps',{p_game:k}))||[];g.official(L.map(m=>Object.assign(clean(m.data),{n:String(m.name).slice(0,24)})).filter(d=>g.ok(d)))}catch(e){}}}
+  window.commUI=()=>{draw();load()};
+  (function wait(n){if(typeof sb!=='undefined'&&sb){loadOfficial();return}if(n<60)setTimeout(()=>wait(n+1),1000)})(0);
 }
 
 /* ---------- home ---------- */
