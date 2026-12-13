@@ -6,7 +6,7 @@ Live: https://damiencard243.github.io/blinker/ · Repo: damiencard243/blinker ·
 - Cart counter: heating cart, hold-to-rip, 2s/5s presets, auto-rip timer, smoke tiers at 5/10/15/20s, Ultra Haze full-screen pixel smoke, 500-hit oil level.
 - Cart skins: Vapor, Classic 510, Gold, White AIO. Geek Bar page. Puffco page: profiles, temps, session timer, boost, stealth, lantern; Peak Pro skins (Onyx, Plasma, Glacier, Daybreak) and Core (Black, Pine).
 - Background themes in Settings: Vapor sunset, Midnight purple, Teal grid, Mall pink, Win95 teal (saved with your other settings).
-- Pixel dancing man, Concepts page (now with an empty, in-progress About Me entry), Homepage with Chat / Account / Stream / Donate boxes.
+- Pixel dancing man, Concepts page (About Me in progress: bi flag + Switch 2 friend code slot), 🖼 show-background button, Homepage with Chat / Account / Stream / Donate boxes.
 
 ## Music
 - VaporAmp: 18 chiptune / vaporwave songs synthesized live with the Web Audio API.
@@ -16,6 +16,9 @@ Live: https://damiencard243.github.io/blinker/ · Repo: damiencard243/blinker ·
 - Discord OAuth login, cloud save sync (saves table), profiles with display names.
 - Live chatroom (messages table, realtime, 3 s slow mode, server-set names).
 - Online games leaderboard (scores table, server-set names, RLS). SQL in scores.sql.
+- Public profiles + Edit profile (name, bio, opt-in stats). Blinker leaderboard (Preset 10 s vs Custom, all-time/week, blinkers/longest) from a `rips` table.
+- Anti-spam: site cooldown on +1 / quick hits, plus a server trigger that refuses overlapping rips (400/day cap). Blinker length 5–20 s.
+- Chat moderation: owner + mods (MOD/OWNER badges), hide messages, timeouts and bans, word filter, report button, Mod panel. SQL in online.sql.
 
 ## Games
 - Minesweeper (pixel art), Neon Racer (dodger), Track Racer.

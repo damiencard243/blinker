@@ -1,17 +1,17 @@
 # dclol's blinker counter: to-do
 
-## Next up: chat moderation (mods = dclol + Discord accounts dclol adds)
-- [ ] `moderators` table: `user_id` (Discord account's Supabase user id), `added_by`, `added_at`
-- [ ] Only dclol's account can add/remove mods (RLS: owner id hard-coded in the policy)
-- [ ] Mod panel on the site (only shows for mods): add a mod by Discord username, remove a mod
-- [ ] `hidden` column on `messages`; mods can hide any message (RLS update policy: `exists (select 1 from moderators where user_id = auth.uid())`)
-- [ ] `bans` table; the chat insert policy refuses banned users; mods can ban/unban
-- [ ] Timeout (mute for X minutes) as a ban with an end time
-- [ ] Word filter in the `chat_guard` trigger
-- [ ] Report button for everyone; reports show in the mod panel
+## Chat moderation (code done: run online.sql)
+- [x] `moderators` table: `user_id` (Discord account's Supabase user id), `added_by`, `added_at`
+- [x] Only dclol's account can add/remove mods (RLS: owner id hard-coded in the policy)
+- [x] Mod panel on the site (only shows for mods): add a mod by Discord username, remove a mod
+- [x] `hidden` column on `messages`; mods can hide any message (RLS update policy: `exists (select 1 from moderators where user_id = auth.uid())`)
+- [x] `bans` table; the chat insert policy refuses banned users; mods can ban/unban
+- [x] Timeout (mute for X minutes) as a ban with an end time
+- [x] Word filter in the `chat_guard` trigger
+- [x] Report button for everyone; reports show in the mod panel
 
 ## Later
-- [ ] Leaderboard (weekly + all-time, opt-in)
+- [x] Leaderboard (weekly + all-time, opt-in)
 - [ ] Google login
 - [ ] Stream hub: OBS overlay + !blinkers bot
 - [ ] Puffco Link: read and mirror a real device
@@ -19,6 +19,17 @@
 - [ ] Track Racer: post lap times to an online leaderboard (needs a `laps` table)
 - [ ] Track Racer: custom map editor (draw street/snow tracks, save and share them)
 - [ ] More games
+
+## Added Dec 13 (round 2) — code done, run online.sql
+- [x] Public profiles: click a name in chat or on the leaderboard (avatar, bio, blinker stats if they opted in)
+- [x] Edit profile: display name, bio, "show my stats" (saved in the cloud, same on every device)
+- [x] Settings sync: background, skins etc. already ride along with the stats save
+- [x] Blinker leaderboard: Preset (10 s) vs Custom length, all-time vs this week, most blinkers vs longest rip
+- [x] Anti-spam: +1 / quick-hit cooldown on the site AND a server time check (rips can't overlap, 400/day cap)
+- [x] Custom blinker length range 5–20 s
+- [x] About Me: bi pride flag + Switch 2 friend code slot (fill in `ABOUT.switchCode` in index.html)
+- [x] 🖼 taskbar button hides all windows to look at the background (Esc or "Show windows" to come back)
+- [ ] Fill in the About Me section
 
 ## Added Dec 13
 - [x] **Online games leaderboard** (code done; run scores.sql): a Supabase `scores` table (game, value, label, user_id), with RLS so you can only insert your own rows. Top 10 per game in the High Scores window (the local top 5 is already done).

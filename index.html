@@ -533,6 +533,9 @@ th{position:sticky;top:0;background:var(--g);border-bottom:2px solid #808080;fon
 .cdetail ul{margin:4px 0 0;padding-left:20px}
 .cdetail li{margin:3px 0}
 .demo{background:#fff;padding:10px;display:grid;gap:8px}
+.biflag{display:grid;grid-template-rows:2fr 1fr 2fr;width:150px;height:90px;border:2px solid #000;box-shadow:3px 3px 0 #0004}
+.biflag i:nth-child(1){background:#d60270}.biflag i:nth-child(2){background:#9b4f96}.biflag i:nth-child(3){background:#0038a8}
+.fc{font:20px VT323,monospace;letter-spacing:2px;background:#000;color:#7cff4f;padding:0 8px}
 .demo .note{font-size:12px;color:#555}
 .demo textarea{width:100%;min-height:90px;font:12px/1.4 Consolas,monospace;padding:6px;border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo);resize:vertical}
 .demo input[type=text]{min-height:36px;padding:4px 6px;border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo);flex:1 1 140px}
@@ -636,7 +639,7 @@ select{min-height:36px;background:#fff;border:2px solid;border-color:var(--lo) v
     <div class="bar"><span>Control Panel</span><i>_</i><button class="tb maxw" aria-label="Maximize window" title="Maximize">□</button><i>×</i></div>
     <div class="cp">
       <fieldset><legend>Blinker</legend>
-        <label class="f" for="len">Counts as a blinker at <b id="lenv">10</b> s <input id="len" type="range" min="5" max="15" step="1" value="10"></label>
+        <label class="f" for="len">Counts as a blinker at <b id="lenv">10</b> s <input id="len" type="range" min="5" max="20" step="1" value="10"></label>
       </fieldset>
       <fieldset><legend>Devices</legend>
         <label class="f" for="capsel">Cart size <select id="capsel"><option value="300">300 hits</option><option value="500">500 hits</option><option value="1000">1000 hits</option></select></label>
@@ -681,6 +684,23 @@ select{min-height:36px;background:#fff;border:2px solid;border-color:var(--lo) v
 .smenu hr{width:100%;border:0;border-top:1px solid #808080;border-bottom:1px solid #fff;margin:3px 0}
 .dlg{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);width:min(380px,calc(100% - 24px));z-index:60}
 .dlg[hidden]{display:none}
+.pw{width:min(440px,calc(100% - 24px));top:46%;z-index:61}
+.pwb{padding:10px;display:grid;gap:10px;max-height:min(72vh,620px);overflow:auto}
+.pwb .pcard{background:#fff;padding:8px;border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo);display:grid;gap:6px}
+.pwb h3{margin:0;font-size:14px}.pwb .who{display:flex;gap:10px;align-items:center}
+.pwb .who img,.lbav{width:40px;height:40px;image-rendering:pixelated;border:2px solid #000}.lbav{width:20px;height:20px;border-width:1px;vertical-align:middle;margin-right:4px}
+.pwb textarea{width:100%;min-height:70px;font:14px Tahoma,sans-serif}.pwb input[type=text]{width:100%;min-height:36px;font-size:15px}
+.pwb table{width:100%;border-collapse:collapse}.pwb td{padding:3px 4px;border-bottom:1px solid #ddd;vertical-align:top}
+.pwb .row button{min-height:34px}
+.badge{display:inline-block;font-size:10px;font-weight:700;padding:0 4px;margin-left:4px;color:#fff;background:#000080;vertical-align:middle}.badge.own{background:#c2338f}
+.cn{cursor:pointer;text-decoration:underline dotted}
+.hchat p.hid{opacity:.45;text-decoration:line-through}
+.hchat .act{visibility:hidden;margin-left:4px;white-space:nowrap}.hchat p:hover .act,.hchat p:focus-within .act{visibility:visible}
+@media (hover:none){.hchat .act{visibility:visible}}
+.hchat .act button{min-height:0;padding:0 4px;font-size:11px;line-height:16px;border-width:1px}
+#peek{flex:none;min-height:32px;padding:0 8px}
+body.peek .wrap,body.peek .icons,body.peek .task,body.peek .smenu{display:none!important}
+#peekback{position:fixed;right:10px;bottom:10px;z-index:70;opacity:.55;min-height:36px}#peekback:hover{opacity:1}#peekback[hidden]{display:none}
 .dlgb{display:flex;gap:12px;padding:14px 10px 6px;align-items:flex-start}
 .dlgb p{margin:0}
 .ico{flex:none;width:32px;height:32px;border-radius:50%;background:#ffd800;border:2px solid #000;display:grid;place-items:center;font:700 18px Tahoma,sans-serif}
@@ -722,8 +742,14 @@ select{min-height:36px;background:#fff;border:2px solid;border-color:var(--lo) v
 <nav class="task" aria-label="Taskbar">
   <button id="start" aria-haspopup="menu" aria-expanded="false"><span class="logo"></span>Start</button>
   <div class="tabs" id="tabs"></div>
+  <button id="peek" title="Hide the windows and look at the background" aria-label="Show background">🖼</button>
   <div class="clock" id="clock">12:00 AM</div>
 </nav>
+<button id="peekback" hidden>Show windows</button>
+<div class="win dlg pw" id="pwin" role="dialog" aria-labelledby="pwt" hidden>
+  <div class="bar"><span id="pwt">Profile</span><button class="tb" id="pwx" aria-label="Close">×</button></div>
+  <div class="pwb" id="pwb"></div>
+</div>
 
 <div class="win dlg" id="dlg" role="dialog" aria-labelledby="dlgt" hidden>
   <div class="bar"><span id="dlgt">Fullscreen</span><button class="tb" id="dlgx" aria-label="Close">×</button></div>
@@ -1005,7 +1031,9 @@ function stop(){
   }
   const st=performance.now();(function c(n){const p=Math.min((n-st)/900,1);cool(h0*(1-p));if(p<1)requestAnimationFrame(c)})(st);
 }
+let lastRip=0;
 function record(type,s,used,preset){
+  if(type==='b'||type==='h'){lastRip=Date.now();if(window.logRip)logRip(s)}
   const d=day(),e={type,d,t:Date.now(),s:r1(s),p:!!preset,prevStreak:S.streak,prevBest:S.best,prevGBest:S.g.best};
   if(type==='d'){const p=S.pf;used=0;p.hits++;p.hdays[d]=(p.hdays[d]||0)+1;e.prevPBest=p.best;if(s>p.best)p.best=s}
   else if(type==='g'){const g=S.g;used=Math.min(used,g.juice);g.juice=r1(g.juice-used);g.puffs++;g.days[d]=(g.days[d]||0)+1;g.cur.puffs++;if(s>g.best)g.best=s;
@@ -1017,6 +1045,7 @@ function record(type,s,used,preset){
 }
 function undo(){
   const e=S.log.pop();if(!e)return;
+  if((e.type==='b'||e.type==='h')&&window.unlogRip)unlogRip();
   if(e.type==='d'){const p=S.pf;p.hits=Math.max(0,p.hits-1);p.hdays[e.d]=Math.max(0,(p.hdays[e.d]||1)-1);if(e.prevPBest!=null)p.best=e.prevPBest}
   else if(e.type==='g'){const g=S.g;g.juice=Math.min(g.cap,r1(g.juice+(e.used||0)));g.puffs=Math.max(0,g.puffs-1);g.days[e.d]=Math.max(0,(g.days[e.d]||1)-1);g.cur.puffs=Math.max(0,g.cur.puffs-1);if(e.prevGBest!=null)g.best=e.prevGBest}
   else{S.oil=Math.min(S.cap,r1(S.oil+(e.used||0)));S.cur.hits=Math.max(0,S.cur.hits-1);
@@ -1212,6 +1241,7 @@ $('autorip').addEventListener('click',()=>{
 }
 
 /* ---------- concepts ---------- */
+const ABOUT={switchCode:''};              // About Me: put your Switch 2 friend code here, like 'SW-1234-5678-9012'
 const CONCEPTS=[
  {id:'saver',name:'Stat Saver',sub:'Back up and restore your stats',tag:['live','Works now'],
   demo:()=>`<div class="demo"><b>Export</b><div class="row"><button id="cx-make">Make backup code</button><button id="cx-copy">Copy</button><button id="cx-dl">Download .json</button></div>
@@ -1231,11 +1261,13 @@ const CONCEPTS=[
     <div class="note">Sample chat: only you see this. Messages stay on this page until you reload.</div></div>`,
   how:['GitHub Pages only serves files, so a chat needs a server that stays connected to everyone.','When you send a message it goes to the server over a WebSocket, and the server instantly pushes it to every other open browser.','Easiest route: a hosted realtime database (Firebase or Supabase). Hands-on route: your own Node.js server with Socket.IO.','Must-haves: accounts, a word filter and mute/ban tools, rate limits, and showing messages as text (never as HTML) so nobody can inject code.'],
   learn:['WebSockets and Node.js','Accounts and login (OAuth with Google or Discord)','Security basics: XSS and input escaping (WGU Fundamentals of Information Security)','Moderation design']},
- {id:'board',name:'Leaderboard',sub:'Rank everyone\'s blinkers and dabs',tag:['','Concept'],
-  demo:()=>`<div class="demo"><div class="tools" style="padding:0"><button class="lbm on" data-k="b">Blinkers</button><button class="lbm" data-k="r">Longest rip</button><button class="lbm" data-k="d">Dabs</button></div>
-    <div id="lb-box"></div><div class="note">Everyone except "You" is sample data.</div></div>`,
-  how:['Each player\'s totals get saved to a shared database with their account.','The site asks the server for the top 10 (in SQL: SELECT name, blinkers FROM players ORDER BY blinkers DESC LIMIT 10).','Anyone can edit numbers in their own browser, so a real leaderboard checks scores on the server, for example rejecting a 900-second rip.','Make showing up on it opt-in, with a display name instead of a real name.'],
-  learn:['SQL: SELECT, ORDER BY, LIMIT (WGU Data Management)','REST APIs and fetch()','Server-side validation and anti-cheat','Privacy settings']},
+ {id:'board',name:'Leaderboard',sub:'Rank everyone\'s blinkers',tag:['live','Live'],
+  demo:()=>`<div class="demo"><div class="tools" style="padding:0;flex-wrap:wrap"><button class="lbb on" data-b="preset">Preset (10 s)</button><button class="lbb" data-b="custom">Custom length</button>
+    <select id="lb-per" aria-label="Time period"><option value="all">All time</option><option value="week">This week</option></select>
+    <select id="lb-met" aria-label="Rank by"><option value="blinkers">Most blinkers</option><option value="longest">Longest rip</option></select></div>
+    <div id="lb-box"></div><div class="note" id="lb-note">Only rips made while logged in count. Turn on "Show my stats" in Edit profile to appear here.</div></div>`,
+  how:['Every cart rip you make while logged in is saved as a row in a Supabase "rips" table: how long it was and your blinker-length setting.','Preset = the standard 10 s blinker, Custom = any other length (5–20 s). They\'re ranked separately so nobody wins by setting 5 s.','Anti-spam: the server refuses a rip if it would overlap your last one (a 10 s blinker needs 10 s since your last rip), and caps you at 400 rips a day. The site has the same cooldown on the +1 button.','The board is a SQL function (GROUP BY player, COUNT blinkers, MAX longest rip) that only shows people who opted in.'],
+  learn:['SQL: SELECT, GROUP BY, COUNT, MAX, ORDER BY, LIMIT (WGU Data Management)','Postgres triggers and functions','Server-side validation and anti-cheat','Row level security and privacy settings']},
  {id:'stream',name:'Stream Hub',sub:'Your stream, chat and live rip counter',tag:['part','Player works'],
   demo:()=>`<div class="demo"><div class="row"><input type="text" id="tw-in" maxlength="25" placeholder="Twitch channel name" aria-label="Twitch channel name"><button id="tw-go">Load stream</button></div>
     <div class="twitch" id="tw-box">Enter a channel to load its player</div>
@@ -1247,7 +1279,10 @@ const CONCEPTS=[
   how:['Chat, leaderboards and cloud saves all need to know who you are, so accounts come first.','Don\'t store passwords yourself. Use "Log in with Google or Discord" through Firebase Auth or Supabase Auth.','Each account gets an ID, and your stats, messages and scores are saved under it.'],
   learn:['OAuth and sessions','Firebase Auth or Supabase Auth','Database rules: who can read or write what','This is the best first online feature to build']},
  {id:'about',name:'About Me',sub:'Who runs this site',tag:['','In progress'],blank:true,
-  demo:()=>`<div class="demo" id="about-me"><div class="note">In progress. Coming soon.</div></div>`,how:[],learn:[]}
+  demo:()=>`<div class="demo" id="about-me">
+    <div class="biflag" role="img" aria-label="Bi pride flag"><i></i><i></i><i></i></div>
+    <p class="f" style="margin:0"><b>Switch 2 friend code:</b> <span class="fc">${ABOUT.switchCode?esc(ABOUT.switchCode):'SW-____-____-____'}</span></p>
+    <div class="note">In progress. Coming soon.</div></div>`,how:[],learn:[]}
 ];
 let curConcept=CONCEPTS[0].id;
 const sampleChat=[['neonrabbit','who else is ripping rn'],['vapor_kid','just hit a 15s MEGA CLOUD lol'],['mallsoft_mike','dclol plaza goes hard'],['pixelpuff','glacier skin is clean']];
@@ -1295,12 +1330,19 @@ function wireConcept(id){
     $('ch-send').onclick=send;$('ch-in').onkeydown=e=>{if(e.key==='Enter')send()};draw();
   }
   if(id==='board'){
-    const show=k=>{
-      const rows=[['neonrabbit',214,31.2,88],['vapor_kid',187,24.8,140],['mallsoft_mike',120,19.5,42],['pixelpuff',96,22.1,201],['glacier_gang',61,15.0,75]].map(r=>({n:r[0],b:r[1],r:r[2],d:r[3]}));
-      rows.push({n:cName()+' (You)',b:S.total,r:S.best,d:S.pf.dabs,you:1});
-      rows.sort((a,b)=>b[k]-a[k]);
-      $('lb-box').innerHTML=`<table class="lb"><thead><tr><th>#</th><th>Player</th><th>${{b:'Blinkers',r:'Longest rip',d:'Dabs'}[k]}</th></tr></thead><tbody>${rows.map((x,i)=>`<tr class="${x.you?'you':''}"><td>${i+1}</td><td>${esc(x.n)}</td><td>${k==='r'?x[k].toFixed(1)+'s':x[k]}</td></tr>`).join('')}</tbody></table>`};
-    document.querySelectorAll('.lbm').forEach(b=>b.onclick=()=>{document.querySelectorAll('.lbm').forEach(x=>x.classList.toggle('on',x===b));show(b.dataset.k)});show('b');
+    let board='preset';
+    const sample=()=>{const rows=[['neonrabbit',214,31.2],['vapor_kid',187,24.8],['mallsoft_mike',120,19.5],['pixelpuff',96,22.1],['glacier_gang',61,15.0]].map(r=>({name:r[0],blinkers:r[1],longest:r[2]}));
+      rows.push({name:cName()+' (You)',blinkers:S.total,longest:S.best,you:1});return rows};
+    const draw=(rows,met,note)=>{if($('lb-box'))$('lb-box').innerHTML=`<table class="lb"><thead><tr><th>#</th><th>Player</th><th>Blinkers</th><th>Longest</th></tr></thead><tbody>${rows.map((x,i)=>`<tr class="${x.you||(user&&x.user_id===user.id)?'you':''}"><td>${i+1}</td><td>${x.user_id?`<span class="cn" data-uid="${x.user_id}">${avatar(x.avatar,'lbav')}${esc(x.name)}</span>`:esc(x.name)}</td><td>${x.blinkers}</td><td>${x.longest!=null?(+x.longest).toFixed(1)+'s':'—'}</td></tr>`).join('')||'<tr><td colspan="4">Nobody yet. Be first!</td></tr>'}</tbody></table>`;
+      $('lb-box').querySelectorAll('[data-uid]').forEach(x=>x.onclick=()=>showProfile(x.dataset.uid));if(note)$('lb-note').textContent=note};
+    const show=async()=>{const per=$('lb-per').value,met=$('lb-met').value;
+      if(!sb){const r=sample();r.sort((a,b)=>met==='longest'?b.longest-a.longest:b.blinkers-a.blinkers);draw(r,met,'Sample data: the live board works on the real site.');return}
+      $('lb-box').innerHTML='<p class="note">Loading…</p>';
+      const {data,error}=await sb.rpc('leaderboard',{board,period:per,metric:met});
+      if(error){const r=sample();draw(r,met,'Live board not set up yet (run online.sql). Showing sample data.');return}
+      draw(data,met)};
+    document.querySelectorAll('.lbb').forEach(b=>b.onclick=()=>{document.querySelectorAll('.lbb').forEach(x=>x.classList.toggle('on',x===b));board=b.dataset.b;show()});
+    $('lb-per').onchange=show;$('lb-met').onchange=show;show();
   }
   if(id==='stream'){
     let saved='';try{saved=localStorage.getItem('blinker-twitch')||''}catch(e){}
@@ -1332,13 +1374,18 @@ document.addEventListener('keyup',e=>{if((e.code==='Space'||e.code==='Enter')&&R
 document.querySelectorAll('.pre').forEach(b=>b.addEventListener('click',()=>{
   const s=+b.dataset.pre,dev=b.dataset.dev;
   if(dev==='cart'){if(S.oil<=0){DEV.cart.state.textContent='Cart is empty! Hit "New cart".';return}
+    if(tooSoon(s))return;
     record('h',s,cost(s),1);DEV.cart.state.textContent=`${s}s hit logged.`}
   else{if(S.g.juice<=0){DEV.geek.state.textContent='Geek Bar is dead! Hit "New Geek Bar".';return}
     record('g',s,gcost(s),1);DEV.geek.state.textContent=`${s}s puff logged.`}
   if(s>=5){screenPuff(b,7,.8,dev==='cart'?['#c9f9ff','#9ef6ff','#ffffff']:['#ffd1ef','#ffb3e6','#ffffff']);beep(660,0,.06);beep(880,.07,.06)}
   else{screenPuff(b,4,.5,['#ffffff','#eeeeee','#e6d4ff']);beep(520,0,.06)}
 }));
-$('add').addEventListener('click',()=>{if(S.oil<=0){DEV.cart.state.textContent='Cart is empty! Hit "New cart".';return}record('b',S.len,cost(S.len),1);smoke(DEV.cart.box,10,1,TIERS[2].pal);pop(DEV.cart.box,'+1 BLINKER');jingle()});
+/* anti-spam: an instant rip of N seconds needs N seconds since your last rip (the server checks this too) */
+const ripWait=s=>Math.max(0,lastRip+s*1000-Date.now());
+function tooSoon(s){const w=ripWait(s);if(!w)return false;DEV.cart.state.textContent=`Too fast! A ${s}s rip takes ${s}s. Wait ${Math.ceil(w/1000)}s.`;beep(150,0,.1,'square');return true}
+setInterval(()=>{const w=ripWait(S.len),b=$('add');b.disabled=!!w;b.textContent=w?`+1 Blinker (${Math.ceil(w/1000)}s)`:'+1 Blinker'},250);
+$('add').addEventListener('click',()=>{if(S.oil<=0){DEV.cart.state.textContent='Cart is empty! Hit "New cart".';return}if(tooSoon(S.len))return;record('b',S.len,cost(S.len),1);smoke(DEV.cart.box,10,1,TIERS[2].pal);pop(DEV.cart.box,'+1 BLINKER');jingle()});
 document.querySelectorAll('.undo').forEach(b=>b.addEventListener('click',undo));
 $('newcart').addEventListener('click',()=>{
   if(S.cur.hits>0){S.carts++;S.shelf.unshift({n:S.carts,start:S.cur.start,end:day(),hits:S.cur.hits,blinks:S.cur.blinks,used:r1(S.cap-S.oil),cap:S.cap,done:S.oil<=0});if(S.shelf.length>60)S.shelf.pop()}
@@ -1582,10 +1629,11 @@ function acctUI(){
   if(conflict){
     html+=`<p><b>Two different saves found.</b><br>Cloud: ${esc(summary(conflict.data))}<br>This device: ${esc(summary(S))}</p>
       <div class="row"><button id="ac-cloud">Keep cloud save</button><button id="ac-local">Keep this device</button></div>`;
-  }else html+=`<p class="note">${esc(syncMsg)}</p><div class="row"><button id="ac-sync">Sync now</button><button id="ac-out">Log out</button></div>`;
+  }else html+=`<p class="note">${esc(syncMsg)}</p><div class="row"><button id="ac-sync">Sync now</button><button id="ac-out">Log out</button></div>
+    <div class="row"><button id="ac-prof">My profile</button><button id="ac-edit">Edit profile</button>${MOD.me?'<button id="ac-mod">Mod panel</button>':''}</div>`;
   box.innerHTML=html+'</div>';
   if(conflict){$('ac-cloud').onclick=()=>{applyRemote(conflict);conflict=null;acctUI()};$('ac-local').onclick=()=>{conflict=null;push()}}
-  else{$('ac-sync').onclick=()=>doSync(true);$('ac-out').onclick=logout}
+  else{$('ac-sync').onclick=()=>doSync(true);$('ac-out').onclick=logout;$('ac-prof').onclick=()=>showProfile(user.id);$('ac-edit').onclick=editProfile;if($('ac-mod'))$('ac-mod').onclick=modPanel}
 }
 function loadSB(){return new Promise((res,rej)=>{if(window.supabase)return res(window.supabase);const s=document.createElement('script');
   s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';s.onload=()=>res(window.supabase);s.onerror=rej;document.head.append(s)})}
@@ -1630,7 +1678,7 @@ async function loadProfile(){
     sb=lib.createClient(SB_URL,SB_KEY,{auth:{flowType:'pkce',detectSessionInUrl:true,persistSession:true}});
     sb.auth.onAuthStateChange((ev,session)=>{
       const was=user&&user.id;user=session?session.user:null;
-      if(user&&user.id!==was){setTimeout(async()=>{await loadProfile();acctUI();doSync()},0)}
+      if(user&&user.id!==was){setTimeout(async()=>{await loadProfile();await loadMods();acctUI();doSync();redrawChat()},0)}
       if(!user){profile=null}
       acctUI();
     });
@@ -1641,12 +1689,151 @@ async function loadProfile(){
 addEventListener('visibilitychange',()=>{if(!document.hidden&&user&&!conflict)doSync()});
 
 
+/* ---------- profiles, blinker leaderboard, moderation (needs online.sql) ---------- */
+let MOD={me:false,owner:false,ids:new Set(),ownerId:null};
+async function loadMods(){
+  if(!sb)return;
+  try{const [o,m]=await Promise.all([sb.from('site_owner').select('user_id').maybeSingle(),sb.from('moderators').select('user_id')]);
+    MOD.ownerId=(o.data&&o.data.user_id)||null;MOD.ids=new Set(((m.data)||[]).map(x=>x.user_id));if(MOD.ownerId)MOD.ids.add(MOD.ownerId);
+    MOD.me=!!(user&&MOD.ids.has(user.id));MOD.owner=!!(user&&user.id===MOD.ownerId)}catch(e){}
+}
+function redrawChat(){if(!chatOn||!sb)return;chatOn=false;if(chatCh){try{sb.removeChannel(chatCh)}catch(e){}chatCh=null}initChat()}
+function redrawMsg(m){const el=$('chlog').querySelector(`p[data-id="${CSS.escape(String(m.id))}"]`);if(!el)return;
+  if(m.hidden&&!MOD.me){el.remove();return}const L=$('chlog'),keep=L.scrollTop;const tmp=document.createElement('div');
+  const real=$('chlog');chatLine(m);const nu=real.lastElementChild;real.replaceChild(nu,el);L.scrollTop=keep}
+const pwOpen=(t,h)=>{$('pwt').textContent=t;$('pwb').innerHTML=h;$('pwin').hidden=false;$('pwx').focus()};
+const pwMsg=h=>{$('pwb').innerHTML=h};
+$('pwx').onclick=()=>{$('pwin').hidden=true};
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('pwin').hidden)$('pwin').hidden=true;if(document.body.classList.contains('peek'))peek(false)}});
+const needSQL=err=>`<p class="note">This needs the new database setup (online.sql). ${err?esc(err.message||err):''}</p>`;
+const avatar=(u,cls)=>u?`<img class="${cls||''}" src="${esc(u)}" alt="">`:'';
+const nm=id=>MOD.ids.has(id)?(id===MOD.ownerId?'<span class="badge own">OWNER</span>':'<span class="badge">MOD</span>'):'';
+
+/* public profile */
+async function showProfile(uid){
+  if(!sb||!uid)return;pwOpen('Profile','<p class="note">Loading…</p>');
+  const {data:p,error}=await sb.rpc('public_profile',{uid});
+  if(error||!p){pwMsg(error?needSQL(error):'<p class="note">Profile not found.</p>');return}
+  const me=user&&user.id===uid,st=p.stats;
+  let h=`<div class="pcard"><div class="who">${avatar(p.avatar)}<div><b style="font-size:16px">${esc(p.name||'player')}</b>${p.owner?'<span class="badge own">OWNER</span>':p.mod?'<span class="badge">MOD</span>':''}<br><small>Joined ${new Date(p.joined).toLocaleDateString()}</small></div></div>
+    <div>${p.bio?esc(p.bio):'<span class="note">No bio yet.</span>'}</div></div>`;
+  if(st)h+=`<div class="pcard"><h3>Blinker stats${me&&!p.show_stats?' (only you can see these)':''}</h3><table>
+    <tr><td>Blinkers (10 s preset)</td><td><b>${st.preset_blinkers}</b></td></tr><tr><td>Blinkers (custom length)</td><td><b>${st.custom_blinkers}</b></td></tr>
+    <tr><td>Blinkers this week</td><td><b>${st.week_blinkers}</b></td></tr><tr><td>Hits</td><td><b>${st.hits}</b></td></tr>
+    <tr><td>Longest rip ever</td><td><b>${st.longest!=null?(+st.longest).toFixed(1)+'s':'—'}</b></td></tr></table>
+    <small class="note">Counts rips made while logged in.</small></div>`;
+  else h+=`<div class="pcard note">Stats are private.</div>`;
+  if(me)h+=`<div class="row"><button id="pf-edit">Edit profile</button></div>`;
+  else if(MOD.me&&uid!==MOD.ownerId)h+=`<div class="pcard"><h3>Mod tools</h3><div class="row"><button data-ban="10">Time out 10 min</button><button data-ban="60">1 hour</button><button data-ban="1440">1 day</button><button data-ban="0">Ban</button><button id="pf-unban">Unban</button></div><small class="note" id="pf-msg"></small></div>`;
+  pwMsg(h);
+  if(me)$('pf-edit').onclick=editProfile;
+  $('pwb').querySelectorAll('[data-ban]').forEach(b=>b.onclick=async()=>{$('pf-msg').textContent=await banUser(uid,+b.dataset.ban,p.name)});
+  if($('pf-unban'))$('pf-unban').onclick=async()=>{const {error}=await sb.from('bans').delete().eq('user_id',uid);$('pf-msg').textContent=error?error.message:'Unbanned.'};
+}
+
+/* edit your own profile (saved in the cloud, so it's the same on every device) */
+async function editProfile(){
+  if(!sb||!user)return;pwOpen('Edit profile','<p class="note">Loading…</p>');
+  let {data,error}=await sb.from('profiles').select('display_name,bio,show_stats').eq('id',user.id).maybeSingle();
+  if(error){({data,error}=await sb.from('profiles').select('display_name').eq('id',user.id).maybeSingle());if(data)data.noExtra=1}
+  data=data||{display_name:'player'};
+  pwMsg(`<label class="f">Display name (2–20)<input type="text" id="ep-name" maxlength="20" value="${esc(data.display_name||'')}"></label>
+    ${data.noExtra?needSQL():`<label class="f">Bio (200 max)<textarea id="ep-bio" maxlength="200">${esc(data.bio||'')}</textarea></label>
+    <label class="f"><input type="checkbox" id="ep-show" ${data.show_stats?'checked':''}> Show my stats on my profile and the leaderboard</label>`}
+    <div class="row"><button id="ep-save">Save</button><button id="ep-view">View my profile</button></div><small class="note" id="ep-msg">Your background, skins and other settings already sync with your stats.</small>`);
+  $('ep-view').onclick=()=>showProfile(user.id);
+  $('ep-save').onclick=async()=>{
+    const n=$('ep-name').value.trim();if(n.length<2){$('ep-msg').textContent='Names need at least 2 characters.';return}
+    const row={display_name:n};if($('ep-bio')){row.bio=$('ep-bio').value.trim().slice(0,200);row.show_stats=$('ep-show').checked}
+    const {error}=await sb.from('profiles').update(row).eq('id',user.id);
+    if(error){$('ep-msg').textContent='Couldn\'t save: '+error.message;return}
+    try{localStorage.setItem('blinker-name',n)}catch(e){}if(profile)profile.display_name=n;acctUI();$('ep-msg').textContent='Saved ✓';beep(660,0,.05)};
+}
+
+/* rips -> database (the server refuses rips that come too fast) */
+window.logRip=async s=>{
+  if(!sb||!user)return;
+  const {error}=await sb.from('rips').insert({secs:Math.round(s*10)/10,len:S.len});
+  if(error&&/too fast|limit/i.test(error.message)){DEV.cart.state.textContent+=` (Not counted online: ${error.message}.)`}
+};
+window.unlogRip=async()=>{
+  if(!sb||!user)return;
+  const {data}=await sb.from('rips').select('id').order('created_at',{ascending:false}).limit(1);
+  if(data&&data[0])await sb.from('rips').delete().eq('id',data[0].id);
+};
+
+/* chat moderation */
+async function hideMsg(m,on){
+  const {error}=await sb.from('messages').update({hidden:on}).eq('id',m.id);
+  if(error){$('chnote').textContent='Couldn\'t hide: '+error.message;return}
+  m.hidden=on;redrawMsg(m);if(chatCh)chatCh.send({type:'broadcast',event:'hide',payload:{id:m.id,hidden:on}});
+}
+async function banUser(uid,mins,name){
+  const row={user_id:uid,until:mins?new Date(Date.now()+mins*60000).toISOString():null,reason:null};
+  const {error}=await sb.from('bans').upsert(row);
+  const msg=error?'Couldn\'t: '+error.message:`${name||'They'} ${mins?'can\'t chat for '+(mins>=1440?mins/1440+' day':mins>=60?mins/60+' hour':mins+' min'):'is banned from chat'}.`;
+  $('chnote').textContent=msg;return msg;
+}
+function reportMsg(m){
+  pwOpen('Report message',`<div class="pcard"><b>${esc(m.name)}</b>: ${esc(m.body)}</div>
+    <div class="row"><button data-r="Spam">Spam</button><button data-r="Rude or hateful">Rude or hateful</button><button data-r="Other">Other</button></div><small class="note" id="rp-msg">Mods will see this report.</small>`);
+  $('pwb').querySelectorAll('[data-r]').forEach(b=>b.onclick=async()=>{
+    const {error}=await sb.from('reports').insert({message_id:String(m.id),reason:b.dataset.r});
+    $('rp-msg').textContent=error?(/duplicate/i.test(error.message)?'You already reported this.':'Couldn\'t report: '+error.message):'Reported. Thanks!'});
+}
+async function modPanel(){
+  if(!MOD.me)return;pwOpen('Mod panel','<p class="note">Loading…</p>');
+  const [rp,bn,wd,md]=await Promise.all([sb.from('reports').select('id,message_id,reported_user,body,reason,created_at').order('created_at',{ascending:false}).limit(50),
+    sb.from('bans').select('user_id,until,created_at'),sb.from('banned_words').select('word').order('word'),sb.from('moderators').select('user_id,added_at')]);
+  if(rp.error){pwMsg(needSQL(rp.error));return}
+  const ids=[...new Set([...rp.data.map(r=>r.reported_user),...bn.data.map(b=>b.user_id),...md.data.map(m=>m.user_id)].filter(Boolean))];
+  const names={};await Promise.all(ids.map(async id=>{const {data}=await sb.rpc('public_profile',{uid:id});names[id]=data?data.name:'?'}));
+  const live=bn.data.filter(b=>!b.until||new Date(b.until)>new Date());
+  const N=id=>`<span class="cn" data-prof="${id}">${esc(names[id]||'?')}</span>`;
+  pwMsg(`<div class="pcard"><h3>Reports (${rp.data.length})</h3>${rp.data.length?`<table>${rp.data.map(r=>`<tr><td>${N(r.reported_user)}: ${esc(r.body||'')}<br><small>${esc(r.reason||'')} · ${new Date(r.created_at).toLocaleString()}</small></td>
+      <td><div class="row"><button data-hide="${esc(r.message_id)}">Hide</button><button data-to="${r.reported_user}">Time out</button><button data-clear="${r.id}">Dismiss</button></div></td></tr>`).join('')}</table>`:'<small class="note">No reports.</small>'}</div>
+    <div class="pcard"><h3>Bans &amp; timeouts</h3>${live.length?`<table>${live.map(b=>`<tr><td>${N(b.user_id)}<br><small>${b.until?'until '+new Date(b.until).toLocaleString():'permanent'}</small></td><td><button data-unban="${b.user_id}">Unban</button></td></tr>`).join('')}</table>`:'<small class="note">Nobody is banned.</small>'}</div>
+    <div class="pcard"><h3>Word filter</h3><small class="note">Filtered words are replaced with *** in new messages. Letters, numbers and spaces only.</small>
+      <div>${wd.data.map(w=>`<button data-unword="${esc(w.word)}" title="Remove">${esc(w.word)} ×</button>`).join(' ')||'<small class="note">No words yet.</small>'}</div>
+      <div class="row"><input type="text" id="mp-word" maxlength="30" placeholder="add a word" aria-label="Word to filter"><button id="mp-addword">Add</button></div></div>
+    <div class="pcard"><h3>Moderators</h3><table>${md.data.map(m=>`<tr><td>${N(m.user_id)}</td><td>${MOD.owner?`<button data-unmod="${m.user_id}">Remove</button>`:''}</td></tr>`).join('')||'<tr><td><small class="note">Only you so far.</small></td></tr>'}</table>
+      ${MOD.owner?`<div class="row"><input type="text" id="mp-find" maxlength="20" placeholder="Find someone by name" aria-label="Find by name"><button id="mp-search">Search</button></div><div id="mp-res"></div>`:''}</div>
+    <small class="note" id="mp-msg"></small>`);
+  const B=$('pwb'),done=m=>{$('mp-msg').textContent=m};
+  const act=async(q,ok)=>{const {error}=await q;if(error)done('Couldn\'t: '+error.message);else{await loadMods();modPanel();if(ok)$('chnote').textContent=ok}};
+  B.querySelectorAll('[data-prof]').forEach(x=>x.onclick=()=>showProfile(x.dataset.prof));
+  B.querySelectorAll('[data-hide]').forEach(x=>x.onclick=()=>{hideMsg({id:x.dataset.hide},true);done('Hidden.')});
+  B.querySelectorAll('[data-to]').forEach(x=>x.onclick=async()=>done(await banUser(x.dataset.to,10,names[x.dataset.to])));
+  B.querySelectorAll('[data-clear]').forEach(x=>x.onclick=()=>act(sb.from('reports').delete().eq('id',x.dataset.clear)));
+  B.querySelectorAll('[data-unban]').forEach(x=>x.onclick=()=>act(sb.from('bans').delete().eq('user_id',x.dataset.unban)));
+  B.querySelectorAll('[data-unword]').forEach(x=>x.onclick=()=>act(sb.from('banned_words').delete().eq('word',x.dataset.unword)));
+  $('mp-addword').onclick=()=>{const w=$('mp-word').value.trim().toLowerCase();if(!/^[a-z0-9 ]{2,30}$/.test(w)){done('Use 2–30 letters, numbers or spaces.');return}act(sb.from('banned_words').insert({word:w}))};
+  B.querySelectorAll('[data-unmod]').forEach(x=>x.onclick=()=>act(sb.from('moderators').delete().eq('user_id',x.dataset.unmod)));
+  if($('mp-search'))$('mp-search').onclick=async()=>{const q=$('mp-find').value.trim();if(!q)return;const {data,error}=await sb.rpc('find_profiles',{q});
+    $('mp-res').innerHTML=error?esc(error.message):(data||[]).map(p=>`<div class="row">${avatar(p.avatar,'lbav')}<b>${esc(p.name)}</b>${MOD.ids.has(p.id)?' (already a mod)':`<button data-mkmod="${p.id}">Make mod</button>`}</div>`).join('')||'Nobody found.';
+    $('mp-res').querySelectorAll('[data-mkmod]').forEach(x=>x.onclick=()=>act(sb.from('moderators').insert({user_id:x.dataset.mkmod})))};
+}
+
+/* show the background: hide every window */
+function peek(on){document.body.classList.toggle('peek',on);$('peekback').hidden=!on;if(on)$('peekback').focus()}
+$('peek').onclick=()=>peek(true);$('peekback').onclick=()=>peek(false);
+
 /* ---------- live chatroom ---------- */
-let chatOn=false;
+let chatOn=false,chatCh=null;
 function chatLine(m){
   const L=$('chlog'),p=document.createElement('p'),b=document.createElement('b'),t=document.createElement('small');
-  b.textContent=m.name+': ';t.textContent=' '+new Date(m.created_at).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});t.style.color='#888';
-  p.append(b,document.createTextNode(m.body),t);                    // text only: nobody can inject code
+  b.textContent=m.name;t.textContent=' '+new Date(m.created_at).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});t.style.color='#888';
+  if(m.user_id){b.className='cn';b.tabIndex=0;b.title='View profile';b.onclick=()=>showProfile(m.user_id);b.onkeydown=e=>{if(e.key==='Enter')showProfile(m.user_id)}}
+  p.append(b);
+  if(m.user_id&&MOD.ids.has(m.user_id)){const g=document.createElement('span');g.className='badge'+(m.user_id===MOD.ownerId?' own':'');g.textContent=m.user_id===MOD.ownerId?'OWNER':'MOD';p.append(g)}
+  p.append(document.createTextNode(': '+m.body),t);                 // text only: nobody can inject code
+  if(m.id!=null){p.dataset.id=m.id;if(m.hidden)p.classList.add('hid');
+    const a=document.createElement('span');a.className='act';
+    const btn=(txt,title,fn)=>{const x=document.createElement('button');x.type='button';x.textContent=txt;x.title=title;x.setAttribute('aria-label',title);x.onclick=fn;a.append(x)};
+    if(user&&m.user_id!==user.id)btn('⚑','Report message',()=>reportMsg(m));
+    if(MOD.me){btn(m.hidden?'show':'hide',m.hidden?'Unhide message':'Hide message',()=>hideMsg(m,!m.hidden));
+      if(m.user_id&&m.user_id!==user.id&&m.user_id!==MOD.ownerId)btn('⏱','Time out 10 min',()=>banUser(m.user_id,10,m.name))}
+    if(a.children.length)p.append(a)}
   const atEnd=L.scrollTop+L.clientHeight>=L.scrollHeight-20;L.append(p);while(L.children.length>150)L.firstChild.remove();if(atEnd)L.scrollTop=L.scrollHeight;
 }
 function chatUI(){
@@ -1654,11 +1841,15 @@ function chatUI(){
 }
 async function initChat(){
   if(chatOn||!sb)return;chatOn=true;
-  const {data,error}=await sb.from('messages').select('name,body,created_at').order('created_at',{ascending:false}).limit(50);
+  await loadMods();
+  let {data,error}=await sb.from('messages').select('id,user_id,name,body,created_at,hidden').order('created_at',{ascending:false}).limit(50);
+  if(error)({data,error}=await sb.from('messages').select('name,body,created_at').order('created_at',{ascending:false}).limit(50));   // before online.sql is run
   if(error){$('chstat').textContent='offline';$('chnote').textContent='Chat couldn\'t load: '+error.message;return}
   $('chlog').innerHTML='';data.reverse().forEach(chatLine);
   if(!data.length){const p=document.createElement('p');p.textContent='No messages yet. Say hi!';p.style.color='#888';$('chlog').append(p)}
-  sb.channel('chat').on('postgres_changes',{event:'INSERT',schema:'public',table:'messages'},({new:m})=>{chatLine(m);if(!document.hidden)beep(880,0,.03)})
+  chatCh=sb.channel('chat').on('postgres_changes',{event:'INSERT',schema:'public',table:'messages'},({new:m})=>{chatLine(m);if(!document.hidden)beep(880,0,.03)})
+    .on('postgres_changes',{event:'UPDATE',schema:'public',table:'messages'},({new:m})=>redrawMsg(m))
+    .on('broadcast',{event:'hide'},({payload})=>{if(!MOD.me){const el=$('chlog').querySelector(`p[data-id="${CSS.escape(String(payload.id))}"]`);if(el&&payload.hidden)el.remove()}})
     .subscribe(s=>{$('chstat').textContent=s==='SUBSCRIBED'?'● live':s.toLowerCase()});
   chatUI();
 }
@@ -1667,7 +1858,7 @@ $('chform').addEventListener('submit',async e=>{
   $('chsend').disabled=true;
   const {error}=await sb.from('messages').insert({body:t.slice(0,200)});
   $('chsend').disabled=false;
-  if(error){$('chnote').textContent=/slow down/i.test(error.message)?'Slow down: one message every 3 seconds.':'Couldn\'t send: '+error.message;return}
+  if(error){$('chnote').textContent=/slow down/i.test(error.message)?'Slow down: one message every 3 seconds.':/banned|timed out/i.test(error.message)?'You can\'t chat right now: '+error.message+'.':'Couldn\'t send: '+error.message;return}
   $('chin').value='';$('chnote').textContent='Be cool. One message every 3 seconds, 200 characters max.';
 });
 
