@@ -14,7 +14,7 @@
 - [x] Leaderboard (weekly + all-time, opt-in)
 - [x] Website accounts (email + password sign up, log in, forgot/change password) as a no-Discord option
 - [ ] Google login
-- [ ] Geek Bar / cart power-ups in Vapor Frenzy games (queued for the 4:10 jobs)
+- [x] Geek Bar / cart power-ups in Vapor Frenzy games (car modes, Pixel Duel modes, Snake Royale)
 - [ ] Advanced options in every editor
 - [ ] In-game moderation for the owner and mods (kick/ban from rooms, hide players) + in-game chat in Vapor Frenzy rooms
 - [ ] Music: favorite songs in VaporAmp; game soundtracks that play during Vapor Frenzy games
