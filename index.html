@@ -796,7 +796,7 @@ th{position:sticky;top:0;background:var(--g);border-bottom:2px solid #808080;fon
     </div>
     <div id="fewin" hidden>
     <div id="fe-pc">
-      <div class="row" style="padding:8px;flex-wrap:wrap"><select id="fe-mode" aria-label="Mode" hidden><option value="cpu">vs CPU</option><option value="online">Online</option><option value="edit">Map editor</option><option value="brawl">brawl</option><option value="brawlon">brawlon</option><option value="lava">lava</option><option value="lavaon">lavaon</option><option value="ctf">ctf</option><option value="ctfon">ctfon</option></select><select id="fe-map" aria-label="Map"></select><select id="fe-wpn" aria-label="Weapon"><option value="sword">Sword</option><option value="spear">Spear</option><option value="gun">Gun (gun match)</option></select><select id="fe-cpu" aria-label="CPU difficulty"><option value="0">Easy CPU</option><option value="1" selected>Normal CPU</option><option value="2">Hard CPU</option></select><select id="fe-size" aria-label="Players" hidden></select><label class="f" id="fe-endlbl" style="margin:0;display:flex;align-items:center;gap:4px" title="Auto-scrolling, endless ground. Fall behind the left edge and you're out."><input type="checkbox" id="fe-endless"> Endless</label><button id="fe-go">Start</button></div>
+      <div class="row" style="padding:8px;flex-wrap:wrap"><select id="fe-mode" aria-label="Mode" hidden><option value="cpu">vs CPU</option><option value="online">Online</option><option value="edit">Map editor</option><option value="brawl">brawl</option><option value="brawlon">brawlon</option><option value="lavaend">lavaend</option><option value="lava">lava</option><option value="lavaon">lavaon</option><option value="ctf">ctf</option><option value="ctfon">ctfon</option></select><select id="fe-map" aria-label="Map"></select><select id="fe-wpn" aria-label="Weapon"><option value="sword">Sword</option><option value="spear">Spear</option><option value="gun">Gun (gun match)</option></select><select id="fe-cpu" aria-label="CPU difficulty"><option value="0">Easy CPU</option><option value="1" selected>Normal CPU</option><option value="2">Hard CPU</option></select><select id="fe-size" aria-label="Players" hidden></select><label class="f" id="fe-endlbl" style="margin:0;display:flex;align-items:center;gap:4px" title="Auto-scrolling, endless ground. Fall behind the left edge and you're out."><input type="checkbox" id="fe-endless"> Endless</label><button id="fe-go">Start</button></div>
       <div id="fe-ed" class="trp" hidden>
         <div class="row"><button data-ft="block" class="on">Draw block</button><button data-ft="plat">Draw platform</button><button data-ft="erase">Erase</button><button data-ft="sp1">P1 spawn</button><button data-ft="sp2">P2 spawn</button><button id="fed-clear">Clear all</button><button id="fed-new">New</button></div>
         <div class="row"><label>Background <select id="fed-deco"><option value="dojo">Dojo</option><option value="city">City</option><option value="sun">Vapor sun</option><option value="mall">Mall</option><option value="grid">Neon grid</option><option value="none">Plain</option></select></label>
@@ -3333,6 +3333,7 @@ $('tr-ctl').hidden=EDIT;
   mapOpts();
 
   let vapes=[],vT=6,vid=0;
+  let endl=false,eScore=0,eKills=0,eSpawn=3,eTop=0,regenT=0;
   let dm='duel',fsize='',lavaY=0,camY=0,lvT=0,lrow=0,flags=null,ctfW=320,fsendT=0;
   const DCOL=['#ff2fa0','#26f0e0','#ffe259','#7cff4f'],DNAME={duel:'PIXEL DUEL',brawl:'PIXEL BRAWL',lava:'LAVA RISE',ctf:'CAPTURE THE FLAG'};
   const winN=()=>advV(map,'win','duel')||(dm==='duel'?WIN:3),maxP=()=>dm==='duel'?2:4;
@@ -3408,7 +3409,7 @@ $('tr-ctl').hidden=EDIT;
     if(!isBlade(a)||!isBlade(b)||a.face===b.face)return false;
     const A=blade(a),B=blade(b);if(Math.abs(A.ty-B.ty)>2)return false;
     const a0=Math.min(A.hx,A.tx),a1=Math.max(A.hx,A.tx),b0=Math.min(B.hx,B.tx),b1=Math.max(B.hx,B.tx);return a0<=b1&&b0<=a1}
-  const foes=f=>P.filter(o=>o!==f&&o.team!==f.team);
+  const foes=f=>P.filter(o=>o!==f&&o.team!==f.team&&!o.gone);
   const nearFoe=f=>foes(f).filter(o=>!o.dead).sort((a,b)=>Math.abs(a.x-f.x)+Math.abs(a.y-f.y)*2-Math.abs(b.x-f.x)-Math.abs(b.y-f.y)*2)[0];
   function knock(f,dir,s){f.vx=dir*(s||110);f.stun=.22}
   function spark(x,y,col,n){for(let k=0;k<n;k++)sparks.push([x,y,(Math.random()-.5)*120,(Math.random()-.7)*120,.35+Math.random()*.25,col])}
@@ -3418,7 +3419,7 @@ $('tr-ctl').hidden=EDIT;
   /* ---- armor: 3 hits, then you're out ---- */
   function damage(f,from){
     if(f.inv>0||f.dead||phase!=='fight')return;
-    f.hp--;f.inv=.8;knock(f,P[from]&&P[from].x>f.x?-1:1,120);
+    f.hp--;f.inv=endl&&f.me?1.4:.8;knock(f,P[from]&&P[from].x>f.x?-1:1,120);
     for(let k=0;k<5;k++)blood.push([f.x,f.y-8,(Math.random()-.5)*70,-Math.random()*90,1]);
     spark(f.x,f.y-8,'#c0c0c0',6);beep(260,0,.08,'square');beep(160,.05,.08,'square');
     if(f.hp<=0)killed(f.i,'hit')}
@@ -3428,7 +3429,7 @@ $('tr-ctl').hidden=EDIT;
   const ser=p=>({id:p.id,k:p.k,o:p.o,x:+p.x.toFixed(1),y:+p.y.toFixed(1),vx:Math.round(p.vx),vy:Math.round(p.vy),h:p.harm,d:p.dead?1:0});
   function fire(f){
     if(f.sh||f.dead||phase!=='fight')return;const B=blade(f);
-    if(f.wpn==='gun'){if(f.fireCd>0)return;f.fireCd=WPN.gun.rate;const p=spawn(f.i,'b',B.tx+f.face*2,B.ty,f.face*170,0);spark(B.tx+f.face*2,B.ty,'#ffe259',3);beep(900,0,.05,'square');beep(400,.03,.06,'sawtooth');
+    if(f.wpn==='gun'){if(f.fireCd>0)return;f.fireCd=f.rate||WPN.gun.rate;const p=spawn(f.i,'b',B.tx+f.face*2,B.ty,f.face*170,0);spark(B.tx+f.face*2,B.ty,'#ffe259',3);beep(900,0,.05,'square');beep(400,.03,.06,'sawtooth');
       if(mode==='online'&&f.me)net.send('proj',ser(p))}
     else if(f.wpn==='sword'&&f.armed){f.armed=0;const p=spawn(f.i,'s',B.hx,B.hy,f.face*230,-30);beep(600,0,.05,'triangle');if(mode==='online'&&f.me)net.send('proj',ser(p))}
     else if(f.me)beep(120,0,.04,'square')}                    // spears can't be thrown
@@ -3497,20 +3498,22 @@ $('tr-ctl').hidden=EDIT;
   /* ---- rounds ---- */
   function nTeams(n){return dm==='ctf'||dm==='brawl'&&fsize==='2v2'?2:n}
   function newMatch(){base=selDef();endless=$('fe-endless').checked&&(dm==='duel'||dm==='brawl');eseed=1+(Math.random()*1e6|0);fsize=$('fe-size').value;score=new Array(nTeams(localN())).fill(0);winner=-1;cpuLvl=+$('fe-cpu').value;round()}
-  function localN(){return dm==='duel'?2:dm==='brawl'?(fsize==='ffa3'?3:4):dm==='lava'?(+fsize||4):(fsize==='1v1'?2:4)}
+  function localN(){if(endl)return 1;return dm==='duel'?2:dm==='brawl'?(fsize==='ffa3'?3:4):dm==='lava'?(+fsize||4):(fsize==='1v1'?2:4)}
   function round(){const w0=$('fe-wpn').value;loadMap(base);if(dm==='ctf')ctfSetup();if(dm==='lava')lavaSetup();if(endless)gen();
     if(mode==='online'){const me=net.side,ws=net.weapons,n=net.names.length;P=net.names.map((nm,i)=>fighter(i,ws[i]||'sword',DCOL[i%4],nm||'P'+(i+1),teamOf(i,n)));if(!P[me])return;P[me].me=1;P.forEach(f=>{if(!f.me){f.remote=1;f.tx=f.x;f.ty=f.y}})}
     else{const gun=w0==='gun',n=localN();P=[fighter(0,w0,DCOL[0],(typeof cName==='function'?cName():'You').slice(0,10),teamOf(0,n))];
-      for(let i=1;i<n;i++)P.push(fighter(i,gun?'gun':['sword','spear'][Math.random()*2|0],DCOL[i%4],n>2?'CPU '+i:'CPU',teamOf(i,n)));P[0].me=1}
+      for(let i=1;i<n;i++)P.push(fighter(i,gun?'gun':['sword','spear'][Math.random()*2|0],DCOL[i%4],n>2?'CPU '+i:'CPU',teamOf(i,n)));P[0].me=1;
+      if(endl){const f=P[0];f.wpn='gun';f.team=0;f.mh=5;f.hp=5;f.rate=.3;eScore=0;eKills=0;eSpawn=4;eTop=f.y;regenT=0}}
     if(dm==='ctf'){const me=P.find(f=>f.me);camX=Math.max(0,Math.min(ctfW-W,(me?me.x:0)-W/2))}
-    proj=[];items=[];vapes=[];vT=6;smoke=[];respawn=[];sparks=[];blood=[];phase='ready';phT=1.1;banner=dm==='ctf'?'CAPTURE THE FLAG!':dm==='lava'?'THE LAVA IS RISING!':P.length>2?'BRAWL!':'EN GARDE!';beep(440,0,.08);beep(660,.12,.08)}
+    proj=[];items=[];vapes=[];vT=6;smoke=[];respawn=[];sparks=[];blood=[];phase='ready';phT=1.1;banner=endl?'ENDLESS: CLIMB + SURVIVE!':dm==='ctf'?'CAPTURE THE FLAG!':dm==='lava'?'THE LAVA IS RISING!':P.length>2?'BRAWL!':'EN GARDE!';beep(440,0,.08);beep(660,.12,.08)}
   function killed(v,how){
     if(phase!=='fight'&&phase!=='ready')return;const f=P[v];if(f.dead)return;f.dead=1;f.hp=0;f.vy=-120;f.vx=-f.face*60;
     for(let k=0;k<14;k++)blood.push([f.x,f.y-8,(Math.random()-.5)*90,-Math.random()*120,1]);beep(180,0,.15,'sawtooth');beep(90,.1,.2,'square');
     if(dm==='ctf'){f.rsp=2.5;dropFlag(v)}
     if(mode==='online'){if(P[v].me)net.send('die',{v,how});if(!net.host())return}
     afterDeath(v,how)}
-  function afterDeath(v,how){if(dm==='duel')return point(1-v,how);if(dm==='ctf')return;
+  function afterDeath(v,how){if(endl){const f=P[v];if(f.me){phase='over';const nb=eScore>(S.games.lavaBest||0);S.games.lavaBest=Math.max(S.games.lavaBest||0,eScore);save();banner=(nb?'NEW BEST! ':'GAME OVER · ')+eScore+' PTS';nb?jingle():beep(220,0,.3,'square')}else{eKills++;eScore+=10;f.gone=1}return}
+    if(dm==='duel')return point(1-v,how);if(dm==='ctf')return;
     const alive=[...new Set(P.filter(o=>!o.dead).map(o=>o.team))];if(alive.length<=1)point(alive.length?alive[0]:-1,how)}
   const tName=w=>{const L=P.filter(f=>f.team===w);if(!L.length)return '?';if(L.some(f=>f.me))return 'YOU';return L.length>1?(w?'CYAN TEAM':'PINK TEAM'):L[0].name.toUpperCase()};
   function point(w,how){if(phase==='ready'){phase='fight';banner=''}if(w<0){phase='dead';phT=1.3;banner='DRAW!';if(mode==='online'&&net.host())net.send('score',{score,phase,w,how,banner});return}
@@ -3523,7 +3526,15 @@ $('tr-ctl').hidden=EDIT;
       for(let k=0;k<n;k++){const w=34+(rnd()*36|0),x=Math.round((k+.15+rnd()*.7)*W/n-w/2);map.plat.push([Math.max(4,Math.min(W-w-4,x)),y,w])}
       if(lrow%6===0)map.solid.push([Math.round(rnd()*(W-50)),y-2,46,8])}
     map.plat=map.plat.filter(q=>q[1]<lavaY+30);map.solid=map.solid.filter(b=>b[1]<lavaY+30)}
-  function lavaStep(dt,me){lvT+=dt;lavaY-=Math.min(26,6+lvT*.45)*advV(map,'lava','duel')*dt;
+  function endlStep(dt,me){if(!me||me.dead)return;
+    const h=Math.max(0,Math.round((eTop-me.y)/8));if(h>eScore-eKills*10)eScore=eKills*10+h;
+    regenT+=dt;if(me.inv>0)regenT=0;if(regenT>7&&me.hp<me.mh){me.hp++;regenT=0;spark(me.x,me.y-10,'#7cff4f',8)}
+    eSpawn-=dt;const alive=P.filter(f=>!f.me&&!f.dead&&!f.gone).length;
+    if(eSpawn<=0&&alive<Math.min(7,1+Math.floor(lvT/20))){eSpawn=Math.max(1.8,4.5-lvT*.025);
+      const L=map.plat.concat(map.solid.map(b=>[b[0],b[1],b[2]])).filter(([x,y,w])=>w>14&&y>camY+14&&y<camY+H*.45&&Math.abs(y-me.y)>30);
+      if(L.length){const [x,y,w]=L[Math.random()*L.length|0],sx=Math.round(x+6+Math.random()*(w-12));let i=P.findIndex(f=>!f.me&&(f.gone||f.dead&&f.y>lavaY));if(i<0){if(P.length>=8)return;i=P.length;P.push(null)}
+        const e=fighter(i,Math.random()<.75?'sword':'spear','#ff5f5f','LAVA GOON',1);e.x=sx;e.y=y;e.face=sx<me.x?1:-1;e.hp=1+(lvT>60?1:0);P[i]=e;spark(sx,y-8,'#ff5f5f',10)}}}
+  function lavaStep(dt,me){lvT+=dt;if(endl)endlStep(dt,me);lavaY-=Math.min(26,6+lvT*.45)*advV(map,'lava','duel')*(endl?.65:1)*dt;
     const live=P.filter(f=>!f.dead),top=me&&!me.dead?me.y:live.length?Math.min(...live.map(f=>f.y)):camY+H/2,want=Math.min(top-H*.58,lavaY-H+16);
     if(want<camY)camY+=(want-camY)*Math.min(1,dt*3);lgen()}
   /* ---- Capture the Flag: wide map (your map 3 times over), bring their flag to your base while yours is home; first to 3 ---- */
@@ -3547,12 +3558,12 @@ $('tr-ctl').hidden=EDIT;
     const me=P.find(f=>f.me);
     if(endless){scrollT+=dt;camX+=Math.min(42,14+scrollT*.5)*dt;gen()}
     if(dm==='lava')lavaStep(dt,me);if(dm==='ctf'){ctfStep(dt);const fo=me&&!me.dead?me:P.find(f=>f.me);if(fo)camX+=((Math.max(0,Math.min(ctfW-W,fo.x-W/2)))-camX)*Math.min(1,dt*6)}
-    P.forEach(f=>{if(f.remote){net.interp(f,dt);return}if(f.dead&&dm==='ctf'){f.rsp-=dt;if(f.rsp<=0){const keep={me:f.me,ai:f.ai};Object.assign(f,fighter(f.i,f.wpn,f.col,f.name,f.team),keep)}move(f,{},dt);return}move(f,f.me?keys:cpu(f,nearFoe(f),dt),dt)});
+    P.forEach(f=>{if(f.gone)return;if(f.remote){net.interp(f,dt);return}if(f.dead&&dm==='ctf'){f.rsp-=dt;if(f.rsp<=0){const keep={me:f.me,ai:f.ai};Object.assign(f,fighter(f.i,f.wpn,f.col,f.name,f.team),keep)}move(f,{},dt);return}move(f,f.me?keys:cpu(f,nearFoe(f),dt),dt)});
     stepProj(dt);pickups();
-    if(advV(map,'vape','duel')&&(mode!=='online'||net.host())){vT-=dt;if(vT<=0){vT=8+Math.random()*5;if(vapes.length<2){const top=dm==='lava'?camY:0,L=map.solid.map(b=>[b[0],b[1],b[2]]).concat(map.plat).filter(([x,y,w])=>w>14&&y>top+20&&y<(dm==='lava'?lavaY-12:H-4)&&x+w>camX+10&&x<camX+W-10);
-      if(L.length){const [x,y,w]=L[Math.random()*L.length|0],vx=Math.round(Math.max(camX+8,Math.min(camX+W-8,x+6+Math.random()*(w-12)))),v={id:'v'+(++vid)+(net.myId||'').slice(-3),k:Math.random()<.5?'geek':'cart',x:vx,y};vapes.push(v);if(mode==='online')net.send('vp',v)}}}}
+    if(advV(map,'vape','duel')&&(mode!=='online'||net.host())){vT-=dt;if(vT<=0){vT=endl?4+Math.random()*3:8+Math.random()*5;if(vapes.length<(endl?3:2)){const top=dm==='lava'?camY:0,L=map.solid.map(b=>[b[0],b[1],b[2]]).concat(map.plat).filter(([x,y,w])=>w>14&&y>top+20&&y<(dm==='lava'?lavaY-12:H-4)&&x+w>camX+10&&x<camX+W-10);
+      if(L.length){const [x,y,w]=L[Math.random()*L.length|0],vx=Math.round(Math.max(camX+8,Math.min(camX+W-8,x+6+Math.random()*(w-12)))),v={id:'v'+(++vid)+(net.myId||'').slice(-3),k:endl?['geek','cart','shield','heart'][Math.random()*4|0]:Math.random()<.5?'geek':'cart',x:vx,y};vapes.push(v);if(mode==='online')net.send('vp',v)}}}}
     for(const f of P){if(f.dead||f.remote)continue;const v=vapes.find(v=>Math.abs(v.x-f.x)<8&&Math.abs(v.y-f.y)<14);if(!v)continue;vapes=vapes.filter(x=>x!==v);
-      if(v.k==='geek'){f.geekT=5;if(f.me){banner='';spark(f.x,f.y-10,'#ff5fc8',12)}}else{f.hp=Math.min(HP,f.hp+1);spark(f.x,f.y-10,'#ffb000',12)}if(f.me||mode!=='online'){beep(988,0,.06);beep(1318,.06,.08)}if(mode==='online')net.send('vt',{id:v.id})}
+      if(v.k==='geek'){f.geekT=5;if(f.me){banner='';spark(f.x,f.y-10,'#ff5fc8',12)}}else if(v.k==='shield'){f.hp=Math.min((f.mh||HP)+2,f.hp+2);spark(f.x,f.y-10,'#26f0e0',12)}else if(v.k==='heart'){f.hp=Math.max(f.hp,f.mh||HP);spark(f.x,f.y-10,'#ff5f5f',14)}else{f.hp=Math.min(f.mh||HP,f.hp+1);spark(f.x,f.y-10,'#ffb000',12)}if(f.me||mode!=='online'){beep(988,0,.06);beep(1318,.06,.08)}if(mode==='online')net.send('vt',{id:v.id})}
     for(const f of P)if(f.geekT>0&&!f.dead&&Math.random()<.5)sparks.push([f.x-f.face*3,f.y-8,(Math.random()-.5)*20-f.face*20,-Math.random()*20,.4,'#ff9ae0'])
     for(const a of P)for(const b of P){if(a.i>=b.i||a.team===b.team)continue;const k='c'+b.i;
       if(!a.dead&&!b.dead&&clash(a,b)){const A=blade(a),B=blade(b),sx=(A.tx+B.tx)/2;
@@ -3568,7 +3579,7 @@ $('tr-ctl').hidden=EDIT;
     if(mode==='online'&&me)net.tick(me,dt)}
 
   /* ---- drawing ---- */
-  function drawGuy(f){
+  function drawGuy(f){if(f.gone)return;
     const x=f.x|0,y=f.y|0,F=f.face,r=(dx,dy,w,h,col)=>{c.fillStyle=col;c.fillRect(F>0?x+dx:x-dx-w,y+dy,w,h)};
     if(f.dead){r(-6,-4,12,4,f.col);r(5,-5,4,4,'#f2c79a');r(-7,-2,3,2,'#222');return}
     if(f.inv>0&&(f.inv*20|0)%2)return;                                   // blink after taking a hit
@@ -3576,7 +3587,7 @@ $('tr-ctl').hidden=EDIT;
     if(f.du){r(-3,-3,2,3,'#222');r(1,-3,2,3,'#222');r(-3,-7,6,4,f.col);r(-3,-7,6,1,'#bfc7d5');r(-2,-11,5,4,'#f2c79a');r(1,-10,1,1,'#000');r(-3,-12,6,1,'#111')}
     else{r(-3,-4,2,4,'#222');r(1,-4,2,4,'#222');if(leg){r(-4,-2,2,2,'#222');r(2,-3,2,2,'#222')}
       r(-3,-10,6,6,f.col);r(-3,-10,6,2,'#bfc7d5');r(-3,-6,6,1,'#0005');r(-2,-14,5,4,'#f2c79a');r(1,-13,1,1,'#000');r(-3,-15,6,1,'#111')}
-    for(let k=0;k<HP;k++){c.fillStyle=k<f.hp?'#dfe8ff':'#5a1020';c.fillRect(x-5+k*4,y-h-5,3,2)}       // armor pips
+    for(let k=0;k<Math.max(f.mh||HP,f.hp);k++){c.fillStyle=k>=(f.mh||HP)?'#26f0e0':k<f.hp?'#dfe8ff':'#5a1020';c.fillRect(x-5+k*4,y-h-5,3,2)}       // armor pips
     const B=blade(f);c.fillStyle='#f2c79a';c.fillRect(B.hx-1,B.hy-1,2,2);
     if(f.armed){
       if(f.wpn==='sword'){c.fillStyle='#ffe259';c.fillRect(B.hx+(F>0?1:-2),B.hy-2,1,4);c.fillStyle='#dfe8ff';c.fillRect(Math.min(B.hx+F*2,B.tx),B.hy,Math.abs(B.tx-B.hx)-1,1);c.fillStyle='#fff';c.fillRect(B.tx-(F>0?1:0),B.ty,1,1)}
@@ -3592,7 +3603,8 @@ $('tr-ctl').hidden=EDIT;
     if(phase==='edit')ed.draw();
     blood.forEach(p=>{c.fillStyle='#c0002a';c.fillRect(p[0]|0,p[1]|0,2,2)});
     smoke=smoke.filter(cl=>(cl.t-=1/60)>0);smoke.forEach(cl=>{const a=Math.min(.32,cl.t/5);for(let k=0;k<6;k++){const ox=Math.sin(k*2.1+cl.t)*cl.r*.55,oy=Math.cos(k*1.7+cl.t*.8)*cl.r*.45;c.fillStyle=`rgba(${cl.team?'200,240,255':'255,200,240'},${a})`;c.beginPath();c.arc(cl.x+ox,cl.y+oy,cl.r*.55,0,6.283);c.fill()}});
-    vapes.forEach(v=>{const b=Math.sin(performance.now()/200+v.x)*1;(v.k==='geek'?drawGeek:drawCart)(c,v.x,v.y-9+b,.75)});
+    vapes.forEach(v=>{const b=Math.sin(performance.now()/200+v.x)*1;if(v.k==='shield'){c.fillStyle='#000';c.fillRect(v.x-5,v.y-15+b,10,11);c.fillStyle='#26f0e0';c.fillRect(v.x-4,v.y-14+b,8,8);c.fillRect(v.x-2,v.y-6+b,4,2);c.fillStyle='#fff';c.fillRect(v.x-2,v.y-12+b,1,4)}
+      else if(v.k==='heart'){c.fillStyle='#ff2f5f';c.fillRect(v.x-4,v.y-14+b,3,3);c.fillRect(v.x+1,v.y-14+b,3,3);c.fillRect(v.x-5,v.y-12+b,10,3);c.fillRect(v.x-3,v.y-9+b,6,2);c.fillRect(v.x-1,v.y-7+b,2,2)}else(v.k==='geek'?drawGeek:drawCart)(c,v.x,v.y-9+b,.75)});
     items.forEach(it=>{c.fillStyle='#dfe8ff';c.fillRect(it.x-5,it.y-1,9,1);c.fillStyle='#ffe259';c.fillRect(it.x+3,it.y-2,1,3);if((performance.now()/300|0)%2){c.fillStyle='#fff';c.fillRect(it.x-4,it.y-2,1,1)}});
     if(dm==='ctf'&&flags)flags.forEach(fl=>{const col=fl.t?'#26f0e0':'#ff2fa0';c.fillStyle='#ffffff55';c.fillRect(fl.hx-6,fl.hy-1,12,2);const x=fl.by>=0?fl.x-1:fl.x,y=fl.by>=0?fl.y-18:fl.y;
       c.fillStyle='#ddd';c.fillRect(x,y-14,1,14);c.fillStyle=col;c.fillRect(x+1,y-14,7,5);if(!fl.home&&fl.by<0&&(performance.now()/250|0)%2){c.strokeStyle=col;c.strokeRect(x-3,y-17,14,18)}});
@@ -3604,10 +3616,11 @@ $('tr-ctl').hidden=EDIT;
     c.restore();if(phase==='edit')return;
     c.font='8px "Press Start 2P",monospace';c.textAlign='left';c.fillStyle='#000a';c.fillRect(0,0,W,12);
     if(endless&&phase!=='menu'){c.fillStyle='#ff6ad5';c.textAlign='center';c.fillText('ENDLESS '+Math.round(camX/8)+'m',W/2,22);c.textAlign='left'}
-    if(P.length&&score.length<=2&&P.length===2){c.fillStyle=P[0].col;c.fillText(`${P[0].name.slice(0,9)} ${score[0]}`,4,9);c.textAlign='right';c.fillStyle=P[1].col;c.fillText(`${score[1]} ${P[1].name.slice(0,9)}`,W-4,9);
+    if(endl&&P.length){c.fillStyle='#ffe259';c.fillText('SCORE '+eScore,4,9);c.textAlign='center';c.fillStyle='#ff5f5f';c.fillText('KILLS '+eKills,W/2,9);c.textAlign='right';c.fillStyle='#9ef6ff';c.fillText('BEST '+(S.games.lavaBest||0),W-4,9);c.textAlign='left'}
+    else if(P.length&&score.length<=2&&P.length===2){c.fillStyle=P[0].col;c.fillText(`${P[0].name.slice(0,9)} ${score[0]}`,4,9);c.textAlign='right';c.fillStyle=P[1].col;c.fillText(`${score[1]} ${P[1].name.slice(0,9)}`,W-4,9);
       c.textAlign='center';c.fillStyle='#fff';c.fillText('FIRST TO '+winN(),W/2,9)}
     else if(P.length){c.font='6px "Press Start 2P",monospace';const T=score.length;for(let t=0;t<T;t++){const L=P.filter(f=>f.team===t),nm=T===2&&L.length>1?(t?'CYAN':'PINK'):(L[0]?L[0].me?'YOU':L[0].name.slice(0,6):'?');c.fillStyle=L[0]?L[0].col:'#fff';c.fillText(nm+' '+(score[t]||0),4+t*(W-60)/T,9)}c.textAlign='right';c.fillStyle='#fff';c.fillText('TO '+winN(),W-4,9);c.font='8px "Press Start 2P",monospace'}
-    if(phase==='menu'){c.fillStyle='#000b';c.fillRect(24,46,272,92);c.textAlign='center';c.fillStyle='#ffe259';c.fillText(DNAME[dm],W/2,62);c.fillStyle='#fff';
+    if(phase==='menu'){c.fillStyle='#000b';c.fillRect(24,46,272,92);c.textAlign='center';c.fillStyle='#ffe259';c.fillText(endl?'LAVA RISE: ENDLESS':DNAME[dm],W/2,62);c.fillStyle='#fff';
       c.font='6px "Press Start 2P",monospace';c.fillText('A/D MOVE  W JUMP  S DUCK',W/2,78);c.fillText('LEFT/RIGHT FACE  UP/DOWN WEAPON HEIGHT',W/2,90);c.fillText('SPACE THROW/SHOOT  E SHIELD  Q VAPE SMOKE',W/2,102);c.fillText(dm==='lava'?'CLIMB! THE LAVA RISES  LAST ALIVE WINS':dm==='ctf'?'GRAB THEIR FLAG, BRING IT HOME  FIRST TO 3':dm==='brawl'?'UP TO 4 FIGHTERS  LAST STANDING  FIRST TO 3':'3 ARMOR EACH  FIRST TO 5',W/2,114);
       c.font='8px "Press Start 2P",monospace';c.fillText(mode==='online'?(net.room?(net.host()?(net.players.length<2?'waiting for players':'press start'):'waiting for host'):'make or join a room'):'press start',W/2,130)}
     if(banner){c.fillStyle='#000b';c.fillRect(30,74,260,24);c.textAlign='center';c.fillStyle='#ffe259';c.fillText(banner,W/2,90)}
@@ -3729,7 +3742,7 @@ $('tr-ctl').hidden=EDIT;
     ['fe-map','fe-wpn','fe-go','fe-endlbl'].forEach(id=>$(id).hidden=E);$('fe-ed').hidden=!E;
     $('fe-go').textContent=phase==='menu'?'Start':phase==='over'?'Rematch':'Restart';$('fe-go').disabled=on&&(!net.room||!net.host()||net.players.length<2);$('fe-size').onchange=e=>{e.target.blur();fsize=e.target.value;if(mode==='online'&&net.host())net.sendMap()};net.ui()}
   $('fe-go').onclick=()=>{$('fe-go').blur();if(mode==='online')net.start();else newMatch();hud()};
-  $('fe-mode').onchange=e=>{e.target.blur();const v=e.target.value,mm=v.match(/^(brawl|lava|ctf)(on)?$/);const od=dm;dm=mm?mm[1]:'duel';mode=mm?(mm[2]?'online':'cpu'):v;if(od!==dm&&mode==='online')net.leave();flags=null;camY=0;if(mode!=='online')net.leave();phase='menu';P=[];banner='';if(mode==='edit')ed.open();else{loadMap(selDef())}hud()};
+  $('fe-mode').onchange=e=>{e.target.blur();const v=e.target.value;endl=v==='lavaend';const mm=endl?['lavaend','lava','']:v.match(/^(brawl|lava|ctf)(on)?$/);const od=dm;dm=mm?mm[1]:'duel';mode=mm?(mm[2]?'online':'cpu'):v;if(od!==dm&&mode==='online')net.leave();flags=null;camY=0;if(mode!=='online')net.leave();phase='menu';P=[];banner='';if(mode==='edit')ed.open();else{loadMap(selDef())}hud()};
   $('fe-map').onchange=e=>{e.target.blur();if(phase==='menu'||phase==='over'){loadMap(selDef());P=[];banner=''}if(mode==='online'&&net.host())net.sendMap()};
   $('fe-endless').onchange=e=>{e.target.blur();if(mode==='online'&&net.host())net.sendMap()};
   $('fe-wpn').onchange=e=>{e.target.blur();net.retrack()};$('fe-cpu').onchange=e=>e.target.blur();
@@ -4341,7 +4354,7 @@ $('tr-ctl').hidden=EDIT;
 {
   const MODES={race:{p:'tr',sub:[['solo','Time trial'],['ai','vs AI'],['online','Online']]},bump:{p:'tr',sub:[['bump','vs AI'],['bumpon','Online'],['royale','Bump Royale'],['royaleon','Royale online'],['bedit','Arena editor']]},
     duel:{p:'fe',sub:[['cpu','vs CPU'],['online','Online'],['edit','Map editor']]},
-    brawl:{p:'fe',sub:[['brawl','vs CPU'],['brawlon','Online']]},lava:{p:'fe',sub:[['lava','vs CPU'],['lavaon','Online']]},ctf:{p:'fe',sub:[['ctf','vs CPU'],['ctfon','Online']]},
+    brawl:{p:'fe',sub:[['brawl','vs CPU'],['brawlon','Online']]},lava:{p:'fe',sub:[['lava','vs CPU'],['lavaon','Online'],['lavaend','Endless']]},ctf:{p:'fe',sub:[['ctf','vs CPU'],['ctfon','Online']]},
     soccer:{p:'tr',sub:[['soccer','vs AI'],['socceron','Online'],['socceredit','Editor']]},tag:{p:'tr',sub:[['tag','vs AI'],['tagon','Online'],['tagedit','Editor']]},
     sx:{p:'sx',sub:[['sx','vs Bots'],['sxon','Online'],['sxedit','Map editor']]},
     tanks:{p:'tr',sub:[['tanks','vs AI'],['tankson','Online'],['tanksedit','Editor']]},
@@ -4373,7 +4386,7 @@ $('tr-ctl').hidden=EDIT;
   const ITEMS={
     play:[['shooter.exe',[['sx','sx','shooter.exe vs bots','The main mode: classes, cars, 20 maps']]],['Racing',[['race','solo','Time trial','Beat par to unlock the next of 20 levels'],['race','ai','Race vs AI','10 tracks against CPU racers']]],
           ['Bumper Cars',[['bump','bump','Bumper cars vs AI','Knock everyone off the arena (W / S / A / D, Space boost)'],['bump','royale','Bump Royale','16 cars, power-ups and traps. Last car standing']]],
-          ['Pixel Duel',[['duel','cpu','Pixel Duel vs CPU','Swords, spears and guns. Keyboard only (PC)'],['brawl','brawl','Pixel Brawl','Up to 4 fighters, free-for-all or 2v2 (PC)'],['lava','lava','Lava Rise','Climb as the lava rises, last alive wins (PC)'],['ctf','ctf','Capture the Flag','Wide maps, 1v1 or 2v2 (PC)']]],
+          ['Pixel Duel',[['duel','cpu','Pixel Duel vs CPU','Swords, spears and guns. Keyboard only (PC)'],['brawl','brawl','Pixel Brawl','Up to 4 fighters, free-for-all or 2v2 (PC)'],['lava','lava','Lava Rise','Climb as the lava rises, last alive wins (PC)'],['lava','lavaend','Lava Rise: Endless','You + a gun vs endless sword goons, healing + power-ups (PC)'],['ctf','ctf','Capture the Flag','Wide maps, 1v1 or 2v2 (PC)']]],
           ['Party cars',[['soccer','soccer','Car Soccer','Push a giant ball into goals, 1v1 to 4v4'],['tag','tag','Tag','Bump to pass IT. Don\'t be IT when time runs out'],['koth','koth','King of the Hill','Hold the moving hill alone to score'],['pizza','pizza','Pizza Delivery Rush','Deliver pizzas, ram rivals to steal theirs']]],
           ['Neon arcade',[['tron','tron','Vapor Tron','Light-cycles: your trail is a wall. Up to 16'],['snake','snake','Snake Royale','Up to 16 snakes, eat pellets, cut them off'],['tanks','tanks','Pixel Tanks','Top-down tanks with bouncing shells']]]],
     sx:[],
