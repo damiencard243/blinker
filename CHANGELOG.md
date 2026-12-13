@@ -1,0 +1,29 @@
+# dclol's blinker counter: what's built (as of Dec 13, 2026)
+Live: https://damiencard243.github.io/blinker/ · Repo: damiencard243/blinker · Single file: index.html (HTML + CSS + JS)
+
+## Core
+- Win95 / vaporwave look, taskbar pages (Home, Rip, Stats, Shelf, Geek Bar, Puffco, Extras, Settings, Concepts, Games), maximize/fullscreen windows.
+- Cart counter: heating cart, hold-to-rip, 2s/5s presets, auto-rip timer, smoke tiers at 5/10/15/20s, Ultra Haze full-screen pixel smoke, 500-hit oil level.
+- Cart skins: Vapor, Classic 510, Gold, White AIO. Geek Bar page. Puffco page: profiles, temps, session timer, boost, stealth, lantern; Peak Pro skins (Onyx, Plasma, Glacier, Daybreak) and Core (Black, Pine).
+- Pixel dancing man, Concepts page, Homepage with Chat / Account / Stream / Donate boxes.
+
+## Music
+- VaporAmp: 18 chiptune / vaporwave songs synthesized live with the Web Audio API.
+- Autoplays after the first click, loops, Music on/off; picks a random song every time the site opens.
+
+## Accounts & online (Supabase + Discord login)
+- Discord OAuth login, cloud save sync (saves table), profiles with display names.
+- Live chatroom (messages table, realtime, 3 s slow mode, server-set names).
+- Online games leaderboard (scores table, server-set names, RLS). SQL in scores.sql.
+
+## Games
+- Minesweeper (pixel art), Neon Racer (dodger), Track Racer.
+- Track Racer: two-key steering, auto cornering slowdown, walls, lap times, Street & Snow maps, Random track generator, difficulty (Chill 0.7× / Normal / Fast 1.3× / Insane 1.65×), Space / BRK brake, best laps per map + difficulty.
+- High Scores window: local top 5 + online top 10 per game (best run per Discord player).
+- The keyboard goes only to the game window you last clicked (yellow outline).
+
+## Learning material
+- PDFs: How it was made, HTML tutorial, Python tutorial, 25-page Capstone guide; tutorial code (mini-blinker.html, pygame version + tests).
+
+## Plan
+See TODO.md (moderation, backgrounds, Patreon, Discord server bot, track levels, skill roadmap).

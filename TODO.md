@@ -37,3 +37,17 @@
 ## Track Racer levels
 - [ ] **Better random track generation**: random tracks look weird and don't play well. Make them flow better: no tiny zig-zags, a smoother mix of straights and corners, a decent straight at the start line, and corners that are always wide enough to take.
 - [ ] **10 levels each for Street and Snow** (20 hand-made tracks total), with a level picker, a best lap saved for each level, and levels that unlock as you beat the one before.
+
+## Skill-building roadmap (build here, show the pieces separately)
+Recommended order: 3 → 2 → 5.
+- [ ] 1. **TypeScript + React/Svelte**: rebuild the Stats page; spin the Win95 UI kit into an npm component library.
+- [ ] 2. **Own backend API** (FastAPI or Express) between the site and Supabase: auth checks, validation, rate limits. Portfolio: documented REST API.
+- [ ] 3. **Testing + CI/CD**: Jest/pytest unit tests, Playwright browser tests, GitHub Actions that test before deploy.
+- [ ] 4. **Docker + cloud**: containerize the API and deploy (AWS/GCP/Fly.io); pair it with a WGU AWS cert.
+- [ ] 5. **Discord bot** (Python or Node): webhooks, background jobs, token kept server-side. Standalone repo with setup docs.
+- [ ] 6. **Own WebSocket chat server**: presence, typing indicators, moderation.
+- [ ] 7. **Analytics dashboard**: SQL trends + pandas, charts; generic habit-tracker version for the portfolio.
+- [ ] 8. **Web Bluetooth (Puffco Link)**: BLE/IoT; generic "BLE device dashboard" for the portfolio.
+- [ ] 9. **Security**: leaderboard anti-cheat, CSP headers, mod permissions, short security write-up.
+- [ ] 10. **Accessibility + performance**: keyboard/screen reader support, Lighthouse score.
+- Write a README for every portfolio piece (what, why, how).
