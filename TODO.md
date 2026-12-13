@@ -19,7 +19,7 @@
 - [x] Track Racer: post lap times to an online leaderboard (laps.sql)
 - [x] Track Racer: custom map editor (draw street/snow tracks, save and share them)
 - [x] Pixel Duel: 2-player fencing platformer (sword/spear, 3 weapon heights, duck/jump, 5 maps, vs CPU + online rooms, PC/keyboard only)
-- [ ] **Track Racer: Bumper cars mode** — arena maps, vs AI and online, goal is knocking each other off the map (last car standing / most knock-offs)
+- [x] **Track Racer: Bumper cars mode** (done: 5 arenas, W/S drive, Space boost, shrinking arena, first to 3) — arena maps, vs AI and online, goal is knocking each other off the map (last car standing / most knock-offs)
 - [ ] More games
 
 ## Added Dec 13 (round 3) — done
