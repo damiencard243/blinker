@@ -33,10 +33,10 @@
 - [x] **Server map saving** (done Dec 13; your maps sync in your cloud save, official maps via maps.sql): custom tracks / arenas / duel maps saved to Supabase per account (sync across devices); owner-only "official maps" you can add to any game's built-in list for everyone
 - [x] **Community maps** (done Dec 13, run maps.sql): anyone logged in can upload a map; it waits in a review queue until the owner approves it; then everyone can browse, play, see play counts and like/dislike; authors see pending/approved/rejected
 - [ ] **New Vapor Frenzy modes** (after the 4:10 jobs), each with vs AI/CPU, online multiplayer and its own custom editor:
-  - [ ] Car Soccer (push a big ball into goals, 1v1 to 4v4)
-  - [ ] Tag / "It" (bump to pass It; whoever is It at time-up loses)
-  - [ ] King of the Hill (hold a moving zone for points)
-  - [ ] Pizza Delivery Rush (grab orders, deliver to houses, bump others to steal pizzas)
+  - [x] Car Soccer (push a big ball into goals, 1v1 to 4v4)
+  - [x] Tag / "It" (bump to pass It; whoever is It at time-up loses)
+  - [x] King of the Hill (hold a moving zone for points)
+  - [x] Pizza Delivery Rush (grab orders, deliver to houses, bump others to steal pizzas)
   - [ ] Pixel Brawl (Pixel Duel with up to 4 fighters, free-for-all or teams)
   - [ ] Capture the Flag (Pixel Duel, two bases)
   - [ ] Lava Rise (Pixel Duel, vertical scroll, rising lava, last alive wins)
