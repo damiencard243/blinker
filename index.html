@@ -629,9 +629,9 @@ th{position:sticky;top:0;background:var(--g);border-bottom:2px solid #808080;fon
 #vf-hud{display:flex;align-items:center;gap:8px;padding:6px 8px;background:rgba(10,0,30,.75);border-bottom:2px solid #ff2fa0;z-index:3}
 #vf-hud b{flex:1;text-align:center;color:#7cf9ff;font:10px 'Press Start 2P',monospace;text-shadow:2px 2px #ff2fa0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #vf-hud button{min-height:34px;font:9px 'Press Start 2P',monospace}
-#vf-stage{flex:1;min-height:0;position:relative;overflow:auto;display:flex;flex-direction:column;justify-content:center;transition:padding .2s}
+#vf-stage{flex:1;min-height:0;position:relative;overflow:auto;display:flex;flex-direction:column;justify-content:safe center;transition:padding .2s}
 #vf-stage .note,#vf-stage label.f{color:#e8e0ff}
-#p-vf #tr{width:min(100%,calc(100vh - 210px));max-width:none;margin:6px auto}
+#p-vf #tr{width:min(100%,calc(100vh - 270px));max-width:none;margin:6px auto}
 #p-vf #fe{width:min(100%,calc((100vh - 120px)*16/9));max-width:none;margin:6px auto}
 #p-vf .rc-ctl{max-width:520px;margin:0 auto 6px}
 #vf-opts{position:absolute;right:0;top:48px;bottom:0;width:min(380px,94vw);z-index:4;display:flex;flex-direction:column;background:var(--face,#c0c0c0);border:2px solid;border-color:var(--hi) var(--lo) var(--lo) var(--hi);box-shadow:-6px 0 24px rgba(0,0,0,.5)}
@@ -698,7 +698,7 @@ th{position:sticky;top:0;background:var(--g);border-bottom:2px solid #808080;fon
     <div class="vf-sub" id="vf-sub"></div>
     <div id="vf-stage">
     <div id="trwin">
-    <div class="row" style="padding:8px;flex-wrap:wrap"><select id="tr-mode" aria-label="Game mode" hidden><option value="solo">Time trial</option><option value="ai">Race vs AI</option><option value="online">Online race</option><option value="bump">Bumper cars vs AI</option><option value="bumpon">Bumper cars online</option><option value="bedit">Arena editor</option><option value="edit">Track editor</option></select><span id="tr-sets" class="row" style="gap:4px;flex-wrap:wrap"></span><select id="tr-lvl" aria-label="Level"></select><select id="tr-diff" aria-label="Difficulty"><option value=".7">Chill</option><option value="1" selected>Normal</option><option value="1.3">Fast</option><option value="1.65">Insane</option></select><span class="ms-lcd in" id="tr-lap" style="font-size:26px">0.00</span></div>
+    <div class="row" style="padding:8px;flex-wrap:wrap"><select id="tr-mode" aria-label="Game mode" hidden><option value="solo">Time trial</option><option value="ai">Race vs AI</option><option value="online">Online race</option><option value="bump">Bumper cars vs AI</option><option value="bumpon">Bumper cars online</option><option value="royale">Bump Royale vs AI</option><option value="royaleon">Bump Royale online</option><option value="bedit">Arena editor</option><option value="edit">Track editor</option></select><span id="tr-sets" class="row" style="gap:4px;flex-wrap:wrap"></span><select id="tr-lvl" aria-label="Level"></select><select id="tr-diff" aria-label="Difficulty"><option value=".7">Chill</option><option value="1" selected>Normal</option><option value="1.3">Fast</option><option value="1.65">Insane</option></select><span class="ms-lcd in" id="tr-lap" style="font-size:26px">0.00</span></div>
     <div id="tr-net" class="trp" hidden></div>
     <div id="tr-bed" class="trp" hidden>
       <div class="row"><button data-bt="post" class="on">Add post</button><button data-bt="wall">Draw wall</button><button data-bt="erase">Erase</button><label>Post size <input type="range" id="bed-pr" min="4" max="20" value="8"></label><button id="bed-clear">Clear obstacles</button><button id="bed-new">New</button></div>
@@ -2308,6 +2308,14 @@ const TR_ARENAS=(()=>{const ring=(r,n,cx=120,cy=120,o=0)=>Array.from({length:n},
   {n:'Crossroads',poly:[[88,22],[152,22],[152,88],[218,88],[218,152],[152,152],[152,218],[88,218],[88,152],[22,152],[22,88],[88,88]],sp:[[120,40],[120,200],[40,120],[200,120],[120,75],[120,165],[75,120],[165,120]],floor:'#2e3a5e',edge:'#26f0e0',voidc:'#061027',grip:5},
   {n:'Donut',poly:ring(102,32),hole:ring(34,20),sp:spin8(68),floor:'#5a1a4a',edge:'#ff6ad5',voidc:'#14062b',grip:4.5},
   {n:'Twin Pads',poly:[[20,60],[100,60],[100,106],[140,106],[140,60],[220,60],[220,180],[140,180],[140,134],[100,134],[100,180],[20,180]],sp:[[45,85],[195,155],[195,85],[45,155],[75,120],[165,120],[45,120],[195,120]],floor:'#22313f',edge:'#7cff4f',voidc:'#000',grip:5}].map(a=>Object.assign(a,{stars:1,obs:[],shrink:{on:1,delay:25,dur:26,min:.42}}))})();
+// Bump Royale arenas: a bigger world (360 x 360) drawn zoomed out, 16 spawn spots, no shrinking
+const ROY_ARENAS=(()=>{const ring=(r,n,cx=180,cy=180,o=0)=>Array.from({length:n},(_,i)=>[cx+Math.cos(i/n*6.283+o)*r,cy+Math.sin(i/n*6.283+o)*r]);
+  const sp16=(r1,r2)=>Array.from({length:16},(_,i)=>{const r=i%2?r2:r1,a=i/16*6.283*1+(i%2?.2:0);return [180+Math.cos(a)*r,180+Math.sin(a)*r]});
+  return [
+  {n:'Royale Bowl',poly:ring(165,48),sp:sp16(130,92),floor:'#3a1a5e',edge:'#ff2fa0',voidc:'#07021a',grip:5,obs:[{t:'post',x:180,y:110,r:10},{t:'post',x:180,y:250,r:10},{t:'post',x:110,y:180,r:10},{t:'post',x:250,y:180,r:10}]},
+  {n:'Mega Plaza',poly:[[50,20],[310,20],[340,50],[340,310],[310,340],[50,340],[20,310],[20,50]],sp:sp16(140,95),floor:'#22313f',edge:'#7cff4f',voidc:'#000',grip:5,obs:[{t:'wall',x:150,y:172,w:60,h:16}]},
+  {n:'Donut XL',poly:ring(168,48),hole:ring(46,24),sp:sp16(135,95),floor:'#5a1a4a',edge:'#ff6ad5',voidc:'#14062b',grip:4.5,obs:[]},
+  {n:'Ice Rink XL',poly:ring(160,48),sp:sp16(125,85),floor:'#bfe6ff',edge:'#ffffff',voidc:'#02101e',grip:2.4,obs:[]}].map(a=>Object.assign(a,{stars:1,world:360,cx:180,shrink:{on:0,delay:0,dur:5,min:1}}))})();
 const TR_RACE=[
   {n:'Neon Oval',c:[[30,60],[210,60],[210,180],[30,180]],f:60,w:40},
   {n:'Mall Loop',c:[[30,35],[210,35],[210,205],[120,160],[30,205]],f:46,w:38},
@@ -2325,11 +2333,12 @@ const TR_RACE=[
   const LAPS=()=>G().lap||(G().lap={}),TLV=()=>G().tlv||(G().tlv={street:1,snow:1}),MINE=()=>G().myTracks||(G().myTracks=[]);
   const ALV=()=>G().alv||1;                                  // race levels unlocked vs AI
   const DN={'0.7':'Chill','1':'Normal','1.3':'Fast','1.65':'Insane'};
-  const RACE_LAPS=3,COLORS=['#ff2fa0','#26f0e0','#ffe259','#7cff4f','#ff9a3c','#b98cff','#ffffff','#5aa9e6'];
-  const SETS={solo:['street','snow','race','random','mine'],ai:['race','street','snow','random','mine'],online:['race','street','snow','random','mine','arena'],bump:['arena'],edit:[],bedit:[]};
-  const SETNAME={street:'Street',snow:'Snow',race:'Race',random:'Random',mine:'My tracks',arena:'Bumper arenas'};
-  let mode='solo',set='street',SPD=1,idx={street:0,snow:0,race:0,mine:0,arena:0},seed=1+(Math.random()*1e6|0),seedSnow=false;
+  const RACE_LAPS=3,COLORS=['#ff2fa0','#26f0e0','#ffe259','#7cff4f','#ff9a3c','#b98cff','#ffffff','#5aa9e6','#ff5f5f','#3cff9a','#c8a2ff','#ffd0a0','#00b3ff','#e0ff4f','#ff8ad8','#9a9aff'];
+  const SETS={solo:['street','snow','race','random','mine'],ai:['race','street','snow','random','mine'],online:['race','street','snow','random','mine','arena','royale'],bump:['arena'],edit:[],bedit:[],royale:['royale']};
+  const SETNAME={street:'Street',snow:'Snow',race:'Race',random:'Random',mine:'My tracks',arena:'Bumper arenas',royale:'Royale arenas'};
+  let mode='solo',set='street',SPD=1,idx={street:0,snow:0,race:0,mine:0,arena:0,royale:0},seed=1+(Math.random()*1e6|0),seedSnow=false;
   let M,cars=[],me=null,phase='idle',raceT=0,cd=0,lastBeep=0,keys={l:0,r:0,b:0,f:0,k:0,u:0},last=0,trail=[],msg='',msgT=0,results=null,raceSpec=null,endT=0;
+  let royale=false,items=[],hazards=[],waves=[],itemT=0,hazT=0,iid=1,botFill=true;
   let bumpOnline=false,bwins={},bround=0,broundOver=false,bT=0,bNext=0;
   let lapT=0,lastLap=null,seen=new Set(),prevSeg=0,solo=null;     // time trial
   const fmt=t=>t==null?'—':t.toFixed(2)+'s';
@@ -2342,9 +2351,10 @@ const TR_RACE=[
     const raw=TR.fillet(def.c,def.f),pts=TR.startOnStraight(fit?TR.fit(raw,def.w):raw,def.w);
     const T=Object.assign({},pal,{pts,w:def.w,name:def.n},def.g?{grip:def.g}:{});const d=TR.drive(T,1);T.par=Math.ceil((d?d.time:30)*1.15*2)/2;return T}
   const MYAR=()=>G().myArenas||(G().myArenas=[]);
-  function list(st){return st==='arena'?TR_ARENAS.concat(MYAR().map(a=>Object.assign({},a,{n:'★ '+a.n}))):st==='race'?TR_RACE:st==='mine'?MINE():st==='random'?[]:TR_LEVELS[st]}
-  function unlocked(st,i){if(mode==='online'||st==='mine'||st==='arena')return true;if(st==='race')return mode==='ai'?i<ALV():true;return i<TLV()[st]}
+  function list(st){return st==='royale'?ROY_ARENAS:st==='arena'?TR_ARENAS.concat(MYAR().map(a=>Object.assign({},a,{n:'★ '+a.n}))):st==='race'?TR_RACE:st==='mine'?MINE():st==='random'?[]:TR_LEVELS[st]}
+  function unlocked(st,i){if(mode==='online'||st==='mine'||st==='arena'||st==='royale')return true;if(st==='race')return mode==='ai'?i<ALV():true;return i<TLV()[st]}
   function track(spec){
+    if(spec.set==='royale'){const A=ROY_ARENAS[spec.i]||ROY_ARENAS[0];return Object.assign({},A,{arena:true,royale:true,name:A.n,pts:A.poly,w:30,grip:A.grip})}
     if(spec.set==='arena'){const A=spec.def&&okArena(spec.def)?buildArena(spec.def):spec.i>=TR_ARENAS.length&&MYAR()[spec.i-TR_ARENAS.length]?buildArena(MYAR()[spec.i-TR_ARENAS.length]):TR_ARENAS[spec.i]||TR_ARENAS[0];return Object.assign({},A,{arena:true,name:A.n,pts:A.poly,w:30,grip:A.grip})}
     if(spec.set==='random'){let s=spec.seed,T=null;for(let k=0;k<5&&!T;k++)T=TR.random(spec.snow,TR.rng(s+k*7919));T=T||track({set:'street',i:0});return Object.assign({},T,{name:'Random #'+spec.seed,par:null})}
     if(spec.set==='mine'){const d=spec.def||MINE()[spec.i];if(!d)return track({set:'street',i:0});return makeTrack(d,d.s?TR.SNOW:TR.STREET,false)}
@@ -2354,7 +2364,7 @@ const TR_RACE=[
   const hash8=t=>{let h=0x811c9dc5;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(16).padStart(8,'0')};
   function onlineKey(){if(set==='random')return null;if(set==='mine'){const d=MINE()[idx.mine];return d?'mine:'+hash8(JSON.stringify([d.c,d.f,d.w,d.s?1:0])):null}return set+':'+(idx[set]+1)}
   let lbTimer=0;
-  function lapUI(){const el=$('tr-lb'),bm=mode==='bump'||mode==='online'&&set==='arena';el.hidden=!(mode==='solo'||bm);if(el.hidden||!window.lapBoard)return;clearTimeout(lbTimer);
+  function lapUI(){const el=$('tr-lb'),bm=!royale&&(mode==='bump'||mode==='online'&&set==='arena');el.hidden=!(mode==='solo'&&!royale||bm);if(el.hidden||!window.lapBoard)return;clearTimeout(lbTimer);
     lbTimer=setTimeout(()=>bm?bumpBoard(mode==='bump'?'ai':'online','points',el,'Bumper cars · '+(mode==='bump'?'vs AI':'online')+' · most round wins'):lapBoard(onlineKey(),SPD,el,'Online best laps · '+(M.name||'')+' · '+DN[String(SPD)]),250)}
   const bkey=()=>set==='mine'?'mine:'+(M.name||'')+'@'+SPD:set+(idx[set]+1)+'@'+SPD;
   const par=()=>M.par&&(set==='street'||set==='snow')?Math.ceil(M.par/SPD*2)/2:null;
@@ -2382,8 +2392,14 @@ const TR_RACE=[
      (equal masses, a little bounce), so rear-ending someone shoves them forward and side hits knock you sideways.
      Online, each player only moves their own car, and every other player does the same on their screen. */
   const CR=5,touching=new Set();let sparks=[];
-  const carOf=r=>r.remote?{x:r.x,y:r.y,vx:r.vx||0,vy:r.vy||0,a:r.a}:r.car;
+  const carOf=r=>r.remote?{x:r.x,y:r.y,vx:r.vx||0,vy:r.vy||0,a:r.a,fx:{heavy:r.hv?1:0,shield:r.sh?1:0}}:r.car;
+  const rad=X=>fxv(X,'heavy')?8:CR;
+  const fxv=(X,k)=>X.fx&&X.fx[k]>0;
+  const takeMul=(X,Y)=>(fxv(X,'shield')?.15:1)*(fxv(X,'heavy')?.35:1)*(fxv(Y,'heavy')?1.8:1);   // shields and giant cars shrug off hits; giant cars hit harder
   function bump(A,B,nx,ny,j,moveB){                       // j>0: impulse along n (from A to B)
+    if(M.royale){const ja=j*takeMul(A,B),jb=j*takeMul(B,A);bump0(A,B,nx,ny,ja,false);if(moveB)bump0(B,A,-nx,-ny,jb,false);return}
+    bump0(A,B,nx,ny,j,moveB)}
+  function bump0(A,B,nx,ny,j,moveB){
     if(M.arena){A.kx=(A.kx||0)-j*nx*.6;A.ky=(A.ky||0)-j*ny*.6;if(moveB){B.kx=(B.kx||0)+j*nx*.6;B.ky=(B.ky||0)+j*ny*.6}}   // a shove that slides you even if you were parked
     A.vx-=j*nx;A.vy-=j*ny;A.v=Math.max(0,A.vx*Math.cos(A.a)+A.vy*Math.sin(A.a));
     A.a+=(-Math.sin(A.a)*-nx+Math.cos(A.a)*-ny)*j*.006;   // side hits twist the car a little
@@ -2393,8 +2409,8 @@ const TR_RACE=[
     for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){
       const ra=L[i],rb=L[j];if(ra.remote&&rb.remote)continue;
       const A=carOf(ra),B=carOf(rb),dx=B.x-A.x,dy=B.y-A.y,d=Math.hypot(dx,dy),k=ra.id+'|'+rb.id;
-      if(d<=0||d>=CR*2){touching.delete(k);continue}
-      const nx=dx/d,ny=dy/d,o=CR*2-d;
+      const RR=rad(A)+rad(B);if(d<=0||d>=RR){touching.delete(k);continue}
+      const nx=dx/d,ny=dy/d,o=RR-d;
       if(ra.remote){B.x+=nx*o;B.y+=ny*o}else if(rb.remote){A.x-=nx*o;A.y-=ny*o}else{A.x-=nx*o/2;A.y-=ny*o/2;B.x+=nx*o/2;B.y+=ny*o/2}
       const vn=(A.vx-B.vx)*nx+(A.vy-B.vy)*ny;               // closing speed
       const agA=(A.vx*nx+A.vy*ny)>=-(B.vx*nx+B.vy*ny);       // who rammed whom
@@ -2408,12 +2424,12 @@ const TR_RACE=[
 
   /* ---- starting things ---- */
   function load(){                                         // the track shown when nothing is running
-    M=track(curSpec());phase='idle';results=null;cars=[];me=null;msgT=0;
+    M=track(curSpec());phase='idle';results=null;cars=[];me=null;msgT=0;royClear();
     solo={car:TR.car(M)};lapT=0;seen=new Set([0]);prevSeg=0;trail=[];hud();setsUI();lapUI();if(mode==='online'&&net.host())net.sel()}
   function startSolo(){M=track(curSpec());solo={car:TR.car(M)};lapT=0;seen=new Set([0]);prevSeg=0;trail=[];results=null;phase='solo';msgT=0;hud();beep(523,0,.08);beep(784,.12,.1)}
   function startRace(spec,roster){                         // roster: [{id,name,color,bot?,skill?,mistake?}]
     raceSpec=spec;M=track(spec);trail=[];sparks=[];touching.clear();results=null;endT=0;
-    cars=roster.map((p,i)=>racer(Object.assign({},p,{slot:i,car:M.arena?arenaCar(i):gridCar(i)})));if(M.arena){bwins={};bround=1;broundOver=false;bT=0;bNext=0}
+    cars=roster.map((p,i)=>racer(Object.assign({},p,{slot:i,car:M.arena?arenaCar(i):gridCar(i)})));if(M.arena){bwins={};bround=1;broundOver=false;bT=0;bNext=0}royClear();
     cars.forEach(r=>{r.prev=r.car.seg;if(r.remote){Object.assign(r,{x:r.car.x,y:r.car.y,a:r.car.a,tx:r.car.x,ty:r.car.y,ta:r.car.a,p:-1e6+r.slot})}});
     me=cars.find(r=>r.isMe);phase='count';cd=3;lastBeep=4;msgT=0;hud()}
 
@@ -2430,21 +2446,25 @@ const TR_RACE=[
     return {n:d.n,poly:sc(A.poly),hole:sc(A.hole),sp:sc(A.sp),floor:d.floor,edge:d.edge,voidc:d.voidc,stars:d.stars?1:0,grip:d.grip,obs:d.obs,
       shrink:{on:d.shrink.on?1:0,delay:d.shrink.delay,dur:d.shrink.dur,min:d.shrink.min}}}
   function onArena(x,y){const s=arenaScale(),X=(x-120)/s+120,Y=(y-120)/s+120;return inPoly(M.poly,X,Y)&&!(M.hole&&inPoly(M.hole,X,Y))}
-  function arenaCar(i){const p=M.sp[i%8],a=Math.atan2(120-p[1],120-p[0]);return {x:p[0],y:p[1],a,v:0,vx:0,vy:0,seg:0,bt:0,bc:0}}
-  function bstep(r,k,dt){const c=r.car,sp=SPD;
+  function arenaCar(i){const p=M.sp[i%M.sp.length],cx=M.cx||120,a=Math.atan2(cx-p[1],cx-p[0]);return {x:p[0],y:p[1],a,v:0,vx:0,vy:0,seg:0,bt:0,bc:0}}
+  function bstep(r,k,dt){const c=r.car;let sp=SPD,gm=1;
     c.bt=Math.max(0,c.bt-dt);c.bc=Math.max(0,c.bc-dt);
+    if(royale){const fx=c.fx||(c.fx={});for(const q in fx)fx[q]=Math.max(0,fx[q]-dt);
+      if(fx.frz>0){k={l:0,r:0,f:0,k:0,u:0};const d=Math.exp(-5*dt);c.v*=d}
+      if(fx.spd>0)sp*=1.45;if(inHaz(c,'oil')){sp*=.55;gm=.3}
+      const press=k.u&&!c.uh;c.uh=k.u;if(press&&c.bc&&c.bt<=0&&c.extra>0){c.extra--;c.bt=.35;if(r.isMe)beep(300,0,.12,'sawtooth')}}
     if(k.u&&!c.bc){c.bt=.35;c.bc=2.2;if(r.isMe)beep(260,0,.15,'sawtooth')}
     const dir=c.v>=0?1:-1,steer=k.r-k.l;
     c.a+=steer*3.4*dt*Math.min(1,Math.abs(c.v)/18+.35)*dir;
     const want=c.bt>0?150*sp:k.f?60*sp:k.k?-34*sp:0;
     if(c.bt>0)c.v+=Math.max(0,want-c.v)*Math.min(1,10*dt);
     else{const acc=(want===0?70:k.f&&c.v<0||k.k&&c.v>0?160:60)*sp*dt;c.v+=Math.max(-acc,Math.min(acc,want-c.v))}
-    const g=Math.min(1,(M.grip||5)*dt);c.vx+=(Math.cos(c.a)*c.v-c.vx)*g;c.vy+=(Math.sin(c.a)*c.v-c.vy)*g;
+    const g=Math.min(1,(M.grip||5)*gm*dt);c.vx+=(Math.cos(c.a)*c.v-c.vx)*g;c.vy+=(Math.sin(c.a)*c.v-c.vy)*g;
     const kd=Math.exp(-(.5+(M.grip||5)*.45)*dt);c.kx=(c.kx||0)*kd;c.ky=(c.ky||0)*kd;          // knock-back fades (slower on ice)
-    c.x+=(c.vx+c.kx)*dt;c.y+=(c.vy+c.ky)*dt;hitObstacles(c)}
+    c.x+=(c.vx+c.kx)*dt;c.y+=(c.vy+c.ky)*dt;hitObstacles(c);if(royale)royHit(r,c)}
   /* posts and walls inside custom arenas: cars bounce off them */
-  function hitObstacles(c){if(!M.obs||!M.obs.length)return;const s=arenaScale();
-    for(const o of M.obs){let px,py;
+  function hitObstacles(c,L){L=L||M.obs;if(!L||!L.length)return;const s=arenaScale();
+    for(const o of L){let px,py;
       if(o.t==='post'){px=120+(o.x-120)*s;py=120+(o.y-120)*s;const r=o.r*s+5,dx=c.x-px,dy=c.y-py,d=Math.hypot(dx,dy);if(d>=r||d===0)continue;bounce(c,dx/d,dy/d,r-d)}
       else{const x0=120+(o.x-120)*s,y0=120+(o.y-120)*s,x1=x0+o.w*s,y1=y0+o.h*s,qx=Math.max(x0,Math.min(x1,c.x)),qy=Math.max(y0,Math.min(y1,c.y)),dx=c.x-qx,dy=c.y-qy,d=Math.hypot(dx,dy);
         if(d>=5)continue;if(d===0){const l=c.x-x0,rr=x1-c.x,t=c.y-y0,b=y1-c.y,m=Math.min(l,rr,t,b);bounce(c,m===l?-1:m===rr?1:0,m===t?-1:m===b?1:0,m+5)}else bounce(c,dx/d,dy/d,5-d)}}}
@@ -2456,18 +2476,21 @@ const TR_RACE=[
       let tx,ty;const s=arenaScale();
       if(danger||!near){const sp=M.sp.map(([x,y])=>[120+(x-120)*s,120+(y-120)*s]).sort((a,b)=>Math.hypot(a[0]-c.x,a[1]-c.y)-Math.hypot(b[0]-c.x,b[1]-c.y));[tx,ty]=sp[0]}
       else{tx=near.T.x+(near.T.vx||0)*.3;ty=near.T.y+(near.T.vy||0)*.3}
+      if(royale&&!danger&&items.length){const it=items.map(i=>({i,d:Math.hypot(i.x-c.x,i.y-c.y)})).sort((a,b)=>a.d-b.d)[0];if(it.d<70&&(!near||it.d<near.d*1.3)){tx=it.i.x;ty=it.i.y}}
       let e=Math.atan2(ty-c.y,tx-c.x)-c.a;e=Math.atan2(Math.sin(e),Math.cos(e));
       const back=danger&&Math.abs(e)>1.6;                                   // safer to back away from the edge
       r.k={l:(back?e>0:e<-.08)?1:0,r:(back?e<0:e>.08)?1:0,f:back?0:1,k:back?1:0,u:!danger&&near&&near.d<60&&Math.abs(e)<.25&&Math.random()<r.skill*.5?1:0,b:0}}
     return r.k}
+  const ROYNAMES=['Vapor','Neon','Mall','Pixel','Turbo','Glitch','Laser','Synth','Chrome','Disco','Retro','Nova','Dash','Byte','Fizz'];
   function startBumpAI(){
     const sk={'0.7':.45,'1':.65,'1.3':.8,'1.65':.95}[String(SPD)];
+    if(royale){startRace(curSpec(),[{id:'me',name:cName(),color:COLORS[0],isMe:true},...ROYNAMES.map((n,i)=>({id:'b'+i,name:n+' Bot',color:COLORS[(i+1)%16],bot:true,skill:sk*(.75+Math.random()*.45)}))]);return}
     startRace(curSpec(),[{id:'me',name:cName(),color:COLORS[0],isMe:true},...['Vapor Bot','Neon Bot','Mall Bot'].map((n,i)=>({id:'b'+i,name:n,color:COLORS[i+1],bot:true,skill:sk*[.85,1,1.12][i]}))])}
   function bReset(){cars.forEach((r,i)=>{r.car=arenaCar(r.slot);r.out=0;r.fallT=0;r.bumps=0;r.surv=null;if(r.remote){Object.assign(r,{x:r.car.x,y:r.car.y,a:r.car.a,tx:r.car.x,ty:r.car.y,ta:r.car.a,vx:0,vy:0})}});
-    bround++;broundOver=false;bT=0;bNext=0;touching.clear();phase='count';cd=2;lastBeep=3;msgT=0}
+    bround++;broundOver=false;bT=0;bNext=0;touching.clear();royClear();phase='count';cd=2;lastBeep=3;msgT=0}
   function bEnd(wid,wins,over){                             // a round is over (decided locally, or by the host online)
     broundOver=true;bwins=wins;const w=cars.find(r=>r.id===wid);
-    if(me&&window.submitBump)submitBump(mode==='online'?'online':'ai',!!w&&w.isMe,Math.min(30,me.bumps||0),Math.min(180,me.surv!=null?me.surv:bT)).then(()=>lapUI());
+    if(me&&!royale&&window.submitBump)submitBump(mode==='online'?'online':'ai',!!w&&w.isMe,Math.min(30,me.bumps||0),Math.min(180,me.surv!=null?me.surv:bT)).then(()=>lapUI());
     msg=w?(w.isMe?'YOU WIN THE ROUND!':w.name.toUpperCase().slice(0,12)+' WINS'):'DRAW!';msgT=2.2;w&&w.isMe?jingle():beep(330,0,.12);
     if(over){results=cars.slice().sort((a,b)=>(bwins[b.id]||0)-(bwins[a.id]||0));phase='done';msg=w&&w.isMe?'YOU WIN THE MATCH!':msg;hud()}else bNext=2.2}
   function stepBump(dt){
@@ -2475,6 +2498,7 @@ const TR_RACE=[
     if(phase!=='go')return;raceT+=dt;
     if(bNext>0){bNext-=dt;if(bNext<=0)bReset();}
     if(!broundOver)bT+=dt;
+    royStep(dt);
     for(const r of cars){
       if(r.out){r.fallT=(r.fallT||0)+dt;if(!r.remote){r.car.x+=r.car.vx*dt*.5;r.car.y+=r.car.vy*dt*.5}continue}
       if(r.remote){const k=Math.min(1,dt*12);r.x+=(r.tx-r.x)*k;r.y+=(r.ty-r.y)*k;let da=r.ta-r.a;da=Math.atan2(Math.sin(da),Math.cos(da));r.a+=da*k;continue}
@@ -2484,16 +2508,61 @@ const TR_RACE=[
     if(mode==='online')net.tick(dt);
     if(!broundOver&&raceT>.5&&(mode!=='online'||net.host())){const alive=cars.filter(r=>!r.out&&!r.gone);
       const quit=mode==='bump'&&G().bumpAuto&&me&&me.out&&me.fallT>.9&&alive.length>1;
-      if(quit){const w=alive.find(r=>r.id===me.lastBy)||null;const wins=Object.assign({},bwins);if(w)wins[w.id]=(wins[w.id]||0)+1;const over=!!w&&wins[w.id]>=BWIN;bEnd(w&&w.id,wins,over)}
-      else if(alive.length<=1&&cars.length>1){const w=alive[0];const wins=Object.assign({},bwins);if(w)wins[w.id]=(wins[w.id]||0)+1;const over=!!w&&wins[w.id]>=BWIN;
+      const WN=royale?ROY_WIN:BWIN,late=royale&&bT>ROY_TIME&&alive.length>1;
+      if(quit){const w=alive.find(r=>r.id===me.lastBy)||null;const wins=Object.assign({},bwins);if(w)wins[w.id]=(wins[w.id]||0)+1;const over=!!w&&wins[w.id]>=WN;bEnd(w&&w.id,wins,over)}
+      else if(alive.length<=1&&cars.length>1||late){const cx=M.cx||120,w=late?alive.slice().sort((a,b)=>{const A=carOf(a),B=carOf(b);return Math.hypot(A.x-cx,A.y-cx)-Math.hypot(B.x-cx,B.y-cx)})[0]:alive[0];if(late){msg='TIME! CLOSEST TO THE MIDDLE';msgT=1}
+        const wins=Object.assign({},bwins);if(w)wins[w.id]=(wins[w.id]||0)+1;const over=!!w&&wins[w.id]>=WN;
         if(mode==='online')net.send('bround',{w:w?w.id:null,wins,over});bEnd(w&&w.id,wins,over)}}}
+  /* ---- Bump Royale: power-ups and traps (the host, or you offline, decides where they spawn) ---- */
+  const ROY_WIN=2,ROY_TIME=100;
+  const PU={spd:['S','#7cff4f','SPEED!'],heavy:['G','#ff9a3c','GIANT!'],shield:['D','#26f0e0','SHIELD!'],wave:['W','#ff2fa0','SHOCKWAVE!'],boost:['B','#ffe259','+3 BOOSTS']};
+  function royClear(){items=[];hazards=[];waves=[];itemT=2;hazT=4}
+  function rndSpot(pad){const W=M.world||240;for(let k=0;k<50;k++){const x=pad+Math.random()*(W-2*pad),y=pad+Math.random()*(W-2*pad);
+      if([[0,0],[pad,0],[-pad,0],[0,pad],[0,-pad]].every(([a,b])=>onArena(x+a,y+b))&&!(M.obs||[]).some(o=>o.t==='post'?Math.hypot(o.x-x,o.y-y)<o.r+pad:x>o.x-pad&&x<o.x+o.w+pad&&y>o.y-pad&&y<o.y+o.h+pad)
+        &&!cars.some(r=>{const T=carOf(r);return !r.out&&Math.hypot(T.x-x,T.y-y)<pad+8}))return [Math.round(x),Math.round(y)]}return null}
+  function addItem(it){if(!items.some(i=>i.id===(it.id|0))&&items.length<10)items.push({id:it.id|0,k:PU[it.k]?it.k:'boost',x:+it.x||0,y:+it.y||0,t:0})}
+  function addHaz(h){if(!hazards.some(i=>i.id===(h.id|0))&&hazards.length<12)hazards.push({id:h.id|0,t:['oil','block','ice'].includes(h.t)?h.t:'oil',x:+h.x||0,y:+h.y||0,a:h.a?1:0,life:Math.min(8,Math.max(1,+h.life||5)),age:0,hit:new Set()})}
+  const hazOn=h=>h.age>=1&&h.age<h.life+1;                          // 1 s blinking warning first
+  const blockOf=h=>h.a?{t:'wall',x:h.x-3,y:h.y-16,w:6,h:32}:{t:'wall',x:h.x-16,y:h.y-3,w:32,h:6};
+  function inHaz(c,t){return hazards.some(h=>h.t===t&&hazOn(h)&&Math.hypot(h.x-c.x,h.y-c.y)<(t==='oil'?17:12))}
+  function royHit(r,c){const B=hazards.filter(h=>h.t==='block'&&hazOn(h)).map(blockOf);if(B.length)hitObstacles(c,B);
+    for(const h of hazards)if(h.t==='ice'&&hazOn(h)&&!h.hit.has(r.id)&&Math.hypot(h.x-c.x,h.y-c.y)<12){h.hit.add(r.id);const f=c.fx||(c.fx={});if(!(f.shield>0)){f.frz=1.3;if(r.isMe){msg='FROZEN!';msgT=.8;beep(1200,0,.1,'triangle')}}}}
+  function shock(x,y,by){waves.push({x,y,t:0});beep(90,0,.25,'sawtooth');
+    for(const r of cars){if(r.remote||r.out||r.gone||r.id===by)continue;const c=r.car,dx=c.x-x,dy=c.y-y,d=Math.hypot(dx,dy);if(d>80||d===0)continue;
+      const m=(fxv(c,'shield')?.15:1)*(fxv(c,'heavy')?.4:1),f=170*(1-d/80)*m;c.kx=(c.kx||0)+dx/d*f;c.ky=(c.ky||0)+dy/d*f;r.lastBy=by}}
+  function take(r,it){items=items.filter(i=>i!==it);const c=r.car,f=c.fx||(c.fx={});
+    if(it.k==='spd')f.spd=5;else if(it.k==='heavy')f.heavy=6;else if(it.k==='shield')f.shield=4;else if(it.k==='boost'){c.bc=0;c.extra=3}else if(it.k==='wave')shock(it.x,it.y,r.id);
+    if(r.isMe){msg=PU[it.k][2];msgT=.9;beep(988,0,.07);beep(1318,.07,.09)}}
+  function royStep(dt){if(!royale)return;waves=waves.filter(w=>(w.t+=dt)<.5);
+    if(phase!=='go'||broundOver)return;hazards.forEach(h=>h.age+=dt);hazards=hazards.filter(h=>h.age<h.life+1);
+    if(mode!=='online'||net.host()){itemT-=dt;hazT-=dt;
+      if(itemT<=0){itemT=2.5+Math.random()*2;if(items.length<6){const p=rndSpot(10);if(p){const ks=Object.keys(PU),it={id:iid++,k:ks[Math.random()*ks.length|0],x:p[0],y:p[1]};addItem(it);if(mode==='online')net.send('pu',it)}}}
+      if(hazT<=0){hazT=(bT>60?1.4:2.4)+Math.random()*1.5;if(hazards.length<8){const t=['oil','block','ice'][Math.random()*3|0],p=rndSpot(18);if(p){const h={id:iid++,t,x:p[0],y:p[1],a:Math.random()<.5?1:0,life:t==='block'?3.5:6};addHaz(h);if(mode==='online')net.send('hz',h)}}}}
+    for(const r of cars){if(r.remote||r.out||r.gone)continue;const c=r.car;
+      const it=items.find(i=>Math.hypot(i.x-c.x,i.y-c.y)<(fxv(c,'heavy')?13:10));if(it){take(r,it);if(mode==='online')net.send('take',{id:it.id,by:r.isMe?net.myId:r.id,k:it.k,x:it.x,y:it.y})}}}
+  function royDraw(){const t=performance.now()/1000;
+    for(const h of hazards){const warn=h.age<1;if(warn&&Math.floor(t*8)%2)continue;c.globalAlpha=warn?.5:1;
+      if(h.t==='oil'){c.fillStyle='#120018';c.beginPath();c.arc(h.x,h.y,17,0,6.283);c.fill();c.fillStyle='#4a1a6e';c.beginPath();c.arc(h.x-4,h.y-3,6,0,6.283);c.fill();c.fillStyle='#b98cff';c.fillRect(h.x+3,h.y-6,2,2)}
+      else if(h.t==='ice'){c.fillStyle='#bfe6ffcc';c.beginPath();c.arc(h.x,h.y,12,0,6.283);c.fill();c.strokeStyle='#fff';c.lineWidth=1.5;for(let k=0;k<3;k++){const a=k*1.047;c.beginPath();c.moveTo(h.x-Math.cos(a)*7,h.y-Math.sin(a)*7);c.lineTo(h.x+Math.cos(a)*7,h.y+Math.sin(a)*7);c.stroke()}}
+      else{const o=blockOf(h);c.fillStyle='#111';c.fillRect(o.x,o.y,o.w,o.h);c.fillStyle='#ffb000';for(let k=0;k<o.w+o.h;k+=8)c.fillRect(o.x+(h.a?1:Math.min(k,o.w-4)),o.y+(h.a?Math.min(k,o.h-4):1),4,4)}
+      c.globalAlpha=1}
+    for(const it of items){const P=PU[it.k],b=Math.sin(t*5+it.id)*1.5;c.fillStyle=P[1]+'55';c.beginPath();c.arc(it.x,it.y+b,9,0,6.283);c.fill();c.fillStyle='#000';c.fillRect(it.x-6,it.y-6+b,12,12);c.fillStyle=P[1];c.fillRect(it.x-5,it.y-5+b,10,10);
+      c.fillStyle='#000';c.font='7px "Press Start 2P",monospace';c.textAlign='center';c.fillText(P[0],it.x+.5,it.y+3.5+b)}
+    for(const w of waves){c.strokeStyle='rgba(255,47,160,'+(1-w.t*2)+')';c.lineWidth=3;c.beginPath();c.arc(w.x,w.y,10+w.t*150,0,6.283);c.stroke()}}
+  function royCar(r,T){const f=r.remote?{heavy:r.hv,shield:r.sh,frz:r.fz}:r.car.fx||{},big=f.heavy>0;
+    c.save();c.translate(T.x,T.y);if(big)c.scale(1.6,1.6);drawCar(0,0,T.a,r.color);c.restore();
+    if(f.shield>0){c.strokeStyle='#26f0e0';c.lineWidth=1.5;c.beginPath();c.arc(T.x,T.y,big?12:9,0,6.283);c.stroke()}
+    if(f.frz>0){c.fillStyle='#bfe6ff99';c.fillRect(T.x-7,T.y-7,14,14)}
+    if(!r.remote&&r.car.bt>0){c.fillStyle='#ffb000';c.fillRect(T.x-Math.cos(T.a)*9-1,T.y-Math.sin(T.a)*9-1,3,3)}
+    if(!r.remote&&r.car.fx&&r.car.fx.spd>0&&Math.random()<.5)sparks.push([T.x-Math.cos(T.a)*6,T.y-Math.sin(T.a)*6,0,0,.3]);
+    if(r.isMe){c.fillStyle='#ffe259';c.beginPath();c.moveTo(T.x-4,T.y-15);c.lineTo(T.x+4,T.y-15);c.lineTo(T.x,T.y-10);c.fill()}}
   function drawArena(){
-    c.fillStyle=M.voidc;c.fillRect(0,0,240,240);if(M.stars!==0)for(let i=0;i<60;i++){c.fillStyle=i%5?'#ffffff44':'#ffffffaa';c.fillRect((i*67)%240,(i*131)%240,1,1)}
+    const W=M.world||240;c.fillStyle=M.voidc;c.fillRect(0,0,W,W);if(M.stars!==0)for(let i=0;i<(W>240?120:60);i++){c.fillStyle=i%5?'#ffffff44':'#ffffffaa';c.fillRect((i*67)%W,(i*131)%W,1,1)}
     const s=arenaScale();c.save();c.translate(120,120);c.scale(s,s);c.translate(-120,-120);
     const path=()=>{c.beginPath();[M.poly,M.hole].filter(Boolean).forEach(P=>{P.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath()})};
     c.fillStyle='#0008';c.save();c.translate(0,6);path();c.fill('evenodd');c.restore();
     path();c.fillStyle=M.floor;c.fill('evenodd');
-    c.save();path();c.clip('evenodd');c.strokeStyle='#ffffff14';for(let x=0;x<=240;x+=12){c.beginPath();c.moveTo(x,0);c.lineTo(x,240);c.stroke();c.beginPath();c.moveTo(0,x);c.lineTo(240,x);c.stroke()}c.restore();
+    c.save();path();c.clip('evenodd');c.strokeStyle='#ffffff14';for(let x=0;x<=W;x+=12){c.beginPath();c.moveTo(x,0);c.lineTo(x,W);c.stroke();c.beginPath();c.moveTo(0,x);c.lineTo(W,x);c.stroke()}c.restore();
     path();c.lineWidth=4;c.strokeStyle='#111';c.stroke();c.setLineDash([5,5]);c.strokeStyle=M.edge;c.stroke();c.setLineDash([]);
     (M.obs||[]).forEach(o=>{if(o.t==='post'){c.fillStyle='#0008';c.beginPath();c.arc(o.x,o.y+3,o.r,0,6.283);c.fill();c.fillStyle='#111';c.beginPath();c.arc(o.x,o.y,o.r,0,6.283);c.fill();
         c.fillStyle=M.edge;c.beginPath();c.arc(o.x,o.y,o.r-2,0,6.283);c.fill();c.fillStyle='#111';c.beginPath();c.arc(o.x,o.y,Math.max(1,o.r-5),0,6.283);c.fill()}
@@ -2582,19 +2651,25 @@ const TR_RACE=[
       txt(mode==='online'?(net.room?(net.host()?'press start':'waiting for host'):''):'press start',120,140)}
     c.textAlign='left'}
   function drawBump(){
-    drawArena();c.font='8px "Press Start 2P",monospace';
+    const Z=M.world?240/M.world:1;c.save();c.scale(Z,Z);
+    drawArena();if(royale)royDraw();c.font='8px "Press Start 2P",monospace';
     sparks=sparks.filter(p=>(p[4]-=1/60)>0);sparks.forEach(p=>{p[0]+=p[2]/60;p[1]+=p[3]/60;c.fillStyle=p[4]>.3?'#fff8c0':'#ffb000';c.fillRect(p[0]|0,p[1]|0,2,2)});
     const list=cars.length?cars:[{isMe:true,car:arenaCar(0),color:COLORS[0],name:''}];
     list.filter(r=>!r.gone).sort((a,b)=>(b.out?1:0)-(a.out?1:0)).forEach(r=>{const T=r.remote?r:r.car;
       if(r.out){const f=Math.max(0,1-(r.fallT||0)/.8);if(!f)return;c.save();c.translate(T.x,T.y);c.scale(f,f);c.rotate((r.fallT||0)*8);drawCar(0,0,T.a,r.color);c.restore();return}
+      if(royale){royCar(r,T);return}
       drawCar(T.x,T.y,T.a,r.color);if(!r.isMe){c.font='6px "Press Start 2P",monospace';txt((r.name||'').slice(0,8),T.x,T.y-8,'#fff')}
       if(!r.remote&&r.car.bt>0){c.fillStyle='#ffb000';c.fillRect(T.x-Math.cos(T.a)*8-1,T.y-Math.sin(T.a)*8-1,3,3)}});
-    c.font='8px "Press Start 2P",monospace';
+    c.restore();c.font='8px "Press Start 2P",monospace';
     if(cars.length){c.fillStyle='#000a';c.fillRect(0,0,240,14);txt('ROUND '+bround,4,10,'#ffe259','left');
       txt('ALIVE '+cars.filter(r=>!r.out&&!r.gone).length+'/'+cars.filter(r=>!r.gone).length,236,10,'#9ef6ff','right');
       if(arenaScale()<1){txt('SHRINKING!',120,10,'#ff6ad5')}
       c.fillStyle='#000a';c.fillRect(0,226,240,14);c.font='6px "Press Start 2P",monospace';
-      cars.filter(r=>!r.gone).slice(0,4).forEach((r,i)=>txt(`${(r.isMe?'YOU':r.name).slice(0,6)} ${bwins[r.id]||0}`,4+i*60,236,r.color,'left'));
+      if(royale){const lead=cars.filter(r=>!r.gone).sort((a,b)=>(bwins[b.id]||0)-(bwins[a.id]||0))[0];txt(`YOU ${me?bwins[me.id]||0:0}/${ROY_WIN} WINS`,4,236,'#ffe259','left');
+        if(lead&&bwins[lead.id])txt(`TOP ${(lead.isMe?'YOU':lead.name).slice(0,9)} ${bwins[lead.id]}`,118,236,lead.color,'left');
+        if(phase==='go'&&!broundOver){const left=Math.max(0,ROY_TIME-bT);if(left<20)txt('TIME '+Math.ceil(left),120,22,'#ff6ad5')}
+        if(me&&!me.out){const f=me.car.fx||{},L=[];if(f.spd>0)L.push('SPEED');if(f.heavy>0)L.push('GIANT');if(f.shield>0)L.push('SHIELD');if(f.frz>0)L.push('FROZEN');if(me.car.extra)L.push('+'+me.car.extra+' BOOST');if(L.length)txt(L.join(' '),4,206,'#7cff4f','left')}}
+      else cars.filter(r=>!r.gone).slice(0,4).forEach((r,i)=>txt(`${(r.isMe?'YOU':r.name).slice(0,6)} ${bwins[r.id]||0}`,4+i*60,236,r.color,'left'));
       if(me){c.font='6px "Press Start 2P",monospace';txt('BUMPS '+(me.bumps||0),203,210,'#ffe259')}
       if(me&&!me.out){const cdn=me.car.bc;c.fillStyle='#000a';c.fillRect(170,214,66,10);c.fillStyle=cdn?'#555':'#ffb000';c.fillRect(172,216,62*(1-cdn/2.2),6);c.font='6px "Press Start 2P",monospace';txt('BOOST',203,222,'#000')}
       c.font='8px "Press Start 2P",monospace'}
@@ -2603,6 +2678,10 @@ const TR_RACE=[
     if(phase==='done'&&results){const L=results.filter(r=>!r.gone).slice(0,8);box(56,30+L.length*12);txt(msg||'RESULTS',120,70,'#ffe259');
       L.forEach((r,i)=>{txt(`${i+1}. ${r.name.slice(0,10)}`,24,88+i*12,r.isMe?'#ffe259':r.color,'left');txt((bwins[r.id]||0)+' wins',216,88+i*12,'#fff','right')})}
     else if(msgT>0){box(104,24);txt(msg,120,120,'#ffe259')}
+    else if(phase==='idle'&&royale){box(52,136);txt(mode==='online'?(net.room?'ROOM '+net.room:'ROYALE ONLINE'):'BUMP ROYALE',120,68,'#ffe259');txt(M.name.toUpperCase(),120,82,'#9ef6ff');
+      c.font='7px "Press Start 2P",monospace';txt('16 cars · last one standing',120,98);txt('W/S drive  A/D steer  SPACE boost',120,110);
+      txt('grab power-ups:',120,124,'#7cff4f');txt('speed giant shield shockwave boosts',120,135,'#7cff4f');txt('dodge oil, ice and barriers',120,148,'#ff6ad5');txt('first to '+ROY_WIN+' round wins',120,160,'#ffe259');
+      c.font='8px "Press Start 2P",monospace';txt(mode==='online'?(net.room?(net.host()?'press start':'waiting for host'):'make or join a room'):'press start',120,178)}
     else if(phase==='idle'){box(62,116);txt(mode==='online'?(net.room?'ROOM '+net.room:'ONLINE'):'BUMPER CARS',120,78,'#ffe259');txt(M.name.toUpperCase(),120,92,'#9ef6ff');
       c.font='7px "Press Start 2P",monospace';txt('W forward  S reverse',120,110);txt('A / D steer',120,122);txt('SPACE boost',120,134);
       txt('knock them off! first to '+BWIN,120,150,'#ff6ad5');c.font='8px "Press Start 2P",monospace';
@@ -2611,6 +2690,7 @@ const TR_RACE=[
   function hud(){
     $('tr-best').textContent=set==='random'||mode!=='solo'?'—':fmt(LAPS()[bkey()]);$('tr-last').textContent=fmt(lastLap);$('tr-par').textContent=mode==='solo'&&par()?fmt(par()):'—';
     $('tr-info').textContent=mode==='solo'?(set==='street'||set==='snow'?(idx[set]+1<list(set).length?(idx[set]+1<TLV()[set]?'Next level is unlocked.':'Beat par to unlock the next level.'):'Final level!'):set==='random'?'Press Random again for a new track.':'Time trial.')
+      :M&&M.royale?'Bump Royale: 16 cars, last car on the arena wins the round, first to '+ROY_WIN+'. Grab power-ups (green speed, orange giant, cyan shield, pink shockwave, yellow extra boosts). Oil slows you, ice freezes you, barriers block you. After '+ROY_TIME+' s the car closest to the middle wins.'
       :M&&M.arena?'Bumper cars: W forward, S reverse, A / D steer, Space boost. Last car on the arena wins the round; first to '+3+' rounds wins. The arena shrinks after 25 s.'
       :mode==='ai'?`Race 3 bots over ${RACE_LAPS} laps. ${set==='race'?'Win to unlock the next race track ('+ALV()+'/'+TR_RACE.length+' unlocked).':''}`:mode==='online'?'Race friends live: make a room and send them the code.':'';
     $('tr-go').textContent=phase==='solo'||phase==='go'||phase==='count'?'Restart':mode==='online'?(net.room?(net.host()?(phase==='done'?'Play again':'Start'):'Waiting…'):'Start'):phase==='done'?'Play again':'Start';
@@ -2618,7 +2698,7 @@ const TR_RACE=[
 
   /* ---- track picker UI ---- */
   function setsUI(){
-    const sets=mode==='online'?(bumpOnline?['arena']:SETS.online.filter(x=>x!=='arena')):SETS[mode],can=mode!=='online'||!net.room||net.host();
+    const sets=royale?['royale']:mode==='online'?(bumpOnline?['arena']:SETS.online.filter(x=>x!=='arena'&&x!=='royale')):SETS[mode],can=mode!=='online'||!net.room||net.host();
     $('tr-sets').innerHTML=sets.map(s=>`<button class="trm ${s===set?'on':''}" data-m="${s}" ${can?'':'disabled'}>${SETNAME[s]}</button>`).join('');
     const EDIT=mode==='edit'||mode==='bedit',sel=$('tr-lvl'),L=list(set);sel.hidden=EDIT||set==='random';sel.disabled=!can;
     sel.innerHTML=set==='mine'&&!L.length?'<option>(make one in the editor)</option>':L.map((d,i)=>{const lock=!unlocked(set,i),b=mode==='solo'?LAPS()[(set==='mine'?'mine:'+d.n:set+(i+1))+'@'+SPD]:null;
@@ -2633,9 +2713,9 @@ const TR_RACE=[
     lastLap=null;load()});
   $('tr-lvl').onchange=e=>{e.target.blur();idx[set]=+e.target.value;lastLap=null;load()};
   $('tr-diff').onchange=e=>{e.target.blur();SPD=+e.target.value;lastLap=null;load()};
-  $('tr-mode').onchange=e=>{e.target.blur();const old=mode,bon=e.target.value==='bumpon';mode=bon?'online':e.target.value;bumpOnline=bon;if(old==='online'&&mode!=='online')net.leave();
+  $('tr-mode').onchange=e=>{e.target.blur();const old=mode,V=e.target.value,bon=V==='bumpon'||V==='royaleon';royale=V==='royale'||V==='royaleon';mode=bon?'online':V==='royale'?'bump':V;bumpOnline=bon;if(old==='online'&&mode!=='online')net.leave();
     if((mode==='ai'||mode==='online')&&(old==='solo'||old==='bump')||!SETS[mode].includes(set)&&mode!=='edit')set=SETS[mode][0]||set;if(mode==='ai'&&set==='race'){idx.race=Math.min(idx.race,ALV()-1)}
-    if(bon){set='arena';idx.arena=idx.arena||0}else if(mode==='online'&&set==='arena')set='race';
+    if(royale){set='royale'}else if(bon){set='arena';idx.arena=idx.arena||0}else if(mode==='online'&&(set==='arena'||set==='royale'))set='race';else if(set==='royale')set='arena';
     if(mode==='edit')ed.open();lastLap=null;load();if(mode==='bedit')bed.open()};
   $('tr-go').onclick=()=>{
     if(mode==='solo')startSolo();else if(mode==='ai')startAI();else if(mode==='bump')startBumpAI();else if(mode==='online')net.start()};
@@ -2652,33 +2732,44 @@ const TR_RACE=[
         $('tn-join').onclick=()=>{const v=$('tn-code').value.trim().toUpperCase();if(/^[A-Z]{4}$/.test(v))this.join(v);else $('tn-msg').textContent='Codes are 4 letters.'};return}
       box.innerHTML=`<div class="row"><b>Room ${this.room}</b><button id="tn-copy">Copy code</button><button id="tn-leave">Leave</button></div>
         <div>${this.players.map((p,i)=>`<span style="display:inline-block;margin:2px 8px 2px 0"><b style="color:${COLORS[i%8]};text-shadow:1px 1px 0 #000">■</b> ${esc(p.name)}${i===0?' (host)':''}${p.id===this.myId?' (you)':''}</span>`).join('')}</div>
-        <p class="note">${this.host()?'You\'re the host: pick a track above, then press Start race.':'Waiting for the host to pick a track and start.'}</p>`;
+        ${royale&&this.host()?`<label class="f"><input type="checkbox" id="tn-bots" ${botFill?'checked':''}> Fill empty spots with bots (up to 16 cars)</label>`:''}
+        <p class="note">${royale?(this.host()?'You\'re the host: pick an arena above, then press Start. Up to 16 players.':'Waiting for the host to start. Up to 16 players.'):this.host()?'You\'re the host: pick a track above, then press Start race.':'Waiting for the host to pick a track and start.'}</p>`;
+      if($('tn-bots'))$('tn-bots').onchange=e=>{botFill=e.target.checked};
       $('tn-leave').onclick=()=>{this.leave();load()};$('tn-copy').onclick=()=>{try{navigator.clipboard.writeText(this.room)}catch(e){}}},
     join(code){
       this.leave();const me=this.who();this.room=code;this.joined=Date.now();
       const ch=sb.channel('tr-'+code,{config:{broadcast:{self:false},presence:{key:me.id}}});this.ch=ch;
       ch.on('presence',{event:'sync'},()=>{const st=ch.presenceState();
-          this.players=Object.values(st).map(a=>a[0]).filter(Boolean).sort((a,b)=>a.t-b.t||(a.id<b.id?-1:1)).slice(0,8);
+          this.players=Object.values(st).map(a=>a[0]).filter(Boolean).sort((a,b)=>a.t-b.t||(a.id<b.id?-1:1)).slice(0,royale?16:8);
           cars.forEach(r=>{if(r.remote&&!this.players.some(p=>p.id===r.id))r.gone=true});
           if(this.host()&&phase==='idle')this.sel();setsUI();hud()})
         .on('broadcast',{event:'sel'},({payload})=>{if(phase!=='idle'&&phase!=='done')return;const sp=payload.spec;if(!okSpec(sp))return;SPD=+payload.spd||1;setDiff(SPD);applySpec(sp);M=track(sp);phase='idle';cars=[];results=null})
         .on('broadcast',{event:'start'},({payload})=>{const sp=payload.spec;if(!okSpec(sp))return;SPD=+payload.spd||1;setDiff(SPD);applySpec(sp);
-          startRace(sp,payload.roster.slice(0,8).map((p,i)=>({id:p.id,name:String(p.name).slice(0,16),color:COLORS[i%8],isMe:p.id===this.myId,remote:p.id!==this.myId})));hud()})
+          startRace(sp,payload.roster.slice(0,royale?16:8).map((p,i)=>({id:String(p.id).slice(0,64),name:String(p.name).slice(0,16),color:COLORS[i%16],isMe:p.id===this.myId,remote:p.id!==this.myId})));hud()})
+        .on('broadcast',{event:'pu'},({payload:q})=>{if(royale&&q&&!this.host())addItem(q)})
+        .on('broadcast',{event:'hz'},({payload:q})=>{if(royale&&q&&!this.host())addHaz(q)})
+        .on('broadcast',{event:'take'},({payload:q})=>{if(!royale||!q)return;items=items.filter(i=>i.id!==(q.id|0));if(q.k==='wave')shock(+q.x,+q.y,String(q.by))})
+        .on('broadcast',{event:'bots'},({payload:q})=>{if(q&&Array.isArray(q.b))q.b.slice(0,16).forEach(b=>this.pos(b))})
         .on('broadcast',{event:'bround'},({payload:q})=>{if(this.host()||!M.arena||!q||typeof q.wins!=='object')return;const w={};for(const k in q.wins)w[String(k).slice(0,64)]=q.wins[k]|0;bEnd(q.w,w,!!q.over)})
-        .on('broadcast',{event:'pos'},({payload:q})=>{const r=cars.find(x=>x.id===q.id&&x.remote);if(!r)return;
-          {const now=performance.now(),dt=(now-(r.lastT||now))/1000;if(dt>0&&dt<.5){r.vx=(+q.x-r.tx)/dt;r.vy=(+q.y-r.ty)/dt}r.lastT=now}
-          r.tx=+q.x;r.ty=+q.y;r.ta=+q.a;r.p=+q.p;if(M.arena&&q.o&&!r.out&&bT>.5&&!broundOver){r.out=1;r.fallT=0;beep(200,0,.2,'triangle')}r.lapsDone=q.l|0;r.started=!!q.s;if(q.f!=null&&r.fin==null){r.fin=+q.f;if(!endT)endT=raceT}})
+        .on('broadcast',{event:'pos'},({payload:q})=>this.pos(q))
         .subscribe(s=>{if(s==='SUBSCRIBED')ch.track({id:me.id,name:me.name,t:this.joined});else if(s==='CHANNEL_ERROR'||s==='TIMED_OUT'){$('tr-net').innerHTML='<p class="note">Couldn\'t connect to the room. Try again.</p>';this.room=null}});
       setsUI();hud()},
+    pos(q){if(!q)return;const r=cars.find(x=>x.id===q.id&&x.remote);if(!r)return;r.hv=q.h?1:0;r.sh=q.z?1:0;r.fz=q.fz?1:0;
+          {const now=performance.now(),dt=(now-(r.lastT||now))/1000;if(dt>0&&dt<.5){r.vx=(+q.x-r.tx)/dt;r.vy=(+q.y-r.ty)/dt}r.lastT=now}
+          r.tx=+q.x;r.ty=+q.y;r.ta=+q.a;r.p=+q.p;if(M.arena&&q.o&&!r.out&&bT>.5&&!broundOver){r.out=1;r.fallT=0;beep(200,0,.2,'triangle')}r.lapsDone=q.l|0;r.started=!!q.s;if(q.f!=null&&r.fin==null){r.fin=+q.f;if(!endT)endT=raceT}},
     leave(){if(this.ch){try{this.ch.untrack();sb.removeChannel(this.ch)}catch(e){}}this.ch=null;this.room=null;this.players=[]},
     send(ev,payload){if(this.ch)this.ch.send({type:'broadcast',event:ev,payload})},
     sel(){this.send('sel',{spec:curSpec(),spd:SPD})},
     start(){if(!this.host())return;const sp=curSpec(),roster=this.players.map(p=>({id:p.id,name:p.name}));
-      this.send('start',{spec:sp,spd:SPD,roster});startRace(sp,roster.map((p,i)=>({id:p.id,name:p.name,color:COLORS[i%8],isMe:p.id===this.myId,remote:p.id!==this.myId})));hud()},
+      if(royale&&botFill)for(let i=0;roster.length<16;i++)roster.push({id:'rb'+i,name:ROYNAMES[i%15]+' Bot',bot:1});
+      const sk={'0.7':.45,'1':.65,'1.3':.8,'1.65':.95}[String(SPD)];
+      this.send('start',{spec:sp,spd:SPD,roster});startRace(sp,roster.map((p,i)=>({id:p.id,name:p.name,color:COLORS[i%16],isMe:p.id===this.myId,remote:p.id!==this.myId&&!p.bot,bot:!!p.bot,skill:sk*(.75+Math.random()*.4)})));hud()},
+    pk(r){const f=r.car.fx||{};return {id:r.isMe?this.myId:r.id,x:+r.car.x.toFixed(1),y:+r.car.y.toFixed(1),a:+r.car.a.toFixed(2),p:M.arena?0:prog(r),o:r.out?1:0,l:r.lapsDone,s:r.started?1:0,f:r.fin,h:f.heavy>0?1:0,z:f.shield>0?1:0,fz:f.frz>0?1:0}},
     tick(dt){this.sendT-=dt;if(this.sendT>0||!me)return;this.sendT=.08;
-      this.send('pos',{id:this.myId,x:+me.car.x.toFixed(1),y:+me.car.y.toFixed(1),a:+me.car.a.toFixed(2),p:M.arena?0:prog(me),o:me.out?1:0,l:me.lapsDone,s:me.started?1:0,f:me.fin})},
+      this.send('pos',this.pk(me));
+      if(royale&&this.host()){const B=cars.filter(r=>r.bot&&!r.remote);if(B.length)this.send('bots',{b:B.map(r=>this.pk(r))})}},
     fin(t){this.sendT=0;this.tick(1)}};
-  function applySpec(sp){set=sp.set;if(sp.set==='random'){seed=sp.seed;seedSnow=!!sp.snow}else if(sp.set!=='mine')idx[sp.set]=sp.i;setsUI()}
+  function applySpec(sp){royale=sp.set==='royale';set=sp.set;if(sp.set==='random'){seed=sp.seed;seedSnow=!!sp.snow}else if(sp.set!=='mine')idx[sp.set]=sp.i;setsUI()}
   function okSpec(sp){if(!sp||!SETS.online.includes(sp.set))return false;if(sp.set==='random')return Number.isFinite(sp.seed);
     if(sp.set==='mine')return okDef(sp.def);if(sp.set==='arena'&&sp.def)return okArena(sp.def);return Number.isInteger(sp.i)&&sp.i>=0&&sp.i<list(sp.set).length}
   function okDef(d){return d&&Array.isArray(d.c)&&d.c.length>=3&&d.c.length<=40&&d.c.every(p=>Array.isArray(p)&&p.length===2&&p.every(v=>Number.isFinite(v)&&v>=0&&v<=240))
@@ -3180,12 +3271,12 @@ const TR_RACE=[
 
 /* ---------- Vapor Frenzy: one window for the multiplayer games (racing, bumper cars, Pixel Duel, track editor) ---------- */
 {
-  const MODES={race:{p:'tr',sub:[['solo','Time trial'],['ai','vs AI'],['online','Online']]},bump:{p:'tr',sub:[['bump','vs AI'],['bumpon','Online'],['bedit','Arena editor']]},
+  const MODES={race:{p:'tr',sub:[['solo','Time trial'],['ai','vs AI'],['online','Online']]},bump:{p:'tr',sub:[['bump','vs AI'],['bumpon','Online'],['royale','Bump Royale'],['royaleon','Royale online'],['bedit','Arena editor']]},
     duel:{p:'fe',sub:[['cpu','vs CPU'],['online','Online'],['edit','Map editor']]},edit:{p:'tr',sub:[]}};
   const cur={race:'solo',bump:'bump',duel:'cpu',edit:'edit'};let tab='race';
   function pick(g,sub){tab=g;if(sub)cur[g]=sub;const m=MODES[g];
     const T=$('tr-mode'),F=$('fe-mode');                    // leaving a game: drop any online room it was in
-    if(m.p!=='tr'&&(T.value==='online'||T.value==='bumpon')){T.value='solo';T.dispatchEvent(new Event('change'))}
+    if(m.p!=='tr'&&(T.value==='online'||T.value==='bumpon'||T.value==='royaleon')){T.value='solo';T.dispatchEvent(new Event('change'))}
     if(m.p!=='fe'&&F.value==='online'){F.value='cpu';F.dispatchEvent(new Event('change'))}
     $('trwin').hidden=m.p!=='tr';$('fewin').hidden=m.p!=='fe';
     document.querySelectorAll('.vft').forEach(b=>{b.classList.toggle('on',b.dataset.vf===g);b.setAttribute('aria-selected',b.dataset.vf===g)});
@@ -3205,13 +3296,13 @@ const TR_RACE=[
   [...$('fe-pc').querySelectorAll(':scope>p.note')].forEach(c=>mv(c,'vf-opts-fe'));
   const ITEMS={
     play:[['Racing',[['race','solo','Time trial','Beat par to unlock the next of 20 levels'],['race','ai','Race vs AI','10 tracks against CPU racers']]],
-          ['Bumper Cars',[['bump','bump','Bumper cars vs AI','Knock everyone off the arena (W / S / A / D, Space boost)']]],
+          ['Bumper Cars',[['bump','bump','Bumper cars vs AI','Knock everyone off the arena (W / S / A / D, Space boost)'],['bump','royale','Bump Royale','16 cars, power-ups and traps. Last car standing']]],
           ['Pixel Duel',[['duel','cpu','Pixel Duel vs CPU','Swords, spears and guns. Keyboard only (PC)']]]],
-    multi:[['Online rooms',[['race','online','Online race','Make or join a room with a code'],['bump','bumpon','Online bumper cars','Rooms with friends, bots optional'],['duel','online','Online Pixel Duel','1v1 rooms (PC)']]]],
+    multi:[['Online rooms',[['race','online','Online race','Make or join a room with a code'],['bump','bumpon','Online bumper cars','Rooms with friends, bots optional'],['bump','royaleon','Bump Royale online','Up to 16 players, bots fill empty spots'],['duel','online','Online Pixel Duel','1v1 rooms (PC)']]]],
     custom:[['Editors',[['edit','edit','Track editor','Draw a racing track, test drive, share codes'],['bump','bedit','Arena editor','Shape, grip, shrink, posts and walls'],['duel','edit','Pixel Duel map editor','Blocks, platforms, spawns, background']]],
             ['Your maps',[['race','solo','Play your tracks','Pick one of your tracks in Options',1],['bump','bump','Play your arenas','Pick one of your arenas in Options',1],['duel','cpu','Play your duel maps','Pick one of your maps in Options',1]]]]};
   const NAMES={};Object.values(ITEMS).forEach(gs=>gs.forEach(([,l])=>l.forEach(([g,sb,n])=>{if(!NAMES[g+'/'+sb])NAMES[g+'/'+sb]=n})));
-  const isOnline=()=>/online|bumpon/.test(cur[tab]);
+  const isOnline=()=>/online|bumpon|royaleon/.test(cur[tab]);
   let mtab='play',started=false;
   function setOpts(on){$('vf-opts').hidden=!on;$('vfwin').classList.toggle('optson',on);$('vf-optt').textContent='Options · '+(NAMES[tab+'/'+cur[tab]]||'');
     const p=MODES[tab].p;$('vf-opts-tr').hidden=p!=='tr';$('vf-opts-fe').hidden=p!=='fe'}

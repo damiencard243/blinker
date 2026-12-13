@@ -29,7 +29,7 @@
 - [x] Pixel Duel: map editor (blocks, platforms, spawns, background + colors, save 20, share codes, play vs CPU / online) and Endless mode on any map (auto-scroll, generated ground, fall behind = out)
 - [x] Bumper cars: parked cars now get knocked back (less than moving ones); Arena editor (shape, size, grip, shrink on/off + start/time/smallest, colors, stars, posts + walls, save 20, share codes, vs AI + online)
 - [x] **Vapor Frenzy full-screen tab** (done Dec 13): its own taskbar tab, whole screen, all controls moved into in-game menus, with a separate **Multiplayer** tab (online rooms for every mode) and **Custom** tab (editors + custom maps for every mode)
-- [ ] **Bump Royale** (after the full-screen tab, 4:10 PM Dec 13): 16-player bumper cars vs AI or online, no shrinking arena, power-ups that spawn, random small obstacles that slow / block / freeze you for a few seconds
+- [x] **Bump Royale** (done Dec 13): 16-player bumper cars vs AI or online, no shrinking arena, power-ups that spawn, random small obstacles that slow / block / freeze you for a few seconds
 - [ ] **Server map saving** (4:10 PM Dec 13): custom tracks / arenas / duel maps saved to Supabase per account (sync across devices); owner-only "official maps" you can add to any game's built-in list for everyone
 - [ ] **Community maps** (4:10 PM Dec 13, with server saving): anyone logged in can upload a map; it waits in a review queue until the owner approves it; then everyone can browse, play, see play counts and like/dislike; authors see pending/approved/rejected
 - [ ] **New Vapor Frenzy modes** (after the 4:10 jobs), each with vs AI/CPU, online multiplayer and its own custom editor:
