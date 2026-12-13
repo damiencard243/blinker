@@ -56,6 +56,22 @@
   - Same as the other games: bots, online rooms, custom map editor (incl. advanced options), community maps + official maps, account sync (stats saved to Discord/website accounts), chatroom integration (in-game chat), owner/mod moderation in rooms
   - [x] Loadout update (Dec 13): class / loadout / mode start screen, 2-3 guns + 3 tools per class, specials on Q, 3 unlockable classes (50 kills, 10 wins, 100 blinkers on Rip), 8 gun skins, detailed pixel guns
   - [ ] Idea: more skins, special for bots' cars, ranked mode
+- [ ] **shooter.exe round 3** (requested Dec 13, 5:49 PM)
+  - [ ] Big team modes: 50v50 and 100v100 (bigger maps, bots fill; lighter drawing/network for that many players)
+  - [ ] Fill bots for online: when a match can't fill, add bots that look like real players named "unknown" (same name shown for players who aren't logged in)
+  - [ ] Sword class: fast melee, Q = dash that's faster than other dashes
+  - [ ] Hammer class: melee, more health than other classes, Q = shockwave
+  - [ ] Class info screen when you select a class: health, shield, speed, and each gun's damage / fire rate / range / mag / reload
+  - [ ] Rebalance the classes (not Owner Aimbot or the melee classes) so each one plays more differently and is fun
+  - [ ] Juggernaut mode: one giant Juggernaut with a huge health bar across the top of the screen; everyone else gets Vapor Blasters and 5 lives. 100,000 HP is far too much (the team would need thousands of hits), so scale it with the number of hunters (about 1,500 HP per hunter, e.g. 15,000 vs 10)
+  - [ ] Better pixel art for characters + selectable character skins for each class
+  - [ ] Random online matchmaking (Quick match) for every Vapor Frenzy mode, not just room codes
+- [ ] **Lava Rise: Endless round 2**
+  - [ ] Double jump
+  - [ ] No cooldown on the vape (Q smoke)
+  - [ ] Jump pads on the platforms
+  - [ ] Rare boss enemies with a lot more health
+- [x] Done already (Dec 13, 5:28 PM list): Pixel Duel punch when your sword is gone + Q vape smoke that slows enemies (shows you hitting the vape, moving or not); King of the Hill moving hill + easier knock-outs; Lava Rise Endless (gun vs endless sword enemies, healing, shield and other power-ups)
 - [ ] **Blinker Showdown** (idea only): party mini-game, everyone holds a button for exactly 10.0 s without seeing the timer; closest wins
 - [ ] **Webcam rip detector**: a camera pop-up that spots when you take a hit and logs it (start/stop timing, then count it like a normal rip). All processing stays in the browser; video is never uploaded. Plan: MediaPipe face + hand tracking (device near lips = rip timer runs) + a vapor-cloud check, or a Teachable Machine model trained on your own clips. Ask before saving anything.
 - [ ] More games
