@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>dclol's blinker counter</title>
-<meta name="claude:search" content="A blinker and puff counter styled like an old Windows 95 desktop over a vaporwave sunset. Hold the pixel-art cart, disposable or dab rig to rip it, or set an auto-rip timer, watch it heat up, and get bigger pixel smoke the longer you go. Taskbar pages for rips, stats and a rip log, a shelf of finished carts, a Geek Bar puff counter, a Puffco-style dab rig page (Peak Pro and Core) with heat profiles, a session timer, boost and colourway skins, a chiptune music player, a screensaver and settings, plus a dancing stick figure in the corner.">
+<meta name="claude:search" content="A blinker and puff counter styled like an old Windows 95 desktop over a vaporwave sunset. Hold the pixel-art cart, disposable or dab rig to rip it, or set an auto-rip timer, watch it heat up, and get bigger pixel smoke the longer you go. Taskbar pages for rips, stats and a rip log, a shelf of finished carts, a Geek Bar puff counter, a Concepts page (stat backup, Bluetooth pairing, chatroom, leaderboard, stream hub, accounts), a Puffco-style dab rig page (Peak Pro and Core) with heat profiles, a session timer, boost and colourway skins, a chiptune music player, a screensaver and settings, plus a pixel-art dancing guy in the corner.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=VT323&family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
@@ -439,6 +439,46 @@ th{position:sticky;top:0;background:var(--g);border-bottom:2px solid #808080;fon
  </div>
 </section>
 
+<!-- ================= CONCEPTS ================= -->
+<style>
+.cmenu{display:grid;gap:4px;padding:8px}
+.cmenu button{display:flex;align-items:center;gap:10px;justify-content:flex-start;text-align:left;min-height:52px}
+.cmenu button small{display:block;color:#444;font-size:11px}
+.cmenu button.on small{color:#000}
+.ctag{display:inline-block;padding:1px 6px;font-size:11px;color:#fff;background:#808080;margin-left:6px;vertical-align:middle}
+.ctag.live{background:#0a7a2a}.ctag.part{background:#b85a00}
+.cdetail{padding:12px;display:grid;gap:12px}
+.cdetail h2{margin:0;font:16px "Press Start 2P",monospace;color:var(--navy);line-height:1.4}
+.cdetail h3{margin:4px 0 0;font-size:14px}
+.cdetail ul{margin:4px 0 0;padding-left:20px}
+.cdetail li{margin:3px 0}
+.demo{background:#fff;padding:10px;display:grid;gap:8px}
+.demo .note{font-size:12px;color:#555}
+.demo textarea{width:100%;min-height:90px;font:12px/1.4 Consolas,monospace;padding:6px;border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo);resize:vertical}
+.demo input[type=text]{min-height:36px;padding:4px 6px;border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo);flex:1 1 140px}
+.chatlog{height:180px;overflow:auto;background:#fff;border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo);padding:6px;font:14px/1.45 Tahoma,sans-serif}
+.chatlog p{margin:0 0 3px}
+.chatlog b{color:var(--navy)}
+.chatlog .me b{color:#b0127a}
+.lb td:first-child{width:36px;font-weight:700}
+.lb tr.you{background:#ffe8f6}
+.twitch{aspect-ratio:16/9;width:100%;background:#0e0e10;display:grid;place-items:center;color:#9ef6ff;font:12px "Press Start 2P",monospace;text-align:center;padding:10px}
+.twitch iframe{width:100%;height:100%;border:0}
+.plan{background:#fffbe6;border:1px solid #c8b560;padding:8px 10px;font-size:13px}
+</style>
+<section class="page" id="p-concepts">
+ <div class="duo" style="grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr)">
+  <div class="win" id="cmenuwin">
+    <div class="bar"><span>Concepts.exe</span><i>_</i><button class="tb maxw" aria-label="Maximize window" title="Maximize">□</button><i>×</i></div>
+    <nav class="cmenu" id="cmenu" aria-label="Concepts"></nav>
+  </div>
+  <div class="win" id="cdetailwin">
+    <div class="bar"><span id="ctitle">Concept</span><i>_</i><button class="tb maxw" aria-label="Maximize window" title="Maximize">□</button><i>×</i></div>
+    <div class="cdetail" id="cdetail"></div>
+  </div>
+ </div>
+</section>
+
 <!-- ================= SETTINGS ================= -->
 <style>
 .cp{padding:12px;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
@@ -506,10 +546,10 @@ select{min-height:36px;background:#fff;border:2px solid;border-color:var(--lo) v
 #ss.on{display:block}
 #off{position:fixed;inset:0;z-index:90;background:#000;color:#ff8a00;display:none;place-items:center;text-align:center;font:clamp(28px,6vw,52px)/1.2 VT323,monospace;padding:20px;cursor:pointer}
 #off.on{display:grid}
-.dancer{position:fixed;right:10px;bottom:46px;z-index:35;width:58px;height:86px;background:none;border:0;box-shadow:none;padding:0;min-height:0;filter:drop-shadow(2px 2px 0 #3b0a6b) drop-shadow(0 0 6px #ff6ad5)}
+.dancer{position:fixed;right:10px;bottom:46px;z-index:35;width:32px;height:48px;background:none;border:0;box-shadow:none;padding:0;min-height:0;filter:drop-shadow(2px 2px 0 #3b0a6b) drop-shadow(0 0 6px #ff6ad5)}
 .dancer:active{background:none}
 .dancer[hidden]{display:none}
-.dancer svg{width:100%;height:100%;animation:bob .4s steps(2) infinite;overflow:visible}
+.dancer svg{width:100%;height:100%;animation:bob .4s steps(2) infinite;overflow:visible;shape-rendering:crispEdges}
 .dancer g{visibility:hidden;animation:fr var(--sp,.8s) infinite}
 .dancer g:nth-of-type(1){animation-delay:calc(var(--sp,.8s) * -1)}
 .dancer g:nth-of-type(2){animation-delay:calc(var(--sp,.8s) * -.75)}
@@ -517,22 +557,17 @@ select{min-height:36px;background:#fff;border:2px solid;border-color:var(--lo) v
 .dancer g:nth-of-type(4){animation-delay:calc(var(--sp,.8s) * -.25)}
 @keyframes fr{0%{visibility:visible}25%{visibility:hidden}}
 @keyframes bob{50%{transform:translateY(-3px)}}
-.dancer .note{position:absolute;right:46px;top:0;color:#9ef6ff;font:700 16px Tahoma,sans-serif;animation:note 1.6s steps(8) infinite;text-shadow:1px 1px 0 #000}
+.dancer .note{position:absolute;right:30px;top:-6px;color:#9ef6ff;font:12px "Press Start 2P",monospace;animation:note 1.6s steps(8) infinite;text-shadow:1px 1px 0 #000}
 @keyframes note{0%{transform:translate(0,10px);opacity:0}30%{opacity:1}100%{transform:translate(-14px,-24px);opacity:0}}
 .dancer.fast{--sp:.36s}
-@media(max-width:600px){.dancer{width:38px;height:56px;right:4px}}
+@media(max-width:600px){.dancer{width:24px;height:36px;right:4px}}
 </style>
 <div id="fx" aria-hidden="true"></div>
 <canvas id="haze" aria-hidden="true"></canvas>
 
-<button class="dancer" id="dancer" aria-label="Dancing stick figure — click to make him dance faster" title="click me">
+<button class="dancer" id="dancer" aria-label="Dancing pixel guy. Click to make him dance faster" title="click me">
   <span class="note" aria-hidden="true">♪</span>
-  <svg viewBox="0 0 40 62" aria-hidden="true" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-    <g><circle cx="20" cy="8" r="5"/><path d="M20 13V35M20 18L9 6M20 18L31 6M20 35L12 56M20 35L28 56"/></g>
-    <g><circle cx="18" cy="9" r="5"/><path d="M19 14L20 35M20 19L7 23M20 19L30 9M20 35L13 56M20 35L30 47L33 54"/></g>
-    <g><circle cx="20" cy="10" r="5"/><path d="M20 15V36M20 20L8 28M20 20L32 28M20 36L11 46L13 57M20 36L29 46L27 57"/></g>
-    <g><circle cx="22" cy="9" r="5"/><path d="M21 14L20 35M20 19L33 23M20 19L10 9M20 35L27 56M20 35L10 47L7 54"/></g>
-  </svg>
+  <svg id="dsvg" viewBox="0 0 8 12" aria-hidden="true"></svg>
 </button>
 
 <div class="win smenu" id="smenu" hidden role="menu">
@@ -978,6 +1013,123 @@ $('autorip').addEventListener('click',()=>{
   start('cart');if(R){R.auto=s;$('autorip').textContent='■ Stop auto rip';DEV.cart.state.textContent=`Auto rip: ${s}s…`}
 });
 
+
+/* ---------- pixel dancer ---------- */
+{
+  const F=[
+    ['...##...','...##...','#..##..#','.#.##.#.','..####..','...##...','...##...','...##...','..#..#..','..#..#..','.#....#.','.#....#.'],
+    ['...##...','...##...','.......#','#####.#.','...###..','...##...','...##...','...##...','..#..#..','.#....##','.#......','##......'],
+    ['........','...##...','...##...','..####..','.#.##.#.','#..##..#','...##...','..#..#..','.#....#.','.#....#.','.#....#.','##....##'],
+    ['...##...','...##...','#.......','.#.#####','..###...','...##...','...##...','...##...','..#..#..','##....#.','......#.','......##']
+  ];
+  $('dsvg').innerHTML=F.map((rows,k)=>'<g>'+rows.map((r,y)=>[...r].map((c,x)=>c==='#'?`<rect x="${x}" y="${y}" width="1" height="1" fill="${y<2?'#ffe6f7':'#ffffff'}"/>`:'').join('')).join('')+'</g>').join('');
+}
+
+/* ---------- concepts ---------- */
+const CONCEPTS=[
+ {id:'saver',name:'Stat Saver',sub:'Back up and restore your stats',tag:['live','Works now'],
+  demo:()=>`<div class="demo"><b>Export</b><div class="row"><button id="cx-make">Make backup code</button><button id="cx-copy">Copy</button><button id="cx-dl">Download .json</button></div>
+    <textarea id="cx-out" readonly aria-label="Backup code" placeholder="Your backup code shows up here"></textarea>
+    <b>Import</b><textarea id="cx-in" aria-label="Paste a backup code" placeholder="Paste a backup code here"></textarea>
+    <div class="row"><button id="cx-load">Restore from code</button></div><div class="note" id="cx-msg">Restoring replaces everything on this device. Make a backup first.</div></div>`,
+  how:['Your stats live in this browser\'s localStorage as one JSON object.','Export turns that object into text with JSON.stringify(). Import reads it back with JSON.parse(), checks it looks right, and saves it.','Next level: real sync. Log in, and the site saves your stats to a cloud database so your phone and PC match.'],
+  learn:['JSON and localStorage (you already have these in the HTML guide)','try/catch and validating input you didn\'t write','Blob + download links','Later: a database and accounts (WGU Data Management courses)']},
+ {id:'puffco',name:'Puffco Link',sub:'Pair and control a Peak over Bluetooth',tag:['part','Pairing works'],
+  demo:()=>`<div class="demo"><div class="row"><button id="bt-scan">Scan for devices</button><button id="bt-off" disabled>Disconnect</button></div>
+    <div id="bt-msg">Not connected.</div><div class="note">Uses Web Bluetooth, which works in Chrome or Edge on Windows, Mac, ChromeOS and Android (not iPhone). Pairing connects only; sending commands needs Puffco's protocol, which isn't public.</div></div>`,
+  how:['The browser asks you to pick a nearby Bluetooth device (navigator.bluetooth.requestDevice).','The site connects to it (device.gatt.connect()), then finds its services and characteristics: think of them as folders and files on the device.','Reading a characteristic gets data (temperature, battery). Writing bytes to one sends a command (change profile, start heating).','Puffco doesn\'t publish that byte protocol, so you would have to study it carefully and safely. It\'s a heater, so any control code should include hard limits and an emergency stop.'],
+  learn:['Bluetooth Low Energy basics: GATT, services, characteristics, UUIDs','async/await and Promises','Reading and writing bytes with ArrayBuffer and DataView','Exploring devices with chrome://bluetooth-internals']},
+ {id:'chat',name:'Chatroom',sub:'Talk with everyone on the site live',tag:['','Concept'],
+  demo:()=>`<div class="demo"><div class="chatlog" id="ch-log" aria-live="polite"></div>
+    <div class="row"><input type="text" id="ch-in" maxlength="200" placeholder="Say something…" aria-label="Chat message"><button id="ch-send">Send</button></div>
+    <div class="note">Sample chat: only you see this. Messages stay on this page until you reload.</div></div>`,
+  how:['GitHub Pages only serves files, so a chat needs a server that stays connected to everyone.','When you send a message it goes to the server over a WebSocket, and the server instantly pushes it to every other open browser.','Easiest route: a hosted realtime database (Firebase or Supabase). Hands-on route: your own Node.js server with Socket.IO.','Must-haves: accounts, a word filter and mute/ban tools, rate limits, and showing messages as text (never as HTML) so nobody can inject code.'],
+  learn:['WebSockets and Node.js','Accounts and login (OAuth with Google or Discord)','Security basics: XSS and input escaping (WGU Fundamentals of Information Security)','Moderation design']},
+ {id:'board',name:'Leaderboard',sub:'Rank everyone\'s blinkers and dabs',tag:['','Concept'],
+  demo:()=>`<div class="demo"><div class="tools" style="padding:0"><button class="lbm on" data-k="b">Blinkers</button><button class="lbm" data-k="r">Longest rip</button><button class="lbm" data-k="d">Dabs</button></div>
+    <div id="lb-box"></div><div class="note">Everyone except "You" is sample data.</div></div>`,
+  how:['Each player\'s totals get saved to a shared database with their account.','The site asks the server for the top 10 (in SQL: SELECT name, blinkers FROM players ORDER BY blinkers DESC LIMIT 10).','Anyone can edit numbers in their own browser, so a real leaderboard checks scores on the server, for example rejecting a 900-second rip.','Make showing up on it opt-in, with a display name instead of a real name.'],
+  learn:['SQL: SELECT, ORDER BY, LIMIT (WGU Data Management)','REST APIs and fetch()','Server-side validation and anti-cheat','Privacy settings']},
+ {id:'stream',name:'Stream Hub',sub:'Your stream, chat and live rip counter',tag:['part','Player works'],
+  demo:()=>`<div class="demo"><div class="row"><input type="text" id="tw-in" maxlength="25" placeholder="Twitch channel name" aria-label="Twitch channel name"><button id="tw-go">Load stream</button></div>
+    <div class="twitch" id="tw-box">Enter a channel to load its player</div>
+    <div class="note">Twitch's player only loads on a real website, like your GitHub Pages link, not inside a preview.</div></div>`,
+  how:['Twitch lets any site embed a channel\'s player and chat with an iframe (it must name your site in the "parent" setting).','OBS can show a web page on your stream as a "browser source", so a special overlay version of this site could show your blinker count live.','A chat bot (Twitch\'s API, or the tmi.js library) could answer commands like !blinkers or !lastrip.','Live alerts for follows and subs use Twitch EventSub.'],
+  learn:['iframes and embeds','The Twitch API and OAuth','WebSockets (again: they power chat bots too)','OBS browser sources and transparent overlays']},
+ {id:'accounts',name:'Accounts',sub:'The login every online feature needs',tag:['','Concept'],
+  demo:()=>`<div class="demo"><div class="row"><input type="text" id="ac-name" maxlength="20" placeholder="Pick a display name" aria-label="Display name"><button id="ac-save">Save name</button></div><div id="ac-msg" class="note">Sample only: saves the name in this browser so the chat and leaderboard demos use it.</div></div>`,
+  how:['Chat, leaderboards and cloud saves all need to know who you are, so accounts come first.','Don\'t store passwords yourself. Use "Log in with Google or Discord" through Firebase Auth or Supabase Auth.','Each account gets an ID, and your stats, messages and scores are saved under it.'],
+  learn:['OAuth and sessions','Firebase Auth or Supabase Auth','Database rules: who can read or write what','This is the best first online feature to build']}
+];
+let curConcept=CONCEPTS[0].id;
+const sampleChat=[['neonrabbit','who else is ripping rn'],['vapor_kid','just hit a 15s MEGA CLOUD lol'],['mallsoft_mike','dclol plaza goes hard'],['pixelpuff','glacier skin is clean']];
+let chatLog=sampleChat.slice();
+function cName(){try{return localStorage.getItem('blinker-name')||'dclol'}catch(e){return 'dclol'}}
+function renderConcepts(){
+  $('cmenu').innerHTML=CONCEPTS.map(c=>`<button data-c="${c.id}" class="${c.id===curConcept?'on':''}"><span><b>${c.name}</b><span class="ctag ${c.tag[0]}">${c.tag[1]}</span><small>${c.sub}</small></span></button>`).join('');
+  const c=CONCEPTS.find(x=>x.id===curConcept);
+  $('ctitle').textContent=c.name+'.txt';
+  $('cdetail').innerHTML=`<h2>${c.name}</h2><p style="margin:0">${c.sub}.</p>${c.demo()}
+    <div><h3>How it would work</h3><ul>${c.how.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+    <div><h3>What to learn to build it yourself</h3><ul>${c.learn.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+    <div class="plan"><b>Plan:</b> build it with Claude first, then rebuild it yourself from the list above and compare the two.</div>`;
+  wireConcept(c.id);
+}
+function wireConcept(id){
+  if(id==='saver'){
+    const make=()=>{$('cx-out').value=JSON.stringify(S);$('cx-msg').textContent='Backup made. Copy it or download it, and keep it somewhere safe.'};
+    $('cx-make').onclick=make;
+    $('cx-copy').onclick=()=>{if(!$('cx-out').value)make();navigator.clipboard.writeText($('cx-out').value).then(()=>$('cx-msg').textContent='Copied!',()=>{$('cx-out').select();$('cx-msg').textContent='Copy was blocked. The code is selected: press Ctrl+C.'})};
+    $('cx-dl').onclick=()=>{if(!$('cx-out').value)make();try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('cx-out').value],{type:'application/json'}));a.download='blinker-backup-'+day()+'.json';document.body.appendChild(a);a.click();a.remove()}catch(e){$('cx-msg').textContent='Download was blocked here. Use Copy instead.'}};
+    $('cx-load').onclick=()=>{
+      let d;try{d=JSON.parse($('cx-in').value.trim())}catch(e){$('cx-msg').textContent='That doesn\'t look like a backup code.';sad();return}
+      if(!d||typeof d!=='object'||!('total' in d)||!('log' in d)){$('cx-msg').textContent='That code is missing the blinker data.';sad();return}
+      if($('cx-load').dataset.sure!=='1'){$('cx-load').dataset.sure='1';$('cx-load').textContent='Click again to replace your stats';return}
+      const fresh=JSON.parse(JSON.stringify(DEF));S=Object.assign(fresh,d);S.g=Object.assign({},DEF.g,d.g||{});S.pf=Object.assign({},DEF.pf,d.pf||{});if(!S.pf.profs)S.pf.profs=PROFS();
+      if(!S.cur)S.cur={start:day(),hits:0,blinks:0};if(!S.g.cur)S.g.cur={start:day(),puffs:0};
+      save();render();$('cx-load').dataset.sure='';$('cx-load').textContent='Restore from code';$('cx-msg').textContent='Restored! Your stats are back.';jingle()};
+  }
+  if(id==='puffco'){
+    let dev=null;const msg=t=>$('bt-msg').textContent=t;
+    $('bt-scan').onclick=async()=>{
+      if(!navigator.bluetooth){msg('This browser doesn\'t support Web Bluetooth. Try Chrome or Edge on a computer or Android.');return}
+      try{dev=await navigator.bluetooth.requestDevice({acceptAllDevices:true});msg('Connecting to '+(dev.name||'device')+'…');
+        await dev.gatt.connect();msg('Connected to '+(dev.name||'your device')+'. Control commands are the next thing to build.');$('bt-off').disabled=false;
+        dev.addEventListener('gattserverdisconnected',()=>{msg('Disconnected.');$('bt-off').disabled=true})}
+      catch(e){msg(e.name==='NotFoundError'?'No device picked.':'Couldn\'t connect: '+e.message)}};
+    $('bt-off').onclick=()=>{try{dev&&dev.gatt.disconnect()}catch(e){}};
+  }
+  if(id==='chat'){
+    const draw=()=>{const L=$('ch-log');L.innerHTML='';chatLog.forEach(([n,t,me])=>{const p=document.createElement('p');if(me)p.className='me';const b=document.createElement('b');b.textContent=n+': ';p.append(b,document.createTextNode(t));L.append(p)});L.scrollTop=L.scrollHeight};
+    const bots=['W','lmaooo','ultra haze or nothing','what skin u using','gg','that cart still going?'];
+    const send=()=>{const t=$('ch-in').value.trim();if(!t)return;chatLog.push([cName(),t,1]);$('ch-in').value='';draw();beep(660,0,.04);
+      setTimeout(()=>{chatLog.push([sampleChat[Math.floor(Math.random()*4)][0],bots[Math.floor(Math.random()*bots.length)]]);draw()},900)};
+    $('ch-send').onclick=send;$('ch-in').onkeydown=e=>{if(e.key==='Enter')send()};draw();
+  }
+  if(id==='board'){
+    const show=k=>{
+      const rows=[['neonrabbit',214,31.2,88],['vapor_kid',187,24.8,140],['mallsoft_mike',120,19.5,42],['pixelpuff',96,22.1,201],['glacier_gang',61,15.0,75]].map(r=>({n:r[0],b:r[1],r:r[2],d:r[3]}));
+      rows.push({n:cName()+' (You)',b:S.total,r:S.best,d:S.pf.dabs,you:1});
+      rows.sort((a,b)=>b[k]-a[k]);
+      $('lb-box').innerHTML=`<table class="lb"><thead><tr><th>#</th><th>Player</th><th>${{b:'Blinkers',r:'Longest rip',d:'Dabs'}[k]}</th></tr></thead><tbody>${rows.map((x,i)=>`<tr class="${x.you?'you':''}"><td>${i+1}</td><td>${esc(x.n)}</td><td>${k==='r'?x[k].toFixed(1)+'s':x[k]}</td></tr>`).join('')}</tbody></table>`};
+    document.querySelectorAll('.lbm').forEach(b=>b.onclick=()=>{document.querySelectorAll('.lbm').forEach(x=>x.classList.toggle('on',x===b));show(b.dataset.k)});show('b');
+  }
+  if(id==='stream'){
+    let saved='';try{saved=localStorage.getItem('blinker-twitch')||''}catch(e){}
+    $('tw-in').value=saved;
+    const load=()=>{const c=$('tw-in').value.trim().toLowerCase();if(!/^[a-z0-9_]{3,25}$/.test(c)){$('tw-box').textContent='Channel names are 3–25 letters, numbers or _';return}
+      try{localStorage.setItem('blinker-twitch',c)}catch(e){}
+      $('tw-box').innerHTML='';const f=document.createElement('iframe');f.src=`https://player.twitch.tv/?channel=${c}&parent=${location.hostname}&muted=true`;f.allowFullscreen=true;f.title='Twitch player';$('tw-box').append(f)};
+    $('tw-go').onclick=load;if(saved)load();
+  }
+  if(id==='accounts'){
+    $('ac-name').value=cName();
+    $('ac-save').onclick=()=>{const n=$('ac-name').value.trim().slice(0,20);if(!n)return;try{localStorage.setItem('blinker-name',n)}catch(e){}$('ac-msg').textContent=`Saved. You'll show up as "${n}" in the demos.`;beep(660,0,.05)};
+  }
+}
+$('cmenu').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;curConcept=b.dataset.c;renderConcepts();beep(500,0,.04)});
+renderConcepts();
+
 /* ---------- events: devices ---------- */
 for(const k of ['cart','geek','puff']){const D=DEV[k];
   for(const el of [D.box,D.hold]){
@@ -1050,6 +1202,7 @@ $('dlgok').addEventListener('click',()=>showDlg(false));$('dlgx').addEventListen
 
 /* ---------- pages, taskbar, start menu ---------- */
 const IC={
+  concepts:'<rect x="5" y="1" width="6" height="1" fill="#000"/><rect x="4" y="2" width="8" height="7" fill="#ffe259"/><rect x="3" y="3" width="1" height="5" fill="#ffe259"/><rect x="12" y="3" width="1" height="5" fill="#ffe259"/><rect x="5" y="9" width="6" height="2" fill="#ffb000"/><rect x="6" y="11" width="4" height="3" fill="#808080"/><rect x="6" y="4" width="2" height="2" fill="#fff"/>',
   puffco:'<rect x="5" y="0" width="4" height="3" fill="#2a2a2e"/><rect x="3" y="3" width="10" height="6" fill="#9fd6f0"/><rect x="2" y="9" width="12" height="7" fill="#2c2c31"/><rect x="2" y="13" width="12" height="1" fill="#2f7bff"/>',
   rip:'<rect x="6" y="0" width="4" height="3" fill="#333"/><rect x="5" y="3" width="6" height="7" fill="#ffb000"/><rect x="4" y="10" width="8" height="6" fill="#3a2a5e"/>',
   stats:'<rect x="1" y="9" width="3" height="6" fill="#000080"/><rect x="6" y="4" width="3" height="11" fill="#ff2fa0"/><rect x="11" y="7" width="3" height="8" fill="#000080"/><rect x="0" y="15" width="16" height="1" fill="#000"/>',
@@ -1062,7 +1215,7 @@ const IC={
   off:'<rect x="3" y="3" width="10" height="10" fill="#c00"/><rect x="7" y="1" width="2" height="7" fill="#fff"/>'
 };
 const ic=k=>`<svg class="ic" viewBox="0 0 16 16" aria-hidden="true">${IC[k]}</svg>`;
-const PAGES=[['rip','Rip'],['stats','Stats'],['shelf','Shelf'],['geek','Geek Bar'],['puffco','Puffco'],['extras','Extras'],['config','Settings']];
+const PAGES=[['rip','Rip'],['stats','Stats'],['shelf','Shelf'],['geek','Geek Bar'],['puffco','Puffco'],['extras','Extras'],['concepts','Concepts'],['config','Settings']];
 $('tabs').innerHTML=PAGES.map(([k,n])=>`<button data-go="${k}" aria-label="${n}">${ic(k)}<span>${n}</span></button>`).join('');
 $('snav').innerHTML=PAGES.map(([k,n])=>`<button role="menuitem" data-go="${k}">${ic(k)}${n}</button>`).join('')+
   `<hr><button role="menuitem" id="smmusic" class="mtoggle">${ic('extras')}<span>Music: On</span></button><button role="menuitem" id="smss">${ic('ss')}Screensaver</button><button role="menuitem" class="fsbtn">${ic('fs')}Fullscreen</button><hr><button role="menuitem" id="smoff">${ic('off')}Shut Down…</button>`;
