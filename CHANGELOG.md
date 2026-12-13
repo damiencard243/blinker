@@ -20,7 +20,8 @@ Live: https://damiencard243.github.io/blinker/ · Repo: damiencard243/blinker ·
 - 0-11 bots (easy/normal/hard) that path around walls, aim and use the zone; online rooms up to 12 (host fills with bots, picks the map/mode/rules; everyone decides hits on themselves); room chat + moderation work here too.
 - Map editor: walls, spawns, cars, zone, 4 sizes, colors, remix a generated map, advanced options, save 20, share codes, community upload + official maps.
 - **V hits your cart: +30 HP** (6 s cooldown, shown in the HUD; bots use it when hurt). Cart power-ups give +40 HP.
-- **Owner Aimbot** class (key 7), only for the site owner's account: Spray N' Pray stats, but every bullet homes straight into the nearest enemy. Other players' games only accept it from the owner's account.
+- Characters are now little top-down pixel men (hair, shirt in your color, arms holding your gun, walking legs); the owner wears a gold crown.
+- **Owner Aimbot** class (key 7), only for the site owner's account: Spray N' Pray stats, but every bullet homes straight into the nearest enemy. Hitting your cart (V) or grabbing a cart as Owner Aimbot: +100 HP and a +100 shield (cyan ring, soaks damage first). Other players' games only accept it from the owner's account.
 - **Online shooter.exe leaderboard**: your kills in each match post automatically when you're logged in (best match per player, top 10) under Leaderboards and on the shooter.exe tab, plus the High Scores window (sx.sql).
 - Your kills / deaths / wins / best streak and class choice save to your account. Own soundtrack: Trigger Happy FM.
 
