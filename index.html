@@ -632,6 +632,7 @@ th{position:sticky;top:0;background:var(--g);border-bottom:2px solid #808080;fon
 #vf-stage{flex:1;min-height:0;position:relative;overflow:auto;display:flex;flex-direction:column;justify-content:safe center;transition:padding .2s}
 #vf-stage .note,#vf-stage label.f{color:#e8e0ff}
 #p-vf #tr{width:min(100%,calc(100vh - 270px));max-width:none;margin:6px auto}
+#gd{display:block;width:100%;image-rendering:pixelated;background:#000;touch-action:none}#p-vf #gd{width:min(100%,calc((100vh - 200px)*4/3));margin:6px auto}
 #p-vf #fe{width:min(100%,calc((100vh - 120px)*16/9));max-width:none;margin:6px auto}
 #p-vf .rc-ctl{max-width:520px;margin:0 auto 6px}
 #vf-opts{position:absolute;right:0;top:48px;bottom:0;width:min(380px,94vw);z-index:4;display:flex;flex-direction:column;background:var(--face,#c0c0c0);border:2px solid;border-color:var(--hi) var(--lo) var(--lo) var(--hi);box-shadow:-6px 0 24px rgba(0,0,0,.5)}
@@ -733,6 +734,23 @@ th{position:sticky;top:0;background:var(--g);border-bottom:2px solid #808080;fon
     <p class="note" style="margin:0 8px 8px;font-size:12px"><span id="tr-help">Hold A / D, the arrow keys, or the left / right side of the track. Space (or BRK) brakes. You speed up on your own and slow down in corners.</span> <span id="tr-times">Last <b id="tr-last">—</b> · Best <b id="tr-best">—</b> · Par <b id="tr-par">—</b></span><br><span id="tr-info">Beat par to unlock the next level.</span></p>
     <div id="tr-lb" class="trp" hidden></div>
   </div>
+    <div id="gdwin" hidden>
+      <div id="gd-opts-src">
+      <select id="gd-mode" hidden><option value="tron">tron</option><option value="tronon">tronon</option><option value="tronedit">tronedit</option><option value="snake">snake</option><option value="snakeon">snakeon</option><option value="snakeedit">snakeedit</option></select>
+      <div class="row" id="gd-setrow"><select id="gd-map" aria-label="Map"></select><select id="gd-bots" aria-label="Bots"></select><select id="gd-cpu" aria-label="Bot skill"><option value="easy">Easy bots</option><option value="normal" selected>Normal bots</option><option value="hard">Hard bots</option></select></div>
+      <div id="gd-net" class="trp" hidden></div>
+      <div id="gd-ed" class="trp" hidden>
+        <div class="row"><button data-gdt="wall" class="on">Draw walls</button><button data-gdt="erase">Erase</button><label>Brush <select id="gde-brush"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option></select></label><button id="gde-clear">Clear</button></div>
+        <div class="row"><label>Floor <input type="color" id="gde-bg"></label><label>Walls <input type="color" id="gde-wall"></label></div>
+        <div class="row"><input type="text" id="gde-name" maxlength="24" aria-label="Map name"><button id="gde-save">Save</button><button id="gde-play">Play vs AI</button></div>
+        <div class="row"><select id="gde-list" aria-label="Your maps"></select><button id="gde-load">Edit</button><button id="gde-del">Delete</button><button id="gde-share">Share code</button></div>
+        <div class="row"><textarea id="gde-code" rows="2" placeholder="Paste a map code here" aria-label="Map code"></textarea><button id="gde-import">Load code</button></div>
+        <p class="note" id="gde-msg"></p>
+      </div>
+      </div>
+      <canvas id="gd" width="320" height="240" aria-label="Vapor Tron and Snake Royale"></canvas>
+      <div class="rc-ctl" id="gd-ctl"><button data-gdd="2" aria-label="Left">◀</button><button data-gdd="3" aria-label="Up">▲</button><button id="gd-go">Start</button><button data-gdd="1" aria-label="Down">▼</button><button data-gdd="0" aria-label="Right">▶</button></div>
+    </div>
     <div id="fewin" hidden>
     <div id="fe-pc">
       <div class="row" style="padding:8px;flex-wrap:wrap"><select id="fe-mode" aria-label="Mode" hidden><option value="cpu">vs CPU</option><option value="online">Online</option><option value="edit">Map editor</option></select><select id="fe-map" aria-label="Map"></select><select id="fe-wpn" aria-label="Weapon"><option value="sword">Sword</option><option value="spear">Spear</option><option value="gun">Gun (gun match)</option></select><select id="fe-cpu" aria-label="CPU difficulty"><option value="0">Easy CPU</option><option value="1" selected>Normal CPU</option><option value="2">Hard CPU</option></select><label class="f" id="fe-endlbl" style="margin:0;display:flex;align-items:center;gap:4px" title="Auto-scrolling, endless ground. Fall behind the left edge and you're out."><input type="checkbox" id="fe-endless"> Endless</label><button id="fe-go">Start</button></div>
@@ -752,7 +770,7 @@ th{position:sticky;top:0;background:var(--g);border-bottom:2px solid #808080;fon
     <div id="fe-nopc" hidden><p class="note" style="padding:12px">Pixel Duel needs a keyboard. Play it on a PC.</p></div>
   </div>
   </div>
-    <div id="vf-opts" hidden><div class="bar"><span id="vf-optt">Options</span><button class="tb" id="vf-optx" aria-label="Close options">×</button></div><div id="vf-optsb"><div id="vf-opts-tr"></div><div id="vf-opts-fe"></div></div></div>
+    <div id="vf-opts" hidden><div class="bar"><span id="vf-optt">Options</span><button class="tb" id="vf-optx" aria-label="Close options">×</button></div><div id="vf-optsb"><div id="vf-opts-tr"></div><div id="vf-opts-fe"></div><div id="vf-opts-gd"></div></div></div>
     <div id="vf-menu" role="dialog" aria-label="Vapor Frenzy menu"><div class="vfm-box">
       <h2 class="vfm-t">VAPOR FRENZY</h2>
       <div class="vfm-tabs" role="tablist"><button data-mt="play" class="on">Play</button><button data-mt="multi">Multiplayer</button><button data-mt="custom">Custom</button><button data-mt="community">Community</button><button data-mt="boards">Leaderboards</button></div>
@@ -3511,21 +3529,208 @@ $('tr-ctl').hidden=EDIT;
   }
 }
 
+/* ---------- Vapor Frenzy grid games: Vapor Tron (light-cycles) and Snake Royale. 80 x 60 grid, up to 16 players.
+   Online: the host runs the game and sends every tick; guests only send which way they turn. ---------- */
+{
+  const cv=$('gd'),c=cv.getContext('2d'),GW=80,GH=60,CS=4,NCELL=GW*GH;
+  const COL=['#ff2fa0','#26f0e0','#ffe259','#7cff4f','#ff9a3c','#b98cff','#ffffff','#5aa9e6','#ff5f5f','#3cff9a','#c8a2ff','#ffd0a0','#00b3ff','#e0ff4f','#ff8ad8','#9a9aff'];
+  const GNAME={tron:'Vapor Tron',snake:'Snake Royale'},WINS={tron:3,snake:2};
+  const DIRS=[[1,0],[0,1],[-1,0],[0,-1]];                     // right, down, left, up
+  const MYG=g=>{const o=S.games.grid||(S.games.grid={});return o[g]||(o[g]=[])};
+  const OFFG={tron:[],snake:[]};
+  const rect=(x,y,w,h)=>{const a=[];for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++)a.push(i+j*GW);return a};
+  const BUILT={tron:[{n:'Open Grid',walls:[]},{n:'Pillars',walls:[].concat(rect(18,13,4,4),rect(58,13,4,4),rect(18,43,4,4),rect(58,43,4,4),rect(38,28,4,4))},
+      {n:'Crossroads',walls:[].concat(rect(39,8,2,18),rect(39,34,2,18),rect(10,29,18,2),rect(52,29,18,2))}],
+    snake:[{n:'Open Pit',walls:[]},{n:'Islands',walls:[].concat(rect(15,12,8,6),rect(57,12,8,6),rect(15,42,8,6),rect(57,42,8,6),rect(36,26,8,8))},
+      {n:'Four Rooms',walls:[].concat(rect(39,0,2,24),rect(39,36,2,24),rect(0,29,30,2),rect(50,29,30,2))}]};
+  const PAL={tron:{bg:'#05010f',wall:'#ff2fa0'},snake:{bg:'#0b1a10',wall:'#7cff4f'}};
+  Object.keys(BUILT).forEach(g=>BUILT[g].forEach(m=>Object.assign(m,{gm:g},PAL[g])));
+  const HEX=/^#[0-9a-f]{6}$/i;
+  function okGrid(d){return !!d&&typeof d.n==='string'&&d.n.length>0&&d.n.length<=24&&GNAME[d.gm]&&HEX.test(d.bg)&&HEX.test(d.wall)&&Array.isArray(d.walls)&&d.walls.length<=1500&&d.walls.every(v=>Number.isInteger(v)&&v>=0&&v<NCELL)}
+  const glist=g=>BUILT[g].concat(MYG(g).map(d=>Object.assign({},d,{n:'★ '+d.n})),OFFG[g].map(d=>Object.assign({},d,{n:'✪ '+d.n})));
+  let gm='tron',mode='ai',mapI=0,nbots=5,botFill=true,phase='idle',map=null,P=[],grid=null,pel=new Set(),tick=0,tickT=0,rnd=1,wins={},msg='',msgT=0,cd=0,results=null,seedR=Math.random;
+  let myId='me',input=null,roundT=0;
+  const rate=()=>gm==='tron'?13:10;
+  function curMap(){const L=glist(gm),d=L[mapI]||L[0];return Object.assign({},d,{n:d.n.replace(/^[★✪] /,'')})}
+  function freeAt(i){return grid[i]===0}
+  function spawns(n){const out=[],used=new Set();for(let k=0;k<n;k++){const a=k/n*6.283-1.571;let x=Math.round(GW/2+Math.cos(a)*GW*.36),y=Math.round(GH/2+Math.sin(a)*GH*.36);
+      for(let r=0;r<12;r++){let ok=false;for(let dy=-r;dy<=r&&!ok;dy++)for(let dx=-r;dx<=r&&!ok;dx++){const X=x+dx,Y=y+dy,i=X+Y*GW;if(X>2&&Y>2&&X<GW-3&&Y<GH-3&&!map.wset.has(i)&&!used.has(i)){x=X;y=Y;ok=true}}if(ok)break}
+      used.add(x+y*GW);const dx=GW/2-x,dy=GH/2-y;out.push({x,y,d:Math.abs(dx)>Math.abs(dy)?(dx>0?0:2):(dy>0?1:3)})}return out}
+  function newGrid(){grid=new Uint8Array(NCELL);map.walls.forEach(i=>grid[i]=255)}
+  function roundStart(){newGrid();pel=new Set();const sp=spawns(P.length);tick=0;tickT=0;roundT=0;
+    P.forEach((p,k)=>{const s=sp[k];Object.assign(p,{x:s.x,y:s.y,d:s.d,nd:s.d,alive:true,body:[s.x+s.y*GW],grow:gm==='snake'?3:0,died:0});grid[s.x+s.y*GW]=k+1});
+    if(gm==='snake')for(let k=0;k<P.length*3+10;k++)addPellet();phase='count';cd=2.5;msgT=0}
+  function addPellet(){for(let t=0;t<40;t++){const i=Math.random()*NCELL|0;if(grid[i]===0&&!pel.has(i)){pel.add(i);return}}}
+  /* bots: look at the space each way and pick the roomiest (tron) or the safest way toward food (snake) */
+  function room(i0,lim){const seen=new Set([i0]),q=[i0];let n=0;while(q.length&&n<lim){const i=q.shift();n++;const x=i%GW,y=i/GW|0;for(const [dx,dy] of DIRS){const X=x+dx,Y=y+dy;if(X<0||Y<0||X>=GW||Y>=GH)continue;const j=X+Y*GW;if(!seen.has(j)&&grid[j]===0){seen.add(j);q.push(j)}}}return n}
+  function botDir(p){const opts=[p.d,(p.d+1)%4,(p.d+3)%4].map(d=>{const X=p.x+DIRS[d][0],Y=p.y+DIRS[d][1],i=X+Y*GW;if(X<0||Y<0||X>=GW||Y>=GH||grid[i]!==0)return {d,s:-1e9};
+      let s=room(i,gm==='tron'?260:160);if(P.some(o=>o!==p&&o.alive&&Math.abs(o.x+DIRS[o.d][0]-X)+Math.abs(o.y+DIRS[o.d][1]-Y)===0))s-=300;
+      if(gm==='snake'&&pel.size){let best=1e9;for(const q of pel){const dd=Math.abs(q%GW-X)+Math.abs((q/GW|0)-Y);if(dd<best)best=dd}s=Math.min(s,140)*1.5-best*4}
+      if(d===p.d)s+=gm==='tron'?6:2;return {d,s:s+Math.random()*(p.skill<.7?40:12)}}).sort((a,b)=>b.s-a.s);return opts[0].d}
+  function kill(k){const p=P[k];if(!p.alive)return;p.alive=false;p.died=tick;if(gm==='snake'){p.body.forEach((i,j)=>{grid[i]=0;if(j%2===0&&Math.random()<.7)pel.add(i)})}
+    if(P[k].id===myId){msg=gm==='tron'?'YOU CRASHED!':'YOU DIED!';msgT=1.4}beep(140,0,.2,'sawtooth')}
+  function step(){tick++;roundT+=1/rate();
+    P.forEach(p=>{if(!p.alive)return;if(p.bot)p.nd=botDir(p);if((p.nd+2)%4!==p.d)p.d=p.nd});
+    const next=P.map(p=>p.alive?{x:p.x+DIRS[p.d][0],y:p.y+DIRS[p.d][1]}:null);
+    const dead=new Set();
+    next.forEach((n,k)=>{if(!n)return;if(n.x<0||n.y<0||n.x>=GW||n.y>=GH){dead.add(k);return}const i=n.x+n.y*GW;
+      let occ=grid[i];if(gm==='snake'&&occ){const o=P[occ-1];if(o&&o.alive&&o.grow===0&&o.body[0]===i&&occ-1!==k)occ=0}   // a tail that moves away this tick is free
+      if(occ)dead.add(k);next.forEach((m,j)=>{if(j!==k&&m&&m.x===n.x&&m.y===n.y)dead.add(k)})});
+    P.forEach((p,k)=>{if(!p.alive||dead.has(k))return;const n=next[k],i=n.x+n.y*GW;p.x=n.x;p.y=n.y;p.body.push(i);grid[i]=k+1;
+      if(gm==='snake'){if(pel.has(i)){pel.delete(i);p.grow+=2;if(p.id===myId)beep(880,0,.03);if(Math.random()<.8)addPellet()}if(p.grow>0)p.grow--;else{const t=p.body.shift();if(grid[t]===k+1)grid[t]=0}}});
+    dead.forEach(k=>kill(k));
+    if(gm==='snake'&&tick%15===0&&pel.size<P.length*2+8)addPellet();
+    const alive=P.filter(p=>p.alive);
+    if(alive.length<=1&&P.length>1||gm==='snake'&&roundT>=120&&alive.length>1){
+      const w=alive.length===1?alive[0]:alive.length?alive.slice().sort((a,b)=>b.body.length-a.body.length)[0]:null;if(w)wins[w.id]=(wins[w.id]||0)+1;
+      msg=w?(w.id===myId?'YOU WIN THE ROUND!':w.name.toUpperCase().slice(0,12)+' WINS'):'DRAW!';msgT=2;w&&w.id===myId?jingle():beep(330,0,.15);
+      if(w&&wins[w.id]>=WINS[gm]){phase='done';results=P.slice().sort((a,b)=>(wins[b.id]||0)-(wins[a.id]||0));msg=w.id===myId?'YOU WIN THE MATCH!':w.name.toUpperCase().slice(0,12)+' WINS IT ALL'}
+      else{phase='between';cd=2.2}
+      if(mode==='online'&&net.host())net.full()}}
+  /* ---- drawing ---- */
+  function draw(){c.fillStyle=map?map.bg:'#05010f';c.fillRect(0,0,320,240);c.strokeStyle='#ffffff0c';for(let x=0;x<=GW;x+=4){c.beginPath();c.moveTo(x*CS,0);c.lineTo(x*CS,240);c.stroke()}for(let y=0;y<=GH;y+=4){c.beginPath();c.moveTo(0,y*CS);c.lineTo(320,y*CS);c.stroke()}
+    if(!map)return;
+    if(mode==='edit'){c.fillStyle=map.wall;ed.walls.forEach(i=>c.fillRect(i%GW*CS,(i/GW|0)*CS,CS,CS));const sp=spawnsPreview();c.strokeStyle='#ffffff88';sp.forEach(s=>c.strokeRect(s.x*CS-1,s.y*CS-1,CS+2,CS+2));
+      c.font='7px "Press Start 2P",monospace';c.fillStyle='#fff';c.fillText('click/drag: '+(ed.tool==='wall'?'draw walls':'erase'),4,236);return}
+    c.fillStyle=map.wall;map.walls.forEach(i=>c.fillRect(i%GW*CS,(i/GW|0)*CS,CS,CS));
+    if(grid){for(const i of pel){const t=(performance.now()/200+i)%2<1;c.fillStyle=t?'#ffe259':'#ffb000';c.fillRect(i%GW*CS+1,(i/GW|0)*CS+1,2,2)}
+      P.forEach((p,k)=>{const col=COL[k%16],fade=!p.alive&&gm==='tron';c.globalAlpha=fade?.35:1;c.fillStyle=col;
+        if(gm==='tron'){for(let i=0;i<NCELL;i++)if(grid[i]===k+1)c.fillRect(i%GW*CS,(i/GW|0)*CS,CS,CS)}
+        else if(p.alive)p.body.forEach(i=>c.fillRect(i%GW*CS,(i/GW|0)*CS,CS,CS));
+        if(p.alive){c.fillStyle='#fff';c.fillRect(p.x*CS,p.y*CS,CS,CS);c.shadowColor=col;c.shadowBlur=8;c.fillStyle=col;c.fillRect(p.x*CS+1,p.y*CS+1,2,2);c.shadowBlur=0;
+          if(p.id===myId){c.fillStyle='#ffe259';c.beginPath();c.moveTo(p.x*CS-2,p.y*CS-7);c.lineTo(p.x*CS+6,p.y*CS-7);c.lineTo(p.x*CS+2,p.y*CS-3);c.fill()}}c.globalAlpha=1})}
+    c.font='7px "Press Start 2P",monospace';const t=(s,x,y,col,al)=>{c.fillStyle=col||'#fff';c.textAlign=al||'center';c.fillText(s,x,y)};
+    if(P.length&&phase!=='idle'){c.fillStyle='#000a';c.fillRect(0,0,320,11);t('ROUND '+rnd,3,8,'#ffe259','left');t('ALIVE '+P.filter(p=>p.alive).length+'/'+P.length,317,8,'#9ef6ff','right');
+      const me=P.find(p=>p.id===myId);t((me?'YOU '+(wins[myId]||0):'')+'/'+WINS[gm]+' WINS'+(gm==='snake'&&me?' · LEN '+me.body.length:''),160,8,'#fff')
+      if(gm==='snake'){const left=Math.max(0,120-roundT);if(left<20&&phase==='go')t('TIME '+Math.ceil(left),160,20,'#ff6ad5')}}
+    const box=(y,h)=>{c.fillStyle='#000c';c.fillRect(40,y,240,h)};
+    if(phase==='count'){c.font='20px "Press Start 2P",monospace';t(String(Math.ceil(cd)),160,128,'#ffe259')}
+    else if(phase==='done'&&results){box(50,30+Math.min(8,results.length)*12);t(msg,160,64,'#ffe259');results.slice(0,8).forEach((p,i)=>{t(`${i+1}. ${p.id===myId?'YOU':p.name.slice(0,10)}`,56,82+i*12,COL[P.indexOf(p)%16],'left');t((wins[p.id]||0)+' wins',264,82+i*12,'#fff','right')})}
+    else if(msgT>0){box(104,24);t(msg,160,120,'#ffe259')}
+    else if(phase==='idle'){box(60,120);c.font='10px "Press Start 2P",monospace';t(mode==='online'?(net.room?'ROOM '+net.room:GNAME[gm].toUpperCase()):GNAME[gm].toUpperCase(),160,80,'#ffe259');c.font='7px "Press Start 2P",monospace';
+      t(map.n.toUpperCase(),160,96,'#9ef6ff');
+      (gm==='tron'?['arrow keys / WASD turn','your light trail is a wall','last cycle riding wins','first to 3 rounds']:['arrow keys / WASD turn','eat pellets to grow','cut others off, don\'t crash','last snake alive wins · first to 2']).forEach((s,i)=>t(s,160,114+i*12));
+      t(mode==='online'?(net.room?(net.host()?'press start':'waiting for host'):'make or join a room'):'press start',160,170,'#ff6ad5')}
+    c.textAlign='left'}
+  /* ---- loop ---- */
+  let last=0;
+  function loop(now){const dt=Math.min(.05,(now-last)/1000||0);last=now;if(msgT>0)msgT-=dt;
+    if(!$('gdwin').hidden&&pageId()==='p-vf'){
+      if(!window.vfPaused||mode==='online'){const auth=mode!=='online'||net.host();
+        if(phase==='count'){cd-=dt;if(cd<=0){phase='go';beep(880,0,.15)}}
+        else if(phase==='between'&&auth){cd-=dt;if(cd<=0){rnd++;roundStart();if(mode==='online')net.full()}}
+        else if(phase==='go'&&auth){tickT+=dt;while(tickT>=1/rate()&&phase==='go'){tickT-=1/rate();step();if(mode==='online'&&net.host())net.tickSend()}}}
+      draw()}
+    requestAnimationFrame(loop)}
+  /* ---- input ---- */
+  function turn(d){const me=P.find(p=>p.id===myId);if(!me||!me.alive)return;if((d+2)%4===me.d&&gm!=='tron'&&me.body.length>1)return;if((d+2)%4===me.d)return;me.nd=d;if(mode==='online'&&!net.host())net.send('in',{id:myId,d})}
+  const KEYS={arrowright:0,d:0,arrowdown:1,s:1,arrowleft:2,a:2,arrowup:3,w:3};
+  document.addEventListener('keydown',e=>{if(pageId()!=='p-vf'||window.vfMenuOpen||GAME!=='gd'||mode==='edit'||/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName))return;const k=e.key.toLowerCase();
+    if(k in KEYS){e.preventDefault();turn(KEYS[k])}else if(e.code==='Space'&&(phase==='idle'||phase==='done')){e.preventDefault();$('gd-go').click()}});
+  let sw=null;cv.addEventListener('pointerdown',e=>{GAME='gd';if(mode==='edit'){ed.down(e);try{cv.setPointerCapture(e.pointerId)}catch(err){}return}sw=[e.clientX,e.clientY];if(phase==='idle'||phase==='done')$('gd-go').click()});
+  cv.addEventListener('pointermove',e=>{if(mode==='edit'){ed.move(e);return}if(!sw)return;const dx=e.clientX-sw[0],dy=e.clientY-sw[1];if(Math.hypot(dx,dy)>24){turn(Math.abs(dx)>Math.abs(dy)?(dx>0?0:2):(dy>0?1:3));sw=[e.clientX,e.clientY]}});
+  ['pointerup','pointercancel'].forEach(v=>cv.addEventListener(v,()=>{sw=null;ed.drag=false}));
+  document.querySelectorAll('[data-gdd]').forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();GAME='gd';turn(+b.dataset.gdd)}));
+  /* ---- starting ---- */
+  const BN=['Vapor','Neon','Mall','Pixel','Turbo','Glitch','Laser','Synth','Chrome','Disco','Retro','Nova','Dash','Byte','Fizz'];
+  function setMap(d){map=Object.assign({},d,{wset:new Set(d.walls)});grid=null;P=[];phase='idle';results=null}
+  function startAI(){setMap(curMap());myId='me';const sk={'easy':.55,'normal':.8,'hard':1}[$('gd-cpu').value]||.8;
+    P=[{id:'me',name:cName()}].concat(Array.from({length:nbots},(_,i)=>({id:'b'+i,name:BN[i%15]+' Bot',bot:true,skill:sk})));wins={};rnd=1;results=null;roundStart();ui()}
+  $('gd-go').onclick=()=>{$('gd-go').blur();if(mode==='ai')startAI();else if(mode==='online')net.start()};
+  /* ---- online rooms (Supabase Realtime) ---- */
+  const net={room:null,ch:null,players:[],
+    host(){return this.room&&this.players.length&&this.players[0].id===myId},
+    who(){let id='';try{id=sessionStorage.getItem('gd-id')}catch(e){}if(!id){id='g'+Math.random().toString(36).slice(2,9);try{sessionStorage.setItem('gd-id',id)}catch(e){}}
+      myId=(typeof user!=='undefined'&&user)?user.id:id;return {id:myId,name:((typeof profile!=='undefined'&&profile&&profile.display_name)||cName()).slice(0,16)}},
+    ui(){const box=$('gd-net');if(typeof sb==='undefined'||!sb){box.innerHTML='<p class="note">Online works on the live site.</p>';return}
+      if(!this.room){box.innerHTML=`<div class="row"><button id="gn-new">Make room</button><input id="gn-code" maxlength="4" placeholder="CODE" aria-label="Room code" style="width:7em;text-transform:uppercase"><button id="gn-join">Join</button></div><p class="note" id="gn-msg">Up to 16 players. Bots can fill empty spots.</p>`;
+        $('gn-new').onclick=()=>this.join(Array.from({length:4},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.random()*24|0]).join(''));
+        $('gn-join').onclick=()=>{const v=$('gn-code').value.trim().toUpperCase();if(/^[A-Z]{4}$/.test(v))this.join(v);else $('gn-msg').textContent='Codes are 4 letters.'};return}
+      box.innerHTML=`<div class="row"><b>Room ${this.room}</b><button id="gn-copy">Copy code</button><button id="gn-leave">Leave</button></div><div>${this.players.map((p,i)=>`<span style="display:inline-block;margin:2px 8px 2px 0"><b style="color:${COL[i%16]};text-shadow:1px 1px 0 #000">■</b> ${esc(p.name)}${i===0?' (host)':''}${p.id===myId?' (you)':''}</span>`).join('')}</div>
+        ${this.host()?`<label class="f"><input type="checkbox" id="gn-bots" ${botFill?'checked':''}> Fill with bots (Bots setting)</label>`:''}<p class="note">${this.host()?'You\'re the host: pick a map, then press Start.':'Waiting for the host to start.'}</p>`;
+      $('gn-leave').onclick=()=>{this.leave();ui()};$('gn-copy').onclick=()=>{try{navigator.clipboard.writeText(this.room)}catch(e){}};if($('gn-bots'))$('gn-bots').onchange=e=>{botFill=e.target.checked}},
+    join(code){this.leave();const me=this.who();this.room=code;this.joined=Date.now();
+      const ch=sb.channel('gd-'+code,{config:{broadcast:{self:false},presence:{key:me.id}}});this.ch=ch;
+      ch.on('presence',{event:'sync'},()=>{this.players=Object.values(ch.presenceState()).map(a=>a[0]).filter(Boolean).sort((a,b)=>a.t-b.t||(a.id<b.id?-1:1)).slice(0,16);ui()})
+        .on('broadcast',{event:'full'},({payload:q})=>{if(!this.host())this.applyFull(q)})
+        .on('broadcast',{event:'t'},({payload:q})=>{if(!this.host())this.applyTick(q)})
+        .on('broadcast',{event:'in'},({payload:q})=>{if(!this.host()||!q)return;const p=P.find(x=>x.id===String(q.id));const d=q.d|0;if(p&&p.alive&&d>=0&&d<4&&(d+2)%4!==p.d)p.nd=d})
+        .subscribe(s=>{if(s==='SUBSCRIBED')ch.track({id:me.id,name:me.name,t:this.joined});else if(s==='CHANNEL_ERROR'||s==='TIMED_OUT'){$('gd-net').innerHTML='<p class="note">Couldn\'t connect. Try again.</p>';this.room=null}});ui()},
+    leave(){if(this.ch){try{this.ch.untrack();sb.removeChannel(this.ch)}catch(e){}}this.ch=null;this.room=null;this.players=[]},
+    send(ev,payload){if(this.ch)this.ch.send({type:'broadcast',event:ev,payload})},
+    start(){if(!this.host())return;setMap(curMap());const sk=({'easy':.55,'normal':.8,'hard':1})[$('gd-cpu').value]||.8;
+      P=this.players.map(p=>({id:p.id,name:p.name}));if(botFill)for(let i=0;P.length<Math.min(16,this.players.length+nbots);i++)P.push({id:'gb'+i,name:BN[i%15]+' Bot',bot:true,skill:sk});
+      wins={};rnd=1;results=null;roundStart();this.full();ui()},
+    full(){const m={n:map.n,gm:map.gm,bg:map.bg,wall:map.wall,walls:map.walls};
+      this.send('full',{gm,m,p:P.map(p=>({id:p.id,name:p.name,x:p.x,y:p.y,d:p.d,a:p.alive?1:0,b:gm==='snake'?p.body:[]})),pel:[...pel],w:wins,rnd,ph:phase,cd,res:phase==='done'?1:0,msg:msgT>0?msg:''})},
+    tickSend(){const T={k:tick,h:P.map(p=>[p.x,p.y,p.d,p.alive?1:0,p.body.length])};if(gm==='snake'&&tick%5===0)T.pel=[...pel];else if(gm==='snake')T.pel=null;this.send('t',T)},
+    applyFull(q){if(!q||!q.m||!okGrid(Object.assign({},q.m)))return;gm=q.gm==='snake'?'snake':'tron';setMap(q.m);newGrid();
+      P=(Array.isArray(q.p)?q.p:[]).slice(0,16).map((p,k)=>{const o={id:String(p.id),name:String(p.name).slice(0,16),x:p.x|0,y:p.y|0,d:p.d&3,alive:!!p.a,grow:0};
+        o.body=gm==='snake'&&Array.isArray(p.b)?p.b.filter(i=>Number.isInteger(i)&&i>=0&&i<NCELL):[o.x+o.y*GW];o.body.forEach(i=>grid[i]=k+1);return o});
+      pel=new Set((Array.isArray(q.pel)?q.pel:[]).filter(i=>Number.isInteger(i)&&i>=0&&i<NCELL));wins={};for(const k in (q.w||{}))wins[String(k)]=q.w[k]|0;rnd=q.rnd|0||1;
+      phase=['count','go','between','done','idle'].includes(q.ph)?q.ph:'go';cd=+q.cd||0;roundT=0;
+      if(phase==='done')results=P.slice().sort((a,b)=>(wins[b.id]||0)-(wins[a.id]||0));if(q.msg){msg=String(q.msg).slice(0,30);msgT=2}ui()},
+    applyTick(q){if(!q||!Array.isArray(q.h)||!grid)return;if(phase==='count'||phase==='between')phase='go';tick=q.k|0;roundT+=1/rate();
+      q.h.slice(0,P.length).forEach((h,k)=>{const p=P[k];if(!p)return;const x=h[0]|0,y=h[1]|0;if(x<0||y<0||x>=GW||y>=GH)return;
+        if(p.alive&&!h[3]){p.alive=false;if(gm==='snake')p.body.forEach(i=>{if(grid[i]===k+1)grid[i]=0});if(p.id===myId){msg=gm==='tron'?'YOU CRASHED!':'YOU DIED!';msgT=1.4;beep(140,0,.2,'sawtooth')}}
+        if(!p.alive)return;if(p.x!==x||p.y!==y){const i=x+y*GW;p.x=x;p.y=y;p.body.push(i);grid[i]=k+1;
+          if(gm==='snake'){const len=Math.max(1,h[4]|0);while(p.body.length>len){const t=p.body.shift();if(grid[t]===k+1)grid[t]=0}}}p.d=h[2]&3});
+      if(Array.isArray(q.pel))pel=new Set(q.pel.filter(i=>Number.isInteger(i)&&i>=0&&i<NCELL));}};
+  /* ---- map editor ---- */
+  const ed={walls:new Set(),tool:'wall',drag:false,n:'My map',bg:'#05010f',wall:'#ff2fa0',
+    at(e){const r=cv.getBoundingClientRect();return [Math.floor((e.clientX-r.left)/r.width*GW),Math.floor((e.clientY-r.top)/r.height*GH)]},
+    paint(e){const [x,y]=this.at(e),sz=+$('gde-brush').value;for(let j=0;j<sz;j++)for(let i=0;i<sz;i++){const X=x+i,Y=y+j;if(X<0||Y<0||X>=GW||Y>=GH)continue;const k=X+Y*GW;if(this.tool==='wall'){if(this.walls.size<1500)this.walls.add(k)}else this.walls.delete(k)}this.sync()},
+    down(e){this.drag=true;this.paint(e)},move(e){if(this.drag)this.paint(e)},
+    def(){return {n:(this.n||'My map').slice(0,24),gm,bg:this.bg,wall:this.wall,walls:[...this.walls].sort((a,b)=>a-b)}},
+    sync(){map=Object.assign(this.def(),{wset:this.walls});$('gde-msg').textContent=`${this.walls.size} wall cells (1500 max). The dotted squares are where players start: keep them clear.`},
+    load(d){this.walls=new Set(d.walls);this.n=d.n;this.bg=d.bg;this.wall=d.wall;this.ui();this.sync()},
+    ui(){$('gde-name').value=this.n;$('gde-bg').value=this.bg;$('gde-wall').value=this.wall;document.querySelectorAll('[data-gdt]').forEach(b=>b.classList.toggle('on',b.dataset.gdt===this.tool));
+      const L=MYG(gm);$('gde-list').innerHTML=L.length?L.map((d,i)=>`<option value="${i}">${esc(d.n)}</option>`).join(''):'<option value="">(no saved maps)</option>'},
+    say(t){$('gde-msg').textContent=t}};
+  function spawnsPreview(){const keep=map;map=Object.assign({},map,{wset:ed.walls});const s=spawns(8);map=keep;return s}
+  document.querySelectorAll('[data-gdt]').forEach(b=>b.onclick=()=>{ed.tool=b.dataset.gdt;ed.ui();b.blur()});
+  $('gde-clear').onclick=()=>{ed.walls.clear();ed.sync()};
+  $('gde-name').oninput=e=>{ed.n=e.target.value.slice(0,24)||'My map'};$('gde-bg').oninput=e=>{ed.bg=e.target.value;ed.sync()};$('gde-wall').oninput=e=>{ed.wall=e.target.value;ed.sync()};
+  $('gde-save').onclick=()=>{const d=ed.def(),L=MYG(gm),i=L.findIndex(x=>x.n===d.n);if(!okGrid(d))return ed.say('Something in this map is out of range.');if(i>=0)L[i]=d;else{if(L.length>=20)return ed.say('You can keep 20 maps per game.');L.push(d)}save();ed.ui();opts();ed.say(`Saved "${d.n}". It's in ${GNAME[gm]} as ★ ${d.n}.`)};
+  $('gde-play').onclick=()=>{$('gde-save').onclick();const i=MYG(gm).findIndex(x=>x.n===ed.n);if(i>=0)VFMAPS[gm].play(i)};
+  $('gde-load').onclick=()=>{const d=MYG(gm)[+$('gde-list').value];if(d)ed.load(d)};
+  $('gde-del').onclick=()=>{const i=+$('gde-list').value,d=MYG(gm)[i],b=$('gde-del');if(!d)return;if(b.dataset.sure!==String(i)){b.dataset.sure=String(i);return ed.say(`Press Delete again to remove "${d.n}".`)}delete b.dataset.sure;MYG(gm).splice(i,1);save();ed.ui();opts();ed.say(`Deleted "${d.n}".`)};
+  $('gde-share').onclick=()=>{const code='BLKGRID1.'+btoa(JSON.stringify(ed.def()));$('gde-code').value=code;$('gde-code').select();try{navigator.clipboard.writeText(code);ed.say('Map code copied.')}catch(e){ed.say('Copy the code from the box.')}};
+  $('gde-import').onclick=()=>{try{const v=$('gde-code').value.trim();if(!v.startsWith('BLKGRID1.'))throw 0;const d=JSON.parse(atob(v.slice(9)));if(!okGrid(d)||d.gm!==gm)throw 0;ed.load(d);ed.say(`Loaded "${d.n}". Press Save to keep it.`)}catch(e){ed.say(`That isn't a valid ${GNAME[gm]} map code.`)}};
+  /* ---- options + mode ---- */
+  function opts(){const L=glist(gm);$('gd-map').innerHTML=L.map((d,i)=>`<option value="${i}">${esc(d.n)}</option>`).join('');$('gd-map').value=String(Math.min(mapI,L.length-1));
+    $('gd-bots').innerHTML=Array.from({length:15},(_,i)=>`<option value="${i+1}" ${i+1===nbots?'selected':''}>${i+1} bot${i?'s':''}</option>`).join('')}
+  function ui(){const E=mode==='edit',on=mode==='online',guest=on&&net.room&&!net.host();$('gd-ed').hidden=!E;$('gd-net').hidden=!on;$('gd-setrow').hidden=E;$('gd-map').disabled=!!guest;$('gd-go').disabled=on&&(!net.room||!net.host());
+    $('gd-go').textContent=phase==='go'||phase==='count'||phase==='between'?'Restart':phase==='done'?'Play again':'Start';$('gd-ctl').hidden=E;if(on)net.ui()}
+  $('gd-map').onchange=e=>{e.target.blur();mapI=+e.target.value;setMap(curMap());ui()};
+  $('gd-bots').onchange=e=>{e.target.blur();nbots=+e.target.value};
+  $('gd-mode').onchange=e=>{const v=e.target.value,m=v.match(/^(tron|snake)(on|edit)?$/)||['','tron',''];const old=mode;gm=m[1];mode=m[2]==='on'?'online':m[2]==='edit'?'edit':'ai';
+    if(old==='online'&&mode!=='online')net.leave();mapI=Math.min(mapI,glist(gm).length-1);opts();
+    if(mode==='edit'){ed.walls=new Set();ed.n='My map';ed.bg=PAL[gm].bg;ed.wall=PAL[gm].wall;ed.ui();ed.sync()}else setMap(curMap());ui()};
+  window.VFMAPS=window.VFMAPS||{};
+  Object.keys(GNAME).forEach(g=>{VFMAPS[g]={label:GNAME[g]+' maps',max:20,mine:()=>MYG(g),ok:d=>okGrid(d)&&d.gm===g,official:L=>{OFFG[g]=L;if(gm===g)opts()},
+    play(i){if(window.vfGo)vfGo(g,g);mapI=BUILT[g].length+i;opts();setMap(curMap());ui()},playOff(i){if(window.vfGo)vfGo(g,g);mapI=BUILT[g].length+MYG(g).length+i;opts();setMap(curMap());ui()}}});
+  window.gdLeave=()=>{if(mode==='online'){net.leave()}};
+  opts();setMap(curMap());ui();requestAnimationFrame(loop);
+}
+
 /* ---------- Vapor Frenzy: one window for the multiplayer games (racing, bumper cars, Pixel Duel, track editor) ---------- */
 {
   const MODES={race:{p:'tr',sub:[['solo','Time trial'],['ai','vs AI'],['online','Online']]},bump:{p:'tr',sub:[['bump','vs AI'],['bumpon','Online'],['royale','Bump Royale'],['royaleon','Royale online'],['bedit','Arena editor']]},
     duel:{p:'fe',sub:[['cpu','vs CPU'],['online','Online'],['edit','Map editor']]},
     soccer:{p:'tr',sub:[['soccer','vs AI'],['socceron','Online'],['socceredit','Editor']]},tag:{p:'tr',sub:[['tag','vs AI'],['tagon','Online'],['tagedit','Editor']]},
+    tron:{p:'gd',sub:[['tron','vs AI'],['tronon','Online'],['tronedit','Editor']]},snake:{p:'gd',sub:[['snake','vs AI'],['snakeon','Online'],['snakeedit','Editor']]},
     koth:{p:'tr',sub:[['koth','vs AI'],['kothon','Online'],['kothedit','Editor']]},pizza:{p:'tr',sub:[['pizza','vs AI'],['pizzaon','Online'],['pizzaedit','Editor']]},edit:{p:'tr',sub:[]}};
-  const cur={race:'solo',bump:'bump',duel:'cpu',edit:'edit',soccer:'soccer',tag:'tag',koth:'koth',pizza:'pizza'};let tab='race';
+  const cur={race:'solo',bump:'bump',duel:'cpu',edit:'edit',tron:'tron',snake:'snake',soccer:'soccer',tag:'tag',koth:'koth',pizza:'pizza'};let tab='race';
   function pick(g,sub){tab=g;if(sub)cur[g]=sub;const m=MODES[g];
     const T=$('tr-mode'),F=$('fe-mode');                    // leaving a game: drop any online room it was in
     if(m.p!=='tr'&&(T.value==='online'||/on$/.test(T.value))){T.value='solo';T.dispatchEvent(new Event('change'))}
     if(m.p!=='fe'&&F.value==='online'){F.value='cpu';F.dispatchEvent(new Event('change'))}
-    $('trwin').hidden=m.p!=='tr';$('fewin').hidden=m.p!=='fe';
+    const GD=$('gd-mode');if(m.p!=='gd'&&/on$/.test(GD.value)){GD.value=GD.value.replace(/on$/,'');GD.dispatchEvent(new Event('change'))}
+    $('trwin').hidden=m.p!=='tr';$('fewin').hidden=m.p!=='fe';$('gdwin').hidden=m.p!=='gd';
     document.querySelectorAll('.vft').forEach(b=>{b.classList.toggle('on',b.dataset.vf===g);b.setAttribute('aria-selected',b.dataset.vf===g)});
     $('vf-sub').innerHTML=m.sub.map(([v,n])=>`<button class="vfs ${v===cur[g]?'on':''}" data-s="${v}">${n}</button>`).join('');$('vf-sub').hidden=!m.sub.length;
-    const sel=$(m.p==='tr'?'tr-mode':'fe-mode'),v=cur[g];if(sel.value!==v){sel.value=v;sel.dispatchEvent(new Event('change'))}
+    const sel=$({tr:'tr-mode',fe:'fe-mode',gd:'gd-mode'}[m.p]),v=cur[g];if(sel.value!==v){sel.value=v;sel.dispatchEvent(new Event('change'))}
     GAME=m.p;$('vfwin').classList.add('kbd');$('rcwin').classList.remove('kbd')}
   document.querySelector('.vf-tabs').addEventListener('click',e=>{const b=e.target.closest('[data-vf]');if(b){b.blur();pick(b.dataset.vf)}});
   $('vf-sub').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){b.blur();pick(tab,b.dataset.s)}});
@@ -3536,22 +3741,24 @@ $('tr-ctl').hidden=EDIT;
   [...$('trwin').children].filter(c=>c.classList.contains('row')&&c.querySelector('#tr-mode')).forEach(c=>mv(c,'vf-opts-tr'));
   ['tr-pset','tr-net','tr-bed','tr-ped','tr-ed','tr-auto','tr-lb'].forEach(i=>mv($(i),'vf-opts-tr'));
   [...$('fe-pc').children].filter(c=>c.classList.contains('row')&&c.querySelector('#fe-mode')).forEach(c=>mv(c,'vf-opts-fe'));
-  ['fe-ed','fe-net'].forEach(i=>mv($(i),'vf-opts-fe'));
+  ['fe-ed','fe-net'].forEach(i=>mv($(i),'vf-opts-fe'));mv($('gd-opts-src'),'vf-opts-gd');
   [...$('fe-pc').querySelectorAll(':scope>p.note')].forEach(c=>mv(c,'vf-opts-fe'));
   const ITEMS={
     play:[['Racing',[['race','solo','Time trial','Beat par to unlock the next of 20 levels'],['race','ai','Race vs AI','10 tracks against CPU racers']]],
           ['Bumper Cars',[['bump','bump','Bumper cars vs AI','Knock everyone off the arena (W / S / A / D, Space boost)'],['bump','royale','Bump Royale','16 cars, power-ups and traps. Last car standing']]],
           ['Pixel Duel',[['duel','cpu','Pixel Duel vs CPU','Swords, spears and guns. Keyboard only (PC)']]],
-          ['Party cars',[['soccer','soccer','Car Soccer','Push a giant ball into goals, 1v1 to 4v4'],['tag','tag','Tag','Bump to pass IT. Don\'t be IT when time runs out'],['koth','koth','King of the Hill','Hold the moving hill alone to score'],['pizza','pizza','Pizza Delivery Rush','Deliver pizzas, ram rivals to steal theirs']]]],
+          ['Party cars',[['soccer','soccer','Car Soccer','Push a giant ball into goals, 1v1 to 4v4'],['tag','tag','Tag','Bump to pass IT. Don\'t be IT when time runs out'],['koth','koth','King of the Hill','Hold the moving hill alone to score'],['pizza','pizza','Pizza Delivery Rush','Deliver pizzas, ram rivals to steal theirs']]],
+          ['Neon arcade',[['tron','tron','Vapor Tron','Light-cycles: your trail is a wall. Up to 16'],['snake','snake','Snake Royale','Up to 16 snakes, eat pellets, cut them off']]]],
     multi:[['Online rooms',[['race','online','Online race','Make or join a room with a code'],['bump','bumpon','Online bumper cars','Rooms with friends, bots optional'],['bump','royaleon','Bump Royale online','Up to 16 players, bots fill empty spots'],['duel','online','Online Pixel Duel','1v1 rooms (PC)']]],
-      ['Party cars online',[['soccer','socceron','Car Soccer online','Teams up to 4v4, bots fill'],['tag','tagon','Tag online','Up to 8 players'],['koth','kothon','King of the Hill online','Up to 8 players'],['pizza','pizzaon','Pizza Rush online','Up to 8 players']]]],
-    custom:[['Editors',[['edit','edit','Track editor','Draw a racing track, test drive, share codes'],['bump','bedit','Arena editor','Shape, grip, shrink, posts and walls'],['duel','edit','Pixel Duel map editor','Blocks, platforms, spawns, background'],['soccer','socceredit','Soccer pitch editor','Goal size, posts, walls, colors'],['tag','tagedit','Tag field editor','Posts, walls, grip, colors'],['koth','kothedit','Hill field editor','Place up to 6 hills'],['pizza','pizzaedit','Pizza town editor','Shop, houses, walls']]],
+      ['Party cars online',[['soccer','socceron','Car Soccer online','Teams up to 4v4, bots fill'],['tag','tagon','Tag online','Up to 8 players'],['koth','kothon','King of the Hill online','Up to 8 players'],['pizza','pizzaon','Pizza Rush online','Up to 8 players']]],
+      ['Neon arcade online',[['tron','tronon','Vapor Tron online','Up to 16 riders, bots fill'],['snake','snakeon','Snake Royale online','Up to 16 snakes, bots fill']]]],
+    custom:[['Editors',[['edit','edit','Track editor','Draw a racing track, test drive, share codes'],['bump','bedit','Arena editor','Shape, grip, shrink, posts and walls'],['duel','edit','Pixel Duel map editor','Blocks, platforms, spawns, background'],['soccer','socceredit','Soccer pitch editor','Goal size, posts, walls, colors'],['tag','tagedit','Tag field editor','Posts, walls, grip, colors'],['koth','kothedit','Hill field editor','Place up to 6 hills'],['pizza','pizzaedit','Pizza town editor','Shop, houses, walls'],['tron','tronedit','Vapor Tron map editor','Paint walls on the grid'],['snake','snakeedit','Snake Royale map editor','Paint walls on the grid']]],
             ['Your maps',[['race','solo','Play your tracks','Pick one of your tracks in Options',1],['bump','bump','Play your arenas','Pick one of your arenas in Options',1],['duel','cpu','Play your duel maps','Pick one of your maps in Options',1],['soccer','soccer','Play your party fields','Pick a ★ field in Options',1]]]]};
   const NAMES={};Object.values(ITEMS).forEach(gs=>gs.forEach(([,l])=>l.forEach(([g,sb,n])=>{if(!NAMES[g+'/'+sb])NAMES[g+'/'+sb]=n})));
   const isOnline=()=>/online|on$/.test(cur[tab]);
   let mtab='play',started=false;
   function setOpts(on){$('vf-opts').hidden=!on;$('vfwin').classList.toggle('optson',on);$('vf-optt').textContent='Options · '+(NAMES[tab+'/'+cur[tab]]||'');
-    const p=MODES[tab].p;$('vf-opts-tr').hidden=p!=='tr';$('vf-opts-fe').hidden=p!=='fe'}
+    const p=MODES[tab].p;$('vf-opts-tr').hidden=p!=='tr';$('vf-opts-fe').hidden=p!=='fe';$('vf-opts-gd').hidden=p!=='gd'}
   function hud(){$('vf-now').textContent=NAMES[tab+'/'+cur[tab]]||'Vapor Frenzy'}
   function list(){
     if(mtab==='community'){window.commUI&&commUI();return}
@@ -3580,7 +3787,7 @@ $('tr-ctl').hidden=EDIT;
 
 /* ---------- Vapor Frenzy community maps (maps.sql): share, review queue, official maps, plays + likes ---------- */
 {
-  const GN={track:'Tracks',arena:'Bumper arenas',duel:'Pixel Duel maps',soccer:'Soccer pitches',tag:'Tag fields',koth:'Hill fields',pizza:'Pizza towns'};
+  const GN={track:'Tracks',arena:'Bumper arenas',duel:'Pixel Duel maps',soccer:'Soccer pitches',tag:'Tag fields',koth:'Hill fields',pizza:'Pizza towns',tron:'Vapor Tron maps',snake:'Snake Royale maps'};
   const C={game:'track',sort:'top',rows:[],mine:[],queue:[],qs:'pending',msg:'',busy:false};
   const V=()=>window.VFMAPS||{};
   const box=()=>$('vfm-list');
@@ -3639,7 +3846,7 @@ $('tr-ctl').hidden=EDIT;
 }
 
 /* ---------- home ---------- */
-const HOME_DESC={vf:'Racing, bumper cars, Bump Royale, Pixel Duel, Car Soccer, Tag, King of the Hill, Pizza Rush, editors, online rooms, community maps',board:'Top blinkers, preset vs custom',games:'Minesweeper, Neon Racer',rip:'Hold the cart, auto rip, skins',stats:'Charts, rip log, totals',shelf:'Finished carts and Geek Bars',geek:'Geek Bar puff counter',
+const HOME_DESC={vf:'Racing, bumper cars, Bump Royale, Pixel Duel, Car Soccer, Tag, King of the Hill, Pizza Rush, Vapor Tron, Snake Royale, editors, online rooms, community maps',board:'Top blinkers, preset vs custom',games:'Minesweeper, Neon Racer',rip:'Hold the cart, auto rip, skins',stats:'Charts, rip log, totals',shelf:'Finished carts and Geek Bars',geek:'Geek Bar puff counter',
   puffco:'Peak Pro and Core simulator',extras:'VaporAmp music, screensaver',concepts:'Ideas being built next',config:'Sounds, sizes, reset'};
 function renderHome(){
   const d=day();

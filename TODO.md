@@ -15,6 +15,9 @@
 - [x] Website accounts (email + password sign up, log in, forgot/change password) as a no-Discord option
 - [ ] Google login
 - [ ] Geek Bar / cart power-ups in Vapor Frenzy games (queued for the 4:10 jobs)
+- [ ] Advanced options in every editor
+- [ ] In-game moderation for the owner and mods (kick/ban from rooms, hide players) + in-game chat in Vapor Frenzy rooms
+- [ ] Music: favorite songs in VaporAmp; game soundtracks that play during Vapor Frenzy games
 - [ ] Stream hub: OBS overlay + !blinkers bot
 - [ ] Puffco Link: read and mirror a real device
 - [ ] Donation links (Ko-fi / Cash App)
@@ -40,8 +43,8 @@
   - [ ] Pixel Brawl (Pixel Duel with up to 4 fighters, free-for-all or teams)
   - [ ] Capture the Flag (Pixel Duel, two bases)
   - [ ] Lava Rise (Pixel Duel, vertical scroll, rising lava, last alive wins)
-  - [ ] Vapor Tron (neon light-cycles, trails, crash = out)
-  - [ ] Snake Royale (8–16 snakes, pellets, cut each other off)
+  - [x] Vapor Tron (neon light-cycles, trails, crash = out)
+  - [x] Snake Royale (8–16 snakes, pellets, cut each other off)
   - [ ] Pixel Tanks (top-down tanks, bouncing shots)
 - [ ] **Blinker Showdown** (idea only): party mini-game, everyone holds a button for exactly 10.0 s without seeing the timer; closest wins
 - [ ] **Webcam rip detector**: a camera pop-up that spots when you take a hit and logs it (start/stop timing, then count it like a normal rip). All processing stays in the browser; video is never uploaded. Plan: MediaPipe face + hand tracking (device near lips = rip timer runs) + a vapor-cloud check, or a Teachable Machine model trained on your own clips. Ask before saving anything.
