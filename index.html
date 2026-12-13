@@ -703,7 +703,7 @@ th{position:sticky;top:0;background:var(--g);border-bottom:2px solid #808080;fon
     <div class="vf-sub" id="vf-sub"></div>
     <div id="vf-stage">
     <div id="trwin">
-    <div class="row" style="padding:8px;flex-wrap:wrap"><select id="tr-mode" aria-label="Game mode" hidden><option value="solo">Time trial</option><option value="ai">Race vs AI</option><option value="online">Online race</option><option value="bump">Bumper cars vs AI</option><option value="bumpon">Bumper cars online</option><option value="royale">Bump Royale vs AI</option><option value="royaleon">Bump Royale online</option><option value="soccer">Car Soccer</option><option value="socceron">Car Soccer online</option><option value="socceredit">Car Soccer editor</option><option value="tag">Tag</option><option value="tagon">Tag online</option><option value="tagedit">Tag editor</option><option value="koth">King of the Hill</option><option value="kothon">King of the Hill online</option><option value="kothedit">King of the Hill editor</option><option value="pizza">Pizza Delivery</option><option value="pizzaon">Pizza Delivery online</option><option value="pizzaedit">Pizza Delivery editor</option><option value="bedit">Arena editor</option><option value="edit">Track editor</option></select><span id="tr-sets" class="row" style="gap:4px;flex-wrap:wrap"></span><select id="tr-lvl" aria-label="Level"></select><select id="tr-diff" aria-label="Difficulty"><option value=".7">Chill</option><option value="1" selected>Normal</option><option value="1.3">Fast</option><option value="1.65">Insane</option></select><span class="ms-lcd in" id="tr-lap" style="font-size:26px">0.00</span></div>
+    <div class="row" style="padding:8px;flex-wrap:wrap"><select id="tr-mode" aria-label="Game mode" hidden><option value="solo">Time trial</option><option value="ai">Race vs AI</option><option value="online">Online race</option><option value="bump">Bumper cars vs AI</option><option value="bumpon">Bumper cars online</option><option value="royale">Bump Royale vs AI</option><option value="royaleon">Bump Royale online</option><option value="soccer">Car Soccer</option><option value="socceron">Car Soccer online</option><option value="socceredit">Car Soccer editor</option><option value="tag">Tag</option><option value="tagon">Tag online</option><option value="tagedit">Tag editor</option><option value="koth">King of the Hill</option><option value="kothon">King of the Hill online</option><option value="kothedit">King of the Hill editor</option><option value="pizza">Pizza Delivery</option><option value="pizzaon">Pizza Delivery online</option><option value="pizzaedit">Pizza Delivery editor</option><option value="tanks">Pixel Tanks</option><option value="tankson">Pixel Tanks online</option><option value="tanksedit">Pixel Tanks editor</option><option value="bedit">Arena editor</option><option value="edit">Track editor</option></select><span id="tr-sets" class="row" style="gap:4px;flex-wrap:wrap"></span><select id="tr-lvl" aria-label="Level"></select><select id="tr-diff" aria-label="Difficulty"><option value=".7">Chill</option><option value="1" selected>Normal</option><option value="1.3">Fast</option><option value="1.65">Insane</option></select><span class="ms-lcd in" id="tr-lap" style="font-size:26px">0.00</span></div>
     <div id="tr-net" class="trp" hidden></div>
     <div id="tr-bed" class="trp" hidden>
       <div class="row"><button data-bt="post" class="on">Add post</button><button data-bt="wall">Draw wall</button><button data-bt="erase">Erase</button><label>Post size <input type="range" id="bed-pr" min="4" max="20" value="8"></label><button id="bed-clear">Clear obstacles</button><button id="bed-new">New</button></div>
@@ -2720,12 +2720,12 @@ const TR_RACE=[
   function hud(){
     $('tr-best').textContent=set==='random'||mode!=='solo'?'—':fmt(LAPS()[bkey()]);$('tr-last').textContent=fmt(lastLap);$('tr-par').textContent=mode==='solo'&&par()?fmt(par()):'—';
     $('tr-info').textContent=mode==='solo'?(set==='street'||set==='snow'?(idx[set]+1<list(set).length?(idx[set]+1<TLV()[set]?'Next level is unlocked.':'Beat par to unlock the next level.'):'Final level!'):set==='random'?'Press Random again for a new track.':'Time trial.')
-      :M&&M.party?PGM[M.gm]+': W forward, S reverse, A / D steer, Space boost. '+{soccer:'Push the ball into the other team\'s goal. First to 5 goals or most after 3:00.',tag:'Bump someone to pass IT. Whoever is IT when the 45 s round ends loses it. 3 rounds; fewest losses wins.',koth:'Sit in the glowing hill alone to score. It moves every 15 s. First to 30.',pizza:'Grab up to 3 pizzas at the shop, deliver them to the green houses, and ram other cars to steal theirs. First to 8.'}[M.gm]
+      :M&&M.party?PGM[M.gm]+': W forward, S reverse, A / D steer, Space boost. '+{soccer:'Push the ball into the other team\'s goal. First to 5 goals or most after 3:00.',tag:'Bump someone to pass IT. Whoever is IT when the 45 s round ends loses it. 3 rounds; fewest losses wins.',koth:'Sit in the glowing hill alone to score. It moves every 15 s. First to 30.',pizza:'Grab up to 3 pizzas at the shop, deliver them to the green houses, and ram other cars to steal theirs. First to 8.',tanks:'Space fires a shell that bounces off walls twice. 3 hits and you\'re out; the last tank wins the round; first to 3 rounds.'}[M.gm]
       :mode==='pedit'?'':M&&M.royale?'Bump Royale: 16 cars, last car on the arena wins the round, first to '+ROY_WIN+'. Grab power-ups (green speed, orange giant, cyan shield, pink shockwave, yellow extra boosts). Oil slows you, ice freezes you, barriers block you. After '+ROY_TIME+' s the car closest to the middle wins.'
       :M&&M.arena?'Bumper cars: W forward, S reverse, A / D steer, Space boost. Last car on the arena wins the round; first to '+3+' rounds wins. The arena shrinks after 25 s.'
       :mode==='ai'?`Race 3 bots over ${RACE_LAPS} laps. ${set==='race'?'Win to unlock the next race track ('+ALV()+'/'+TR_RACE.length+' unlocked).':''}`:mode==='online'?'Race friends live: make a room and send them the code.':'';
     $('tr-go').textContent=phase==='solo'||phase==='go'||phase==='count'?'Restart':mode==='online'?(net.room?(net.host()?(phase==='done'?'Play again':'Start'):'Waiting…'):'Start'):phase==='done'?'Play again':'Start';
-    $('tr-go').disabled=mode==='online'&&(!net.room||!net.host());$('tr-bctl').hidden=!(M&&(M.arena||M.party))||mode==='bedit'||mode==='pedit';$('tr-times').hidden=mode!=='solo';$('tr-help').textContent=M&&(M.arena||M.party)||mode==='edit'||mode==='bedit'||mode==='pedit'?'':'Hold A / D, the arrow keys, or the left / right side of the track. Space (or BRK) brakes. You speed up on your own and slow down in corners.';$('tr-auto').hidden=mode!=='bump';$('tr-autock').checked=!!G().bumpAuto;$('tr-b').hidden=!!(M&&(M.arena||M.party))}
+    $('tr-go').disabled=mode==='online'&&(!net.room||!net.host());$('tr-bctl').hidden=!(M&&(M.arena||M.party))||mode==='bedit'||mode==='pedit';$('tr-times').hidden=mode!=='solo';$('tr-help').textContent=M&&(M.arena||M.party)||mode==='edit'||mode==='bedit'||mode==='pedit'?'':'Hold A / D, the arrow keys, or the left / right side of the track. Space (or BRK) brakes. You speed up on your own and slow down in corners.';$('tr-auto').hidden=mode!=='bump';$('tr-autock').checked=!!G().bumpAuto;$('tr-b').hidden=!!(M&&(M.arena||M.party));$('tr-boost').textContent=M&&M.gm==='tanks'?'FIRE':'BOOST'}
 
   /* ---- track picker UI ---- */
   function setsUI(){
@@ -2746,7 +2746,7 @@ $('tr-ctl').hidden=EDIT;
     lastLap=null;load()});
   $('tr-lvl').onchange=e=>{e.target.blur();idx[set]=+e.target.value;lastLap=null;load()};
   $('tr-diff').onchange=e=>{e.target.blur();SPD=+e.target.value;lastLap=null;load()};
-  $('tr-mode').onchange=e=>{e.target.blur();const old=mode,V=e.target.value,PM=V.match(/^(soccer|tag|koth|pizza)(on|edit)?$/),bon=V==='bumpon'||V==='royaleon';royale=V==='royale'||V==='royaleon';partyOn=!!PM&&PM[2]==='on';if(PM)pgm=PM[1];
+  $('tr-mode').onchange=e=>{e.target.blur();const old=mode,V=e.target.value,PM=V.match(/^(soccer|tag|koth|pizza|tanks)(on|edit)?$/),bon=V==='bumpon'||V==='royaleon';royale=V==='royale'||V==='royaleon';partyOn=!!PM&&PM[2]==='on';if(PM)pgm=PM[1];
     mode=PM?(PM[2]==='edit'?'pedit':PM[2]==='on'?'online':'party'):bon?'online':V==='royale'?'bump':V;bumpOnline=bon;if(old==='online'&&mode!=='online')net.leave();
     if((mode==='ai'||mode==='online')&&(old==='solo'||old==='bump')||!SETS[mode].includes(set)&&mode!=='edit')set=SETS[mode][0]||set;if(mode==='ai'&&set==='race'){idx.race=Math.min(idx.race,ALV()-1)}
     if(PM){set='party';idx.party=0}else if(royale){set='royale'}else if(bon){set='arena';idx.arena=idx.arena||0}else if(mode==='online'&&(set==='arena'||set==='royale'))set='race';else if(set==='royale')set='arena';
@@ -2782,6 +2782,7 @@ $('tr-ctl').hidden=EDIT;
         .on('broadcast',{event:'start'},({payload})=>{const sp=payload.spec;if(!okSpec(sp))return;SPD=+payload.spd||1;setDiff(SPD);applySpec(sp);
           startRace(sp,payload.roster.slice(0,royale?16:8).map((p,i)=>({id:String(p.id).slice(0,64),name:String(p.name).slice(0,16),color:COLORS[i%16],isMe:p.id===this.myId,remote:p.id!==this.myId,team:p.team?1:0})));hud()})
         .on('broadcast',{event:'pst'},({payload:q})=>pApply(q))
+        .on('broadcast',{event:'shot'},({payload:q})=>{if(!PS||!M||M.gm!=='tanks'||!q)return;const n=v=>Number.isFinite(+v)?+v:0;if(PS.bul.some(b=>b.id===String(q.id))||PS.bul.length>80)return;PS.bul.push({id:String(q.id).slice(0,80),by:String(q.by).slice(0,64),x:n(q.x),y:n(q.y),vx:Math.max(-200,Math.min(200,n(q.vx))),vy:Math.max(-200,Math.min(200,n(q.vy))),b:2,t:0})})
         .on('broadcast',{event:'pu'},({payload:q})=>{if(royale&&q&&!this.host())addItem(q)})
         .on('broadcast',{event:'hz'},({payload:q})=>{if(royale&&q&&!this.host())addHaz(q)})
         .on('broadcast',{event:'take'},({payload:q})=>{if(!royale||!q)return;items=items.filter(i=>i.id!==(q.id|0));if(q.k==='wave')shock(+q.x,+q.y,String(q.by))})
@@ -2910,11 +2911,11 @@ $('tr-ctl').hidden=EDIT;
   /* ---- Party car modes on walled fields: Car Soccer, Tag, King of the Hill, Pizza Delivery Rush.
      Same car controls as bumper cars (W / S / A / D, Space boost). Fields have walls, so nobody falls off.
      Online: every player drives their own car; the host runs the ball, the rules, the score and the bots. ---- */
-  const PGM={soccer:'Car Soccer',tag:'Tag',koth:'King of the Hill',pizza:'Pizza Delivery Rush'};
+  const PGM={soccer:'Car Soccer',tag:'Tag',koth:'King of the Hill',pizza:'Pizza Delivery Rush',tanks:'Pixel Tanks'};
   const PX0=8,PX1=232,PY0=20,PY1=220,PCX=120,PCY=120;
   let pgm='soccer',pteam=2,pbots=3,PS=null,partyOn=false;
   const PMINE=g=>{const P=G().party||(G().party={});return P[g]||(P[g]=[])};
-  const OFFP={soccer:[],tag:[],koth:[],pizza:[]};
+  const OFFP={soccer:[],tag:[],koth:[],pizza:[],tanks:[]};
   const pf=(o)=>Object.assign({grip:5,floor:'#1d3b2a',edge:'#ffffff',obs:[],goal:60,hills:[[120,120]],shop:[120,120],houses:[[40,40],[200,40],[40,200],[200,200]]},o);
   const PFIELDS={
     soccer:[pf({gm:'soccer',n:'Neon Pitch',floor:'#1d3b2a',goal:60}),pf({gm:'soccer',n:'Pillar Park',floor:'#203a4a',edge:'#26f0e0',goal:56,obs:[{t:'post',x:80,y:80,r:7},{t:'post',x:160,y:80,r:7},{t:'post',x:80,y:160,r:7},{t:'post',x:160,y:160,r:7}]}),
@@ -2925,7 +2926,10 @@ $('tr-ctl').hidden=EDIT;
       pf({gm:'koth',n:'Slippery Summit',floor:'#bfe6ff',edge:'#3a6ea5',grip:2.6,hills:[[120,120],[70,120],[170,120]]})],
     pizza:[pf({gm:'pizza',n:'Pizza Town',floor:'#33402a',edge:'#ffb000',shop:[120,120],houses:[[34,40],[206,40],[34,200],[206,200],[120,36],[120,204]],obs:[{t:'wall',x:60,y:76,w:30,h:14},{t:'wall',x:150,y:150,w:30,h:14}]}),
       pf({gm:'pizza',n:'Neon Strip',floor:'#2a2a3e',edge:'#26f0e0',shop:[40,120],houses:[[200,40],[200,90],[200,150],[200,200],[120,40],[120,200]],obs:[{t:'wall',x:90,y:112,w:60,h:16}]}),
-      pf({gm:'pizza',n:'Snowy Suburbs',floor:'#dfe9f2',edge:'#5a7da0',grip:2.8,shop:[120,200],houses:[[40,40],[120,40],[200,40],[40,120],[200,120]]})]};
+      pf({gm:'pizza',n:'Snowy Suburbs',floor:'#dfe9f2',edge:'#5a7da0',grip:2.8,shop:[120,200],houses:[[40,40],[120,40],[200,40],[40,120],[200,120]]})],
+    tanks:[pf({gm:'tanks',n:'Bunker',floor:'#2a3320',edge:'#9acd32',obs:[{t:'wall',x:60,y:60,w:40,h:10},{t:'wall',x:140,y:170,w:40,h:10},{t:'wall',x:170,y:60,w:10,h:40},{t:'wall',x:60,y:140,w:10,h:40},{t:'post',x:120,y:120,r:10}]}),
+      pf({gm:'tanks',n:'Maze Yard',floor:'#262a3a',edge:'#ff9a3c',obs:[{t:'wall',x:40,y:70,w:70,h:8},{t:'wall',x:130,y:70,w:70,h:8},{t:'wall',x:40,y:162,w:70,h:8},{t:'wall',x:130,y:162,w:70,h:8},{t:'wall',x:116,y:96,w:8,h:48}]}),
+      pf({gm:'tanks',n:'Ice Base',floor:'#bfe6ff',edge:'#3a6ea5',grip:2.6,obs:[{t:'post',x:80,y:80,r:9},{t:'post',x:160,y:80,r:9},{t:'post',x:80,y:160,r:9},{t:'post',x:160,y:160,r:9}]})]};
   const HEXP=/^#[0-9a-f]{6}$/i,inF=(p)=>Array.isArray(p)&&p.length===2&&p.every(v=>Number.isFinite(v)&&v>=12&&v<=228);
   function obsOk(L){const n=Number.isFinite;return Array.isArray(L)&&L.length<=24&&L.every(o=>o&&(o.t==='post'&&[o.x,o.y,o.r].every(n)&&o.r>=4&&o.r<=20||o.t==='wall'&&[o.x,o.y,o.w,o.h].every(n)&&o.w>=4&&o.h>=4&&o.w<=200&&o.h<=200)&&o.x>=0&&o.x<=240&&o.y>=0&&o.y<=240)}
   function okField(d){return !!d&&typeof d.n==='string'&&d.n.length>0&&d.n.length<=24&&PGM[d.gm]&&Number.isFinite(d.grip)&&d.grip>=1.2&&d.grip<=8&&HEXP.test(d.floor)&&HEXP.test(d.edge)&&obsOk(d.obs)
@@ -2947,9 +2951,9 @@ $('tr-ctl').hidden=EDIT;
     const n=Math.max(1,L.length),a=i/n*6.283-1.571,x=PCX+Math.cos(a)*78,y=PCY+Math.sin(a)*78;return {x,y,a:Math.atan2(PCY-y,PCX-x),v:0,vx:0,vy:0,seg:0,bt:0,bc:0}}
   function pInit(){const L=cars.filter(r=>!r.gone);
     PS={t:0,sc:{},kick:0,pause:0,over:false,ball:{x:PCX,y:PCY,vx:0,vy:0},it:null,itT:{},imm:{},rd:1,rt:0,hi:0,ht:0,ca:{},sendT:0,last:''};
-    L.forEach(r=>{r.car=spawnAt(r);PS.sc[r.id]=0;PS.ca[r.id]=[]});if(M.gm==='soccer'){PS.sc.t0=0;PS.sc.t1=0}
+    PS.hp={};PS.bul=[];PS.bid=1;L.forEach(r=>{r.car=spawnAt(r);PS.sc[r.id]=0;PS.ca[r.id]=[];PS.hp[r.id]=3;r.out=0;r.fcd=0});if(M.gm==='soccer'){PS.sc.t0=0;PS.sc.t1=0}
     if(M.gm==='tag'){PS.it=L[Math.random()*L.length|0].id;PS.imm={}}}
-  function kickoff(){PS.kick++;PS.pause=1.4;PS.ball={x:PCX,y:PCY,vx:0,vy:0};cars.forEach(r=>{if(!r.remote&&!r.gone)r.car=spawnAt(r)})}
+  function kickoff(){if(PS.hp)cars.forEach(r=>{PS.hp[r.id]=3;r.out=0});PS.bul=[];PS.kick++;PS.pause=1.4;PS.ball={x:PCX,y:PCY,vx:0,vy:0};cars.forEach(r=>{if(!r.remote&&!r.gone)r.car=spawnAt(r)})}
   const steer=(c,tx,ty,o)=>{let e=Math.atan2(ty-c.y,tx-c.x)-c.a;e=Math.atan2(Math.sin(e),Math.cos(e));const back=o&&o.back&&Math.abs(e)>2.2;
     return {l:(back?e>0:e<-.1)?1:0,r:(back?e<0:e>.1)?1:0,f:back?0:1,k:back?1:0,u:o&&o.boost&&Math.abs(e)<.2?1:0,b:0}};
   function partyBot(r,dt){const c=r.car;r.think=(r.think||0)-dt;if(r.think>0&&r.k)return r.k;r.think=.05+.12*(1-r.skill)+Math.random()*.04;
@@ -2966,6 +2970,9 @@ $('tr-ctl').hidden=EDIT;
         else{r.wx=r.wx||[PCX,PCY];if(Math.hypot(r.wx[0]-c.x,r.wx[1]-c.y)<20)r.wx=[PX0+30+Math.random()*180,PY0+30+Math.random()*160];k=steer(c,r.wx[0],r.wx[1])}}}
     else if(M.gm==='koth'){const h=M.hills[PS.hi%M.hills.length],inH=Math.hypot(h[0]-c.x,h[1]-c.y)<24,t=near(x=>Math.hypot(h[0]-x.T.x,h[1]-x.T.y)<26);
       k=inH&&t?steer(c,t.T.x,t.T.y,{boost:Math.random()<r.skill*.3}):steer(c,h[0],h[1]);if(inH&&!t){k.f=Math.random()<.4?1:0}}
+    else if(M.gm==='tanks'){const t=near(x=>!x.o.out);if(!t)k=steer(c,PCX,PCY);else{const a=Math.atan2(t.T.y-c.y,t.T.x-c.x);let e=a-c.a;e=Math.atan2(Math.sin(e),Math.cos(e));
+        const clear=!(M.obs||[]).some(o=>{for(let q=.15;q<1;q+=.15){const x=c.x+(t.T.x-c.x)*q,y=c.y+(t.T.y-c.y)*q;if(o.t==='post'?Math.hypot(o.x-x,o.y-y)<o.r+2:x>o.x-2&&x<o.x+o.w+2&&y>o.y-2&&y<o.y+o.h+2)return true}return false});
+        if(clear&&t.d<170){k={l:e<-.05?1:0,r:e>.05?1:0,f:t.d>80?1:0,k:t.d<40?1:0,u:Math.abs(e)<.2&&Math.random()<.4+r.skill*.6?1:0,b:0}}else k=steer(c,t.T.x,t.T.y)}}
     else{const mine=PS.ca[r.id]||[];const thief=mine.length<3?near(x=>(PS.ca[x.o.id]||[]).length>0):null;
       if(thief&&thief.d<45&&Math.random()<r.skill)k=steer(c,thief.T.x,thief.T.y,{boost:true});
       else if(mine.length){const hs=mine.map(i=>M.houses[i]).sort((a,b)=>Math.hypot(a[0]-c.x,a[1]-c.y)-Math.hypot(b[0]-c.x,b[1]-c.y))[0];k=steer(c,hs[0],hs[1])}
@@ -3000,6 +3007,8 @@ $('tr-ctl').hidden=EDIT;
     else if(g==='koth'){PS.ht+=dt;if(PS.ht>=15){PS.ht=0;PS.hi=(PS.hi+1+(M.hills.length>2?Math.random()*(M.hills.length-1)|0:0))%M.hills.length;PS.bm='H'+PS.t.toFixed(0);if(M.hills.length>1){msg='THE HILL MOVED!';msgT=1}}
       const h=M.hills[PS.hi%M.hills.length],inn=L.filter(r=>{const T=carOf(r);return Math.hypot(h[0]-T.x,h[1]-T.y)<24});PS.cont=inn.length>1;
       if(inn.length===1){pScore(inn[0].id,dt);if(PS.sc[inn[0].id]>=30)return pEnd()}if(PS.t>=150)return pEnd()}
+    else if(g==='tanks'){const al=L.filter(r=>!r.out);if(al.length<=1&&L.length>1&&PS.pause<=0){const w=al[0];if(w)pScore(w.id,1);msg=w?(w.isMe?'YOU WIN THE ROUND!':w.name.toUpperCase().slice(0,10)+' WINS'):'DRAW!';msgT=1.6;PS.bm='R'+PS.rd;w&&w.isMe?jingle():beep(330,0,.15);
+        if(w&&PS.sc[w.id]>=3)return pEnd();PS.rd++;kickoff()}}
     else if(g==='pizza'){for(const r of L){const T=carOf(r),ca=PS.ca[r.id]||(PS.ca[r.id]=[]);
         if(ca.length<3&&Math.hypot(M.shop[0]-T.x,M.shop[1]-T.y)<18&&!(r.shopCd>PS.t)){r.shopCd=PS.t+.6;let h;do{h=Math.random()*M.houses.length|0}while(ca.includes(h)&&ca.length<M.houses.length);ca.push(h);if(r.isMe){msg='PIZZA '+ca.length+'/3';msgT=.6;beep(988,0,.06)}}
         const k=ca.findIndex(i=>Math.hypot(M.houses[i][0]-T.x,M.houses[i][1]-T.y)<15);if(k>=0){ca.splice(k,1);pScore(r.id,1);if(r.isMe){msg='DELIVERED! '+PS.sc[r.id];msgT=.8;beep(1318,0,.08);beep(1568,.08,.1)}if(PS.sc[r.id]>=8)return pEnd()}}
@@ -3007,25 +3016,40 @@ $('tr-ctl').hidden=EDIT;
         const va=Math.hypot(A.vx,A.vy),vb=Math.hypot(B.vx,B.vy),[att,vic]=va>=vb?[a,b]:[b,a];if(Math.max(va,vb)<35)continue;const vc=PS.ca[vic.id]||[];if(!vc.length||(PS.ca[att.id]||[]).length>=3)continue;
         (PS.stealCd||(PS.stealCd={}))[key]=PS.t+1.2;PS.ca[att.id].push(vc.pop());if(att.isMe){msg='STOLE A PIZZA!';msgT=.9}else if(vic.isMe){msg='PIZZA STOLEN!';msgT=.9}beep(300,0,.1,'square')}
       if(PS.t>=150)return pEnd()}}
+  /* Pixel Tanks: Space fires a shell that bounces twice off walls; 3 hits and you're out; last tank wins the round, first to 3 */
+  function fire(r){const c=r.car;r.fcd=.7;const b={id:(r.isMe?net.myId||'me':r.id)+':'+(PS.bid++),by:r.isMe?(mode==='online'?net.myId:r.id):r.id,x:c.x+Math.cos(c.a)*9,y:c.y+Math.sin(c.a)*9,vx:Math.cos(c.a)*150,vy:Math.sin(c.a)*150,b:2,t:0};
+    PS.bul.push(b);if(mode==='online')net.send('shot',{id:b.id,by:b.by,x:+b.x.toFixed(1),y:+b.y.toFixed(1),vx:+b.vx.toFixed(1),vy:+b.vy.toFixed(1)});c.kx=(c.kx||0)-Math.cos(c.a)*20;c.ky=(c.ky||0)-Math.sin(c.a)*20;if(r.isMe)beep(180,0,.08,'square')}
+  function bulStep(dt){const host=auth();
+    for(const b of PS.bul){b.t+=dt;for(let k=0;k<3;k++){const ox=b.x,oy=b.y;b.x+=b.vx*dt/3;b.y+=b.vy*dt/3;let hit=false;
+        if(b.x<PX0||b.x>PX1){b.vx=-b.vx;b.x=ox;hit=true}if(b.y<PY0||b.y>PY1){b.vy=-b.vy;b.y=oy;hit=true}
+        for(const o of M.obs||[]){if(o.t==='post'){const dx=b.x-o.x,dy=b.y-o.y,d=Math.hypot(dx,dy);if(d<o.r+1){const nx=dx/d,ny=dy/d,vn=b.vx*nx+b.vy*ny;b.vx-=2*vn*nx;b.vy-=2*vn*ny;b.x=ox;b.y=oy;hit=true}}
+          else if(b.x>o.x-1&&b.x<o.x+o.w+1&&b.y>o.y-1&&b.y<o.y+o.h+1){if(ox<=o.x-1||ox>=o.x+o.w+1)b.vx=-b.vx;else b.vy=-b.vy;b.x=ox;b.y=oy;hit=true}}
+        if(hit){b.b--;if(b.b<0){b.dead=1;break}}
+        if(host)for(const r of cars){if(r.gone||r.out||b.t<.08&&(r.isMe?(mode==='online'?net.myId:r.id):r.id)===b.by)continue;const T=carOf(r);if(Math.hypot(T.x-b.x,T.y-b.y)<6){b.dead=1;PS.hp[r.id]=(PS.hp[r.id]||3)-1;
+            sparks.push(...Array.from({length:8},()=>[b.x,b.y,(Math.random()-.5)*70,(Math.random()-.5)*70,.4]));beep(r.isMe?110:200,0,.1,'square');
+            if(PS.hp[r.id]<=0){r.out=1;if(r.isMe){msg='YOU GOT BLOWN UP!';msgT=1.2}beep(70,0,.3,'sawtooth')}break}}
+        if(b.dead)break}}
+    PS.bul=PS.bul.filter(b=>!b.dead&&b.t<3)}
   function stepParty(dt){
     if(phase==='count'){cd-=dt;const s=Math.ceil(cd);if(s!==lastBeep&&s>0){lastBeep=s;beep(440,0,.1)}if(cd<=0){phase='go';raceT=0;beep(880,0,.2)}return}
     if(phase!=='go')return;raceT+=dt;if(PS.pause>0)PS.pause-=dt;
     const Z={l:0,r:0,f:0,k:0,u:0,b:0};
     for(const r of cars){if(r.gone)continue;
       if(r.remote){const k=Math.min(1,dt*12);r.x+=(r.tx-r.x)*k;r.y+=(r.ty-r.y)*k;let da=r.ta-r.a;da=Math.atan2(Math.sin(da),Math.cos(da));r.a+=da*k;continue}
-      const k=PS.pause>0?Z:r.bot?partyBot(r,dt):keys;const keep=SPD;if(M.gm==='tag'&&PS.it===r.id)SPD*=1.08;bstep(r,k,dt);SPD=keep;wallKeep(r.car,5,false)}
-    collide();if(M.gm==='soccer')ballStep(dt);
+      if(r.out)continue;let k=PS.pause>0?Z:r.bot?partyBot(r,dt):keys;if(M.gm==='tanks'){r.fcd=(r.fcd||0)-dt;if(k.u&&r.fcd<=0&&phase==='go')fire(r);k=Object.assign({},k,{u:0})}const keep=SPD;if(M.gm==='tag'&&PS.it===r.id)SPD*=1.08;bstep(r,k,dt);SPD=keep;wallKeep(r.car,5,false)}
+    collide();if(M.gm==='soccer')ballStep(dt);if(M.gm==='tanks')bulStep(dt);
     if(auth())pRules(dt);
     if(mode==='online'){net.tick(dt);if(net.host()){PS.sendT-=dt;if(PS.sendT<=0||PS.over){PS.sendT=.1;net.send('pst',pPack())}}}}
-  function pPack(){const B=PS.ball;return {t:+PS.t.toFixed(2),sc:PS.sc,k:PS.kick,p:+PS.pause.toFixed(2),b:[+B.x.toFixed(1),+B.y.toFixed(1),+B.vx.toFixed(1),+B.vy.toFixed(1)],it:PS.it,imm:Object.keys(PS.imm),rd:PS.rd,rt:+PS.rt.toFixed(1),hi:PS.hi,ht:+PS.ht.toFixed(1),ca:PS.ca,ov:PS.over?1:0,m:PS.bm||''}}
+  function pPack(){const B=PS.ball;return {t:+PS.t.toFixed(2),sc:PS.sc,k:PS.kick,p:+PS.pause.toFixed(2),b:[+B.x.toFixed(1),+B.y.toFixed(1),+B.vx.toFixed(1),+B.vy.toFixed(1)],it:PS.it,imm:Object.keys(PS.imm),rd:PS.rd,rt:+PS.rt.toFixed(1),hi:PS.hi,ht:+PS.ht.toFixed(1),ca:PS.ca,hp:PS.hp,ov:PS.over?1:0,m:PS.bm||''}}
   function pApply(q){if(!PS||!M||!M.party||!q||net.host())return;const num=v=>Number.isFinite(+v)?+v:0;
     PS.t=num(q.t);if(q.sc&&typeof q.sc==='object'){const o={};for(const k in q.sc)o[String(k).slice(0,64)]=num(q.sc[k]);PS.sc=o}
     if(Array.isArray(q.b)&&q.b.length===4){const B=PS.ball;B.x+=(num(q.b[0])-B.x)*.6;B.y+=(num(q.b[1])-B.y)*.6;B.vx=num(q.b[2]);B.vy=num(q.b[3])}
     if(num(q.k)!==PS.kick){PS.kick=num(q.k);PS.ball={x:PCX,y:PCY,vx:0,vy:0};cars.forEach(r=>{if(!r.remote&&!r.gone)r.car=spawnAt(r)})}
     PS.pause=num(q.p);PS.it=q.it==null?null:String(q.it);PS.imm={};(Array.isArray(q.imm)?q.imm:[]).forEach(k=>PS.imm[String(k)]=1);PS.rd=num(q.rd)||1;PS.rt=num(q.rt);PS.hi=num(q.hi)|0;PS.ht=num(q.ht);
     if(q.ca&&typeof q.ca==='object'){const o={};for(const k in q.ca)o[String(k).slice(0,64)]=(Array.isArray(q.ca[k])?q.ca[k]:[]).slice(0,3).map(v=>v|0).filter(v=>v>=0&&v<M.houses.length);PS.ca=o}
-    if(q.m&&String(q.m)!==PS.lastM){PS.lastM=String(q.m);const k=PS.lastM[0];if(k==='G'){const myT='t'+(me?me.team:0);msg=(PS.sc[myT]||0)!==(PS.prevMy||0)?'GOAL!':'THEY SCORE';PS.prevMy=PS.sc[myT]||0;beep(880,0,.1)}else if(k==='R'){msg='ROUND OVER';beep(220,0,.2)}else if(k==='H')msg='THE HILL MOVED!';msgT=1.2}
+    if(q.m&&String(q.m)!==PS.lastM){PS.lastM=String(q.m);const k=PS.lastM[0];if(k==='R'&&M.gm==='tanks'){msg='ROUND OVER';PS.bul=[]}else if(k==='G'){const myT='t'+(me?me.team:0);msg=(PS.sc[myT]||0)!==(PS.prevMy||0)?'GOAL!':'THEY SCORE';PS.prevMy=PS.sc[myT]||0;beep(880,0,.1)}else if(k==='R'){msg='ROUND OVER';beep(220,0,.2)}else if(k==='H')msg='THE HILL MOVED!';msgT=1.2}
     if(M.gm==='tag'&&me&&PS.it===me.id&&PS.prevIt!==me.id){msg="YOU'RE IT!";msgT=1;beep(660,0,.08)}PS.prevIt=PS.it;
+    if(q.hp&&typeof q.hp==='object'){const o={};for(const k in q.hp)o[String(k).slice(0,64)]=q.hp[k]|0;PS.hp=o;cars.forEach(r=>{const dead=(PS.hp[r.id]!=null&&PS.hp[r.id]<=0);if(dead&&!r.out&&r.isMe){msg='YOU GOT BLOWN UP!';msgT=1.2}r.out=dead?1:0})}
     if(q.ov&&!PS.over)pEnd()}
   function drawField(d,editing){c.fillStyle='#000';c.fillRect(0,0,240,240);c.fillStyle=d.floor;c.fillRect(PX0,PY0,PX1-PX0,PY1-PY0);
     c.strokeStyle='#ffffff18';for(let x=PX0;x<=PX1;x+=12){c.beginPath();c.moveTo(x,PY0);c.lineTo(x,PY1);c.stroke()}for(let y=PY0;y<=PY1;y+=12){c.beginPath();c.moveTo(PX0,y);c.lineTo(PX1,y);c.stroke()}
@@ -3042,29 +3066,36 @@ $('tr-ctl').hidden=EDIT;
   function drawParty(){drawField(M);c.font='8px "Press Start 2P",monospace';
     sparks=sparks.filter(p=>(p[4]-=1/60)>0);sparks.forEach(p=>{p[0]+=p[2]/60;p[1]+=p[3]/60;c.fillStyle=p[4]>.3?'#fff8c0':'#ffb000';c.fillRect(p[0]|0,p[1]|0,2,2)});
     const L=cars.length?cars.filter(r=>!r.gone):[];
-    L.forEach(r=>{const T=r.remote?r:r.car;const col=M.gm==='soccer'?(r.team?'#26f0e0':'#ff2fa0'):r.color;drawCar(T.x,T.y,T.a,col);
+    L.forEach(r=>{const T=r.remote?r:r.car;const col=M.gm==='soccer'?(r.team?'#26f0e0':'#ff2fa0'):r.color;
+      if(M.gm==='tanks'){c.save();c.translate(T.x|0,T.y|0);c.rotate(T.a);c.fillStyle='#000';c.fillRect(-7,-6,14,12);c.fillStyle=r.out?'#444':col;c.fillRect(-6,-5,12,10);c.fillStyle='#222';c.fillRect(-6,-6,12,2);c.fillRect(-6,4,12,2);
+        c.fillStyle=r.out?'#333':'#111';c.fillRect(-2,-2,5,4);c.fillRect(2,-1,8,2);c.restore();
+        if(!r.out&&PS){const hp=PS.hp[r.id]==null?3:PS.hp[r.id];for(let q=0;q<3;q++){c.fillStyle=q<hp?'#7cff4f':'#552';c.fillRect(T.x-5+q*4,T.y+8,3,2)}}
+        if(r.isMe&&L.length>1&&!r.out){c.fillStyle='#ffe259';c.beginPath();c.moveTo(T.x-3,T.y-14);c.lineTo(T.x+3,T.y-14);c.lineTo(T.x,T.y-10);c.fill()}return}
+      drawCar(T.x,T.y,T.a,col);
       if(M.gm==='soccer'&&!r.isMe){c.fillStyle=r.color;c.fillRect(T.x-1,T.y-1,2,2)}
       if(PS&&M.gm==='tag'&&PS.it===r.id){c.fillStyle='#ff2fa0';c.font='6px "Press Start 2P",monospace';c.textAlign='center';c.fillText('IT',T.x,T.y-9);c.strokeStyle='#ff2fa0';c.beginPath();c.arc(T.x,T.y,9,0,6.283);c.stroke()}
       if(PS&&M.gm==='tag'&&PS.imm[r.id]){c.strokeStyle='#ffffff88';c.setLineDash([2,2]);c.beginPath();c.arc(T.x,T.y,8,0,6.283);c.stroke();c.setLineDash([])}
       if(PS&&M.gm==='pizza'){const n=(PS.ca[r.id]||[]).length;for(let k=0;k<n;k++){c.fillStyle='#000';c.fillRect(T.x-6+k*4,T.y-11,4,4);c.fillStyle='#ffb000';c.fillRect(T.x-5+k*4,T.y-10,2,2)}}
       if(r.isMe&&L.length>1){c.fillStyle='#ffe259';c.beginPath();c.moveTo(T.x-3,T.y-14);c.lineTo(T.x+3,T.y-14);c.lineTo(T.x,T.y-10);c.fill()}
       if(!r.remote&&r.car.bt>0){c.fillStyle='#ffb000';c.fillRect(T.x-Math.cos(T.a)*8-1,T.y-Math.sin(T.a)*8-1,3,3)}});
+    if(M.gm==='tanks'&&PS)PS.bul.forEach(b=>{c.fillStyle='#fff8c0';c.fillRect(b.x-1.5,b.y-1.5,3,3);c.fillStyle='#ffb000';c.fillRect(b.x-Math.sign(b.vx)*2-.5,b.y-Math.sign(b.vy)*2-.5,1,1)});
     if(M.gm==='soccer'){const B=PS?PS.ball:{x:PCX,y:PCY};c.fillStyle='#0006';c.beginPath();c.arc(B.x+1,B.y+2,6,0,6.283);c.fill();c.fillStyle='#fff';c.beginPath();c.arc(B.x,B.y,6,0,6.283);c.fill();c.fillStyle='#111';c.fillRect(B.x-2,B.y-2,4,4);c.fillRect(B.x-5,B.y-1,2,2);c.fillRect(B.x+3,B.y,2,2)}
     c.font='8px "Press Start 2P",monospace';c.textAlign='left';
     if(PS&&cars.length){c.fillStyle='#000c';c.fillRect(0,0,240,16);const s=id=>PS.sc[id]||0,tm=v=>{v=Math.max(0,v|0);return (v/60|0)+':'+String(v%60).padStart(2,'0')};
       if(M.gm==='soccer'){txt(String(s('t0')),100,11,'#ff2fa0','right');txt('-',120,11,'#fff');txt(String(s('t1')),140,11,'#26f0e0','left');txt(tm(180-PS.t),4,11,'#ffe259','left');txt(me?(me.team?'CYAN':'PINK'):'',236,11,me&&me.team?'#26f0e0':'#ff2fa0','right')}
       else if(M.gm==='tag'){const it=cars.find(r=>r.id===PS.it);txt('RND '+PS.rd+'/3',4,11,'#ffe259','left');txt(tm(45-PS.rt),120,11,'#fff');txt(it?(it.isMe?'YOU ARE IT':'IT: '+it.name.slice(0,7)):'',236,11,'#ff2fa0','right')}
+      else if(M.gm==='tanks'){txt('ROUND '+PS.rd,4,11,'#ffe259','left');txt('ALIVE '+cars.filter(r=>!r.gone&&!r.out).length,120,11,'#9ef6ff');txt('WINS '+(me?s(me.id):0)+'/3',236,11,'#ffe259','right')}
       else{const goal=M.gm==='koth'?30:8,lead=cars.filter(r=>!r.gone).sort((a,b)=>s(b.id)-s(a.id))[0];txt('YOU '+(me?Math.floor(s(me.id)):0)+'/'+goal,4,11,'#ffe259','left');txt(tm(150-PS.t),120,11,'#fff');if(lead)txt((lead.isMe?'TOP YOU':'TOP '+lead.name.slice(0,6))+' '+Math.floor(s(lead.id)),236,11,lead.color,'right')}}
     if(PS&&M.gm==='pizza'&&me&&(PS.ca[me.id]||[]).length&&phase==='go'){const T=me.car,hs=(PS.ca[me.id]).map(i=>M.houses[i]).sort((a,b)=>Math.hypot(a[0]-T.x,a[1]-T.y)-Math.hypot(b[0]-T.x,b[1]-T.y))[0],a=Math.atan2(hs[1]-T.y,hs[0]-T.x);
       c.fillStyle='#7cff4f';c.save();c.translate(T.x+Math.cos(a)*14,T.y+Math.sin(a)*14);c.rotate(a);c.beginPath();c.moveTo(4,0);c.lineTo(-3,-3);c.lineTo(-3,3);c.fill();c.restore()}
     if(phase==='count'){c.font='24px "Press Start 2P",monospace';txt(String(Math.ceil(cd)),120,130,'#ffe259');c.font='8px "Press Start 2P",monospace'}
     if(phase==='done'&&results){const R=results.filter(r=>!r.gone).slice(0,8),s=id=>PS.sc[id]||0;box(48,34+R.length*12);txt(msg||'RESULTS',120,62,'#ffe259');
       R.forEach((r,i)=>{txt(`${M.gm==='soccer'?(r.team?'C ':'P '):(i+1)+'. '}${r.isMe?'YOU':r.name.slice(0,10)}`,24,80+i*12,r.isMe?'#ffe259':M.gm==='soccer'?(r.team?'#26f0e0':'#ff2fa0'):r.color,'left');
-        txt(M.gm==='soccer'?'':M.gm==='tag'?s(r.id)+' lost':M.gm==='koth'?Math.floor(s(r.id))+' pts':s(r.id)+' 🍕',216,80+i*12,'#fff','right')})}
+        txt(M.gm==='soccer'?'':M.gm==='tag'?s(r.id)+' lost':M.gm==='koth'?Math.floor(s(r.id))+' pts':M.gm==='tanks'?s(r.id)+' wins':s(r.id)+' 🍕',216,80+i*12,'#fff','right')})}
     else if(msgT>0){box(104,24);txt(msg,120,120,'#ffe259')}
     else if(phase==='idle'){box(56,128);txt(mode==='online'?(net.room?'ROOM '+net.room:PGM[pgm].toUpperCase()):PGM[pgm].toUpperCase(),120,72,'#ffe259');txt(M.name.toUpperCase().slice(0,22),120,86,'#9ef6ff');c.font='7px "Press Start 2P",monospace';
-      const H={soccer:['push the ball into','the other goal','first to 5 or 3:00'],tag:['bump someone to pass IT','IT when time runs out','loses the round · 3 rounds'],koth:['hold the glowing hill','alone to score','first to 30 · hill moves'],pizza:['grab pizzas at the shop','deliver to green houses','ram players to steal · 8 wins']}[pgm];
-      H.forEach((t,i)=>txt(t,120,104+i*12));txt('W/S drive  A/D steer  SPACE boost',120,146,'#ff6ad5');
+      const H={soccer:['push the ball into','the other goal','first to 5 or 3:00'],tag:['bump someone to pass IT','IT when time runs out','loses the round · 3 rounds'],koth:['hold the glowing hill','alone to score','first to 30 · hill moves'],pizza:['grab pizzas at the shop','deliver to green houses','ram players to steal · 8 wins'],tanks:['SPACE fires a bouncing shell','3 hits and you\'re out','last tank wins · first to 3']}[pgm];
+      H.forEach((t,i)=>txt(t,120,104+i*12));txt(pgm==='tanks'?'W/S drive  A/D turn  SPACE fire':'W/S drive  A/D steer  SPACE boost',120,146,'#ff6ad5');
       c.font='8px "Press Start 2P",monospace';txt(mode==='online'?(net.room?(net.host()?'press start':'waiting for host'):'make or join a room'):'press start',120,170)}
     c.textAlign='left'}
   function startParty(){const sk={'0.7':.45,'1':.65,'1.3':.8,'1.65':.95}[String(SPD)];
@@ -3079,7 +3110,7 @@ $('tr-ctl').hidden=EDIT;
     else while(R.length<Math.min(8,humans.length+pbots))R.push({id:'pb'+b,name:BN[b++%7]+' Bot',team:0,bot:1});return R}
   /* ---- party field editor (one editor for all four modes; markers change with the mode) ---- */
   const ped={d:null,tool:'post',drag:null,
-    blank(){return pf({gm:pgm,n:'My '+{soccer:'pitch',tag:'tag field',koth:'hill field',pizza:'pizza town'}[pgm],floor:{soccer:'#1d3b2a',tag:'#3a2a5e',koth:'#2e3a5e',pizza:'#33402a'}[pgm],edge:'#ffffff',hills:[[120,120],[60,64],[180,176]]})},
+    blank(){return pf({gm:pgm,n:'My '+{soccer:'pitch',tag:'tag field',koth:'hill field',pizza:'pizza town',tanks:'tank arena'}[pgm],floor:{soccer:'#1d3b2a',tag:'#3a2a5e',koth:'#2e3a5e',pizza:'#33402a',tanks:'#2a3320'}[pgm],edge:'#ffffff',hills:[[120,120],[60,64],[180,176]]})},
     open(){if(!this.d||this.d.gm!==pgm)this.d=this.blank();this.ui();this.apply()},
     apply(){M=buildField(this.d);cars=[];me=null;phase='idle';PS=null;this.check()},
     at(e){const r=cv.getBoundingClientRect();return [Math.max(12,Math.min(228,Math.round((e.clientX-r.left)/r.width*240/4)*4)),Math.max(24,Math.min(216,Math.round((e.clientY-r.top)/r.height*240/4)*4))]},
@@ -3719,9 +3750,10 @@ $('tr-ctl').hidden=EDIT;
   const MODES={race:{p:'tr',sub:[['solo','Time trial'],['ai','vs AI'],['online','Online']]},bump:{p:'tr',sub:[['bump','vs AI'],['bumpon','Online'],['royale','Bump Royale'],['royaleon','Royale online'],['bedit','Arena editor']]},
     duel:{p:'fe',sub:[['cpu','vs CPU'],['online','Online'],['edit','Map editor']]},
     soccer:{p:'tr',sub:[['soccer','vs AI'],['socceron','Online'],['socceredit','Editor']]},tag:{p:'tr',sub:[['tag','vs AI'],['tagon','Online'],['tagedit','Editor']]},
+    tanks:{p:'tr',sub:[['tanks','vs AI'],['tankson','Online'],['tanksedit','Editor']]},
     tron:{p:'gd',sub:[['tron','vs AI'],['tronon','Online'],['tronedit','Editor']]},snake:{p:'gd',sub:[['snake','vs AI'],['snakeon','Online'],['snakeedit','Editor']]},
     koth:{p:'tr',sub:[['koth','vs AI'],['kothon','Online'],['kothedit','Editor']]},pizza:{p:'tr',sub:[['pizza','vs AI'],['pizzaon','Online'],['pizzaedit','Editor']]},edit:{p:'tr',sub:[]}};
-  const cur={race:'solo',bump:'bump',duel:'cpu',edit:'edit',tron:'tron',snake:'snake',soccer:'soccer',tag:'tag',koth:'koth',pizza:'pizza'};let tab='race';
+  const cur={race:'solo',bump:'bump',duel:'cpu',edit:'edit',tron:'tron',snake:'snake',tanks:'tanks',soccer:'soccer',tag:'tag',koth:'koth',pizza:'pizza'};let tab='race';
   function pick(g,sub){tab=g;if(sub)cur[g]=sub;const m=MODES[g];
     const T=$('tr-mode'),F=$('fe-mode');                    // leaving a game: drop any online room it was in
     if(m.p!=='tr'&&(T.value==='online'||/on$/.test(T.value))){T.value='solo';T.dispatchEvent(new Event('change'))}
@@ -3748,11 +3780,11 @@ $('tr-ctl').hidden=EDIT;
           ['Bumper Cars',[['bump','bump','Bumper cars vs AI','Knock everyone off the arena (W / S / A / D, Space boost)'],['bump','royale','Bump Royale','16 cars, power-ups and traps. Last car standing']]],
           ['Pixel Duel',[['duel','cpu','Pixel Duel vs CPU','Swords, spears and guns. Keyboard only (PC)']]],
           ['Party cars',[['soccer','soccer','Car Soccer','Push a giant ball into goals, 1v1 to 4v4'],['tag','tag','Tag','Bump to pass IT. Don\'t be IT when time runs out'],['koth','koth','King of the Hill','Hold the moving hill alone to score'],['pizza','pizza','Pizza Delivery Rush','Deliver pizzas, ram rivals to steal theirs']]],
-          ['Neon arcade',[['tron','tron','Vapor Tron','Light-cycles: your trail is a wall. Up to 16'],['snake','snake','Snake Royale','Up to 16 snakes, eat pellets, cut them off']]]],
+          ['Neon arcade',[['tron','tron','Vapor Tron','Light-cycles: your trail is a wall. Up to 16'],['snake','snake','Snake Royale','Up to 16 snakes, eat pellets, cut them off'],['tanks','tanks','Pixel Tanks','Top-down tanks with bouncing shells']]]],
     multi:[['Online rooms',[['race','online','Online race','Make or join a room with a code'],['bump','bumpon','Online bumper cars','Rooms with friends, bots optional'],['bump','royaleon','Bump Royale online','Up to 16 players, bots fill empty spots'],['duel','online','Online Pixel Duel','1v1 rooms (PC)']]],
       ['Party cars online',[['soccer','socceron','Car Soccer online','Teams up to 4v4, bots fill'],['tag','tagon','Tag online','Up to 8 players'],['koth','kothon','King of the Hill online','Up to 8 players'],['pizza','pizzaon','Pizza Rush online','Up to 8 players']]],
-      ['Neon arcade online',[['tron','tronon','Vapor Tron online','Up to 16 riders, bots fill'],['snake','snakeon','Snake Royale online','Up to 16 snakes, bots fill']]]],
-    custom:[['Editors',[['edit','edit','Track editor','Draw a racing track, test drive, share codes'],['bump','bedit','Arena editor','Shape, grip, shrink, posts and walls'],['duel','edit','Pixel Duel map editor','Blocks, platforms, spawns, background'],['soccer','socceredit','Soccer pitch editor','Goal size, posts, walls, colors'],['tag','tagedit','Tag field editor','Posts, walls, grip, colors'],['koth','kothedit','Hill field editor','Place up to 6 hills'],['pizza','pizzaedit','Pizza town editor','Shop, houses, walls'],['tron','tronedit','Vapor Tron map editor','Paint walls on the grid'],['snake','snakeedit','Snake Royale map editor','Paint walls on the grid']]],
+      ['Neon arcade online',[['tron','tronon','Vapor Tron online','Up to 16 riders, bots fill'],['snake','snakeon','Snake Royale online','Up to 16 snakes, bots fill'],['tanks','tankson','Pixel Tanks online','Up to 8 tanks, bots fill']]]],
+    custom:[['Editors',[['edit','edit','Track editor','Draw a racing track, test drive, share codes'],['bump','bedit','Arena editor','Shape, grip, shrink, posts and walls'],['duel','edit','Pixel Duel map editor','Blocks, platforms, spawns, background'],['soccer','socceredit','Soccer pitch editor','Goal size, posts, walls, colors'],['tag','tagedit','Tag field editor','Posts, walls, grip, colors'],['koth','kothedit','Hill field editor','Place up to 6 hills'],['pizza','pizzaedit','Pizza town editor','Shop, houses, walls'],['tron','tronedit','Vapor Tron map editor','Paint walls on the grid'],['snake','snakeedit','Snake Royale map editor','Paint walls on the grid'],['tanks','tanksedit','Pixel Tanks arena editor','Walls and posts for shells to bounce off']]],
             ['Your maps',[['race','solo','Play your tracks','Pick one of your tracks in Options',1],['bump','bump','Play your arenas','Pick one of your arenas in Options',1],['duel','cpu','Play your duel maps','Pick one of your maps in Options',1],['soccer','soccer','Play your party fields','Pick a ★ field in Options',1]]]]};
   const NAMES={};Object.values(ITEMS).forEach(gs=>gs.forEach(([,l])=>l.forEach(([g,sb,n])=>{if(!NAMES[g+'/'+sb])NAMES[g+'/'+sb]=n})));
   const isOnline=()=>/online|on$/.test(cur[tab]);
@@ -3787,7 +3819,7 @@ $('tr-ctl').hidden=EDIT;
 
 /* ---------- Vapor Frenzy community maps (maps.sql): share, review queue, official maps, plays + likes ---------- */
 {
-  const GN={track:'Tracks',arena:'Bumper arenas',duel:'Pixel Duel maps',soccer:'Soccer pitches',tag:'Tag fields',koth:'Hill fields',pizza:'Pizza towns',tron:'Vapor Tron maps',snake:'Snake Royale maps'};
+  const GN={track:'Tracks',arena:'Bumper arenas',duel:'Pixel Duel maps',soccer:'Soccer pitches',tag:'Tag fields',koth:'Hill fields',pizza:'Pizza towns',tron:'Vapor Tron maps',snake:'Snake Royale maps',tanks:'Tank arenas'};
   const C={game:'track',sort:'top',rows:[],mine:[],queue:[],qs:'pending',msg:'',busy:false};
   const V=()=>window.VFMAPS||{};
   const box=()=>$('vfm-list');

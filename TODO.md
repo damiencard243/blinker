@@ -45,7 +45,7 @@
   - [ ] Lava Rise (Pixel Duel, vertical scroll, rising lava, last alive wins)
   - [x] Vapor Tron (neon light-cycles, trails, crash = out)
   - [x] Snake Royale (8–16 snakes, pellets, cut each other off)
-  - [ ] Pixel Tanks (top-down tanks, bouncing shots)
+  - [x] Pixel Tanks (top-down tanks, bouncing shots)
 - [ ] **Blinker Showdown** (idea only): party mini-game, everyone holds a button for exactly 10.0 s without seeing the timer; closest wins
 - [ ] **Webcam rip detector**: a camera pop-up that spots when you take a hit and logs it (start/stop timing, then count it like a normal rip). All processing stays in the browser; video is never uploaded. Plan: MediaPipe face + hand tracking (device near lips = rip timer runs) + a vapor-cloud check, or a Teachable Machine model trained on your own clips. Ask before saving anything.
 - [ ] More games

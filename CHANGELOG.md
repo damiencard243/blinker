@@ -19,6 +19,7 @@ Live: https://damiencard243.github.io/blinker/ · Repo: damiencard243/blinker ·
   - **Pizza Delivery Rush**: grab up to 3 pizzas at the shop, deliver them to your green houses (arrow points the way), ram other cars hard to steal one; first to 8 or most after 2:30.
   - Field editor (Custom tab): posts, walls, grip, colors, plus goal size (soccer), up to 6 hills (KOTH), shop + up to 8 houses (pizza); save 20 per mode.
 - **Vapor Tron** (light-cycles; your trail is a wall; last rider wins, first to 3) and **Snake Royale** (up to 16 snakes, pellets make you grow, dead snakes turn into food, last alive or longest after 2:00 wins, first to 2): 80×60 neon grid, 1–15 bots (easy/normal/hard), online rooms up to 16 (host runs the game, bots fill), arrow keys/WASD or swipe/buttons, grid map editor (paint walls, brush size, colors, save 20, share codes, community upload). Maps: Open Grid, Pillars, Crossroads / Open Pit, Islands, Four Rooms.
+- **Pixel Tanks**: top-down tanks (W/S drive, A/D turn, Space or FIRE shoots a shell that bounces off walls twice), 3 hits and you're out, last tank wins the round, first to 3. Arenas: Bunker, Maze Yard, Ice Base. vs bots, online up to 8 (host decides hits), arena editor + community upload.
 
 ## Accounts
 - Log in with Discord OR a website account (email + password: sign up with a display name, confirm by email, log in, forgot password reset link, change password). Both save your whole save (stats, game progress, unlocks, custom tracks/arenas/duel maps, settings, Twitch channel) to the cloud.
