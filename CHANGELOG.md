@@ -26,7 +26,9 @@ Live: https://damiencard243.github.io/blinker/ · Repo: damiencard243/blinker ·
 - Chat moderation: owner + mods (MOD/OWNER badges), hide messages, timeouts and bans, word filter, report button, Mod panel. SQL in online.sql.
 
 ## Games
-- Minesweeper (pixel art), Neon Racer (dodger), Track Racer, Pixel Duel.
+- Minesweeper (pixel art) and Neon Racer (dodger): single-player, their own windows.
+- **Vapor Frenzy**: one window for the multiplayer games, with tabs: Racing (Time trial / vs AI / Online), Bumper Cars (vs AI / Online), Pixel Duel (vs CPU / Online), Track Editor. Switching tabs pauses the other game and leaves any online room.
+- Bumper cars leaderboard: points (round wins), bumps landed, longest survival; vs AI and online boards, under the game and on the Leaderboard page (bump.sql).
 - Pixel Duel v2: Space throws your sword (bounces off blades and shields, then walk over it to pick it up; a sword lost in a pit respawns at your spawn), spears deflect thrown swords, Gun option makes a gun match for both players (slow shots; a bullet hitting the other gun at its height ricochets back), E = shield (front only, 1.5 s), 3 armor each, ←/→ choose which way you face. Works vs CPU and online.
 - Pixel Duel: two pixel fencers, WASD to move/jump/duck, ↑/↓ for weapon height (high/mid/low; same height = parry), sword (quick) or spear (long), 5 maps (Dojo, Rooftops, Vapor Bridge, Mall, Neon Tower) with pits, first to 5. vs CPU (Easy/Normal/Hard) or online 2-player rooms. PC with keyboard only.
 - Track Racer: two-key steering, auto cornering slowdown, walls, lap times, Street & Snow maps, Random track generator, difficulty (Chill 0.7× / Normal / Fast 1.3× / Insane 1.65×), Space / BRK brake, best laps per map + difficulty.
@@ -40,4 +42,5 @@ Live: https://damiencard243.github.io/blinker/ · Repo: damiencard243/blinker ·
 - PDFs: How it was made, HTML tutorial, Python tutorial, 25-page Capstone guide; tutorial code (mini-blinker.html, pygame version + tests).
 
 ## Plan
+Old version kept at versions/2026-12-13/ and branch backup-2026-12-13-before-vapor-frenzy.
 See TODO.md (moderation, Patreon, Discord server bot, skill roadmap).

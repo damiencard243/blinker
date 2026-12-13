@@ -621,9 +621,13 @@ th{position:sticky;top:0;background:var(--g);border-bottom:2px solid #808080;fon
 .n1{color:#0000ff}.n2{color:#008000}.n3{color:#f00}.n4{color:#000080}.n5{color:#800000}.n6{color:#008080}.n7{color:#000}.n8{color:#808080}
 #tr{display:block;width:100%;max-width:480px;margin:0 auto 8px;image-rendering:pixelated;touch-action:none}
 #fe{display:block;width:100%;max-width:640px;margin:0 auto 6px;image-rendering:pixelated;background:#000}
-#rcwin.kbd .bar,#trwin.kbd .bar,#fewin.kbd .bar{box-shadow:inset 0 0 0 2px #ffe259}
+#trwin[hidden],#fewin[hidden]{display:none!important}
+.vf-tabs{display:flex;gap:4px;padding:8px 8px 0;flex-wrap:wrap}.vft{flex:1 1 110px;min-height:40px;font:10px 'Press Start 2P',monospace}
+.vft.on{border-color:var(--lo) var(--hi) var(--hi) var(--lo);background:#fff;color:#000080}
+.vf-sub{display:flex;gap:4px;padding:6px 8px 0;flex-wrap:wrap}.vfs{min-height:32px;padding:0 14px}.vfs.on{border-color:var(--lo) var(--hi) var(--hi) var(--lo);background:#fff;font-weight:700}
+#rcwin.kbd .bar,#vfwin.kbd>.bar{box-shadow:inset 0 0 0 2px #ffe259}
 #trwin .row,#trwin .note,#trwin button,#trwin select{font-family:"Press Start 2P",monospace;font-size:9px;line-height:1.7}
-.trp[hidden],#tr-ctl[hidden],#tr-bctl[hidden],#tr-sets[hidden]{display:none!important}.trp{padding:0 8px 8px;display:grid;gap:6px}.trp .row{flex-wrap:wrap;gap:6px}.trp button{min-height:32px}.trp input[type=text]{min-height:32px;font-size:14px;flex:1}.trp textarea{flex:1;font:11px monospace;min-height:36px}.trp label{display:flex;align-items:center;gap:4px}
+.trp[hidden],#tr-auto[hidden],#tr-ctl[hidden],#tr-bctl[hidden],#tr-sets[hidden]{display:none!important}.trp{padding:0 8px 8px;display:grid;gap:6px}.trp .row{flex-wrap:wrap;gap:6px}.trp button{min-height:32px}.trp input[type=text]{min-height:32px;font-size:14px;flex:1}.trp textarea{flex:1;font:11px monospace;min-height:36px}.trp label{display:flex;align-items:center;gap:4px}
 #rc{display:block;width:100%;max-width:360px;margin:8px auto;image-rendering:pixelated;background:#14062b;touch-action:none}
 .rc-ctl{display:flex;gap:8px;padding:0 8px 8px}.rc-ctl button{flex:1;min-height:56px;font-size:20px}
 </style>
@@ -641,10 +645,17 @@ th{position:sticky;top:0;background:var(--g);border-bottom:2px solid #808080;fon
     </div>
   </div>
   <div class="win" id="lapwin">
-    <div class="bar"><span>Track Racer best laps</span><i>_</i><button class="tb maxw" aria-label="Maximize window" title="Maximize">□</button><i>×</i></div>
+    <div class="bar"><span>Vapor Frenzy: racing best laps</span><i>_</i><button class="tb maxw" aria-label="Maximize window" title="Maximize">□</button><i>×</i></div>
     <div class="demo">
       <div class="row" style="flex-wrap:wrap"><select id="lpb-track" aria-label="Track"></select><select id="lpb-diff" aria-label="Difficulty"><option value="0.7">Chill</option><option value="1" selected>Normal</option><option value="1.3">Fast</option><option value="1.65">Insane</option></select></div>
       <div id="lpb-box"></div>
+    </div>
+  </div>
+  <div class="win" id="bumpwin">
+    <div class="bar"><span>Vapor Frenzy: bumper cars</span><i>_</i><button class="tb maxw" aria-label="Maximize window" title="Maximize">□</button><i>×</i></div>
+    <div class="demo">
+      <div class="row" style="flex-wrap:wrap"><select id="bpb-kind" aria-label="Kind"><option value="ai">vs AI</option><option value="online">Online</option></select><select id="bpb-met" aria-label="Rank by"><option value="points">Points</option><option value="bumps">Bumps</option><option value="survive">Survival</option></select></div>
+      <div id="bpb-box"></div>
     </div>
   </div>
 </section>
@@ -672,9 +683,12 @@ th{position:sticky;top:0;background:var(--g);border-bottom:2px solid #808080;fon
   </div>
  </div>
  <div class="stack2">
-  <div class="win" id="trwin">
-    <div class="bar"><span>Track Racer</span><i>_</i><button class="tb maxw" aria-label="Maximize window" title="Maximize">□</button><i>×</i></div>
-    <div class="row" style="padding:8px;flex-wrap:wrap"><select id="tr-mode" aria-label="Game mode"><option value="solo">Time trial</option><option value="ai">Race vs AI</option><option value="online">Online race</option><option value="bump">Bumper cars vs AI</option><option value="bumpon">Bumper cars online</option><option value="edit">Track editor</option></select><span id="tr-sets" class="row" style="gap:4px;flex-wrap:wrap"></span><select id="tr-lvl" aria-label="Level"></select><select id="tr-diff" aria-label="Difficulty"><option value=".7">Chill</option><option value="1" selected>Normal</option><option value="1.3">Fast</option><option value="1.65">Insane</option></select><span class="ms-lcd in" id="tr-lap" style="font-size:26px">0.00</span></div>
+  <div class="win" id="vfwin">
+    <div class="bar"><span>Vapor Frenzy</span><i>_</i><button class="tb maxw" aria-label="Maximize window" title="Maximize">□</button><i>×</i></div>
+    <div class="vf-tabs" role="tablist" aria-label="Game"><button class="vft on" data-vf="race" role="tab">Racing</button><button class="vft" data-vf="bump" role="tab">Bumper Cars</button><button class="vft" data-vf="duel" role="tab">Pixel Duel</button><button class="vft" data-vf="edit" role="tab">Track Editor</button></div>
+    <div class="vf-sub" id="vf-sub"></div>
+    <div id="trwin">
+    <div class="row" style="padding:8px;flex-wrap:wrap"><select id="tr-mode" aria-label="Game mode" hidden><option value="solo">Time trial</option><option value="ai">Race vs AI</option><option value="online">Online race</option><option value="bump">Bumper cars vs AI</option><option value="bumpon">Bumper cars online</option><option value="edit">Track editor</option></select><span id="tr-sets" class="row" style="gap:4px;flex-wrap:wrap"></span><select id="tr-lvl" aria-label="Level"></select><select id="tr-diff" aria-label="Difficulty"><option value=".7">Chill</option><option value="1" selected>Normal</option><option value="1.3">Fast</option><option value="1.65">Insane</option></select><span class="ms-lcd in" id="tr-lap" style="font-size:26px">0.00</span></div>
     <div id="tr-net" class="trp" hidden></div>
     <div id="tr-ed" class="trp" hidden>
       <div class="row"><button data-et="add" class="on">Add / move</button><button data-et="del">Delete corner</button><button id="ed-undo">Undo</button><button id="ed-clear">Clear</button></div>
@@ -684,12 +698,22 @@ th{position:sticky;top:0;background:var(--g);border-bottom:2px solid #808080;fon
       <div class="row"><textarea id="ed-code" rows="2" placeholder="Paste a track code here" aria-label="Track code"></textarea><button id="ed-import">Load code</button></div>
       <p class="note" id="ed-msg"></p>
     </div>
-    <canvas id="tr" width="240" height="240" aria-label="Track racer. Hold left or right to steer"></canvas>
+    <canvas id="tr" width="240" height="240" aria-label="Vapor Frenzy racing. Hold left or right to steer"></canvas>
     <label class="f" id="tr-auto" hidden style="padding:0 8px"><input type="checkbox" id="tr-autock"> Auto-restart the round when I fall off</label>
     <div class="rc-ctl" id="tr-bctl" hidden><button id="tr-fw" aria-label="Drive forward (W)">▲ W</button><button id="tr-bk" aria-label="Reverse (S)">▼ S</button><button id="tr-boost" aria-label="Boost (Space)">BOOST</button></div>
     <div class="rc-ctl" id="tr-ctl"><button id="tr-l" aria-label="Steer left">◀</button><button id="tr-go">Start</button><button id="tr-b" aria-label="Brake">BRK</button><button id="tr-r" aria-label="Steer right">▶</button></div>
-    <p class="note" style="margin:0 8px 8px;font-size:12px">Hold A / D, the arrow keys, or the left / right side of the track. Space (or BRK) brakes. You speed up on your own and slow down in corners. Last <b id="tr-last">—</b> · Best <b id="tr-best">—</b> · Par <b id="tr-par">—</b><br><span id="tr-info">Beat par to unlock the next level.</span></p>
+    <p class="note" style="margin:0 8px 8px;font-size:12px"><span id="tr-help">Hold A / D, the arrow keys, or the left / right side of the track. Space (or BRK) brakes. You speed up on your own and slow down in corners.</span> <span id="tr-times">Last <b id="tr-last">—</b> · Best <b id="tr-best">—</b> · Par <b id="tr-par">—</b></span><br><span id="tr-info">Beat par to unlock the next level.</span></p>
     <div id="tr-lb" class="trp" hidden></div>
+  </div>
+    <div id="fewin" hidden>
+    <div id="fe-pc">
+      <div class="row" style="padding:8px;flex-wrap:wrap"><select id="fe-mode" aria-label="Mode" hidden><option value="cpu">vs CPU</option><option value="online">Online</option></select><select id="fe-map" aria-label="Map"></select><select id="fe-wpn" aria-label="Weapon"><option value="sword">Sword</option><option value="spear">Spear</option><option value="gun">Gun (gun match)</option></select><select id="fe-cpu" aria-label="CPU difficulty"><option value="0">Easy CPU</option><option value="1" selected>Normal CPU</option><option value="2">Hard CPU</option></select><button id="fe-go">Start</button></div>
+      <div id="fe-net" class="trp" hidden></div>
+      <canvas id="fe" width="320" height="180" aria-label="Pixel Duel"></canvas>
+      <p class="note" style="padding:0 8px"><b>A / D</b> move · <b>W</b> jump · <b>S</b> duck · <b>← / →</b> face left or right · <b>↑ / ↓</b> weapon height (high, middle, low) · <b>Space</b> throw your sword or shoot · <b>E</b> shield (front only, 1.5 s). Everyone has 3 armor; a hit takes one, a pit takes all. Same height = parry. Thrown swords bounce off blades and shields, then walk over yours to pick it up. Spears can't be thrown. Pick <b>Gun</b> and both players get guns: slow shots, and a bullet that hits the other gun at its height bounces back. First to 5. Click the game first so it gets the keyboard.</p>
+    </div>
+    <div id="fe-nopc" hidden><p class="note" style="padding:12px">Pixel Duel needs a keyboard. Play it on a PC.</p></div>
+  </div>
   </div>
   <div class="win" id="lbwin">
     <div class="bar"><span>High Scores</span><i>_</i><button class="tb maxw" aria-label="Maximize window" title="Maximize">□</button><i>×</i></div>
@@ -699,16 +723,7 @@ th{position:sticky;top:0;background:var(--g);border-bottom:2px solid #808080;fon
     <div id="lb-on" style="padding:8px;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));font-family:'Press Start 2P',monospace;font-size:9px;line-height:1.8"></div>
     <p class="note" id="lb-msg" style="margin:0 8px 8px;font-size:12px">Log in with Discord (Account) and your runs post here automatically.</p>
 </div>
-   <div class="win" id="fewin">
-    <div class="bar"><span>Pixel Duel</span><i>_</i><button class="tb maxw" aria-label="Maximize window" title="Maximize">□</button><i>×</i></div>
-    <div id="fe-pc">
-      <div class="row" style="padding:8px;flex-wrap:wrap"><select id="fe-mode" aria-label="Mode"><option value="cpu">vs CPU</option><option value="online">Online</option></select><select id="fe-map" aria-label="Map"></select><select id="fe-wpn" aria-label="Weapon"><option value="sword">Sword</option><option value="spear">Spear</option><option value="gun">Gun (gun match)</option></select><select id="fe-cpu" aria-label="CPU difficulty"><option value="0">Easy CPU</option><option value="1" selected>Normal CPU</option><option value="2">Hard CPU</option></select><button id="fe-go">Start</button></div>
-      <div id="fe-net" class="trp" hidden></div>
-      <canvas id="fe" width="320" height="180" aria-label="Pixel Duel"></canvas>
-      <p class="note" style="padding:0 8px"><b>A / D</b> move · <b>W</b> jump · <b>S</b> duck · <b>← / →</b> face left or right · <b>↑ / ↓</b> weapon height (high, middle, low) · <b>Space</b> throw your sword or shoot · <b>E</b> shield (front only, 1.5 s). Everyone has 3 armor; a hit takes one, a pit takes all. Same height = parry. Thrown swords bounce off blades and shields, then walk over yours to pick it up. Spears can't be thrown. Pick <b>Gun</b> and both players get guns: slow shots, and a bullet that hits the other gun at its height bounces back. First to 5. Click the game first so it gets the keyboard.</p>
-    </div>
-    <div id="fe-nopc" hidden><p class="note" style="padding:12px">Pixel Duel needs a keyboard. Play it on a PC.</p></div>
-  </div>
+
 </div>
 </section>
 
@@ -1534,7 +1549,7 @@ function show(p){
   document.querySelectorAll('.view .cloud,.view .pop,.view .ring,.view .tier').forEach(x=>x.remove());
   document.querySelectorAll('.page').forEach(s=>s.classList.toggle('on',s.id==='p-'+p));
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.go===p));
-  closeStart();if(p==='board'&&window.lbShow){lbShow();if(window.lpbShow)lpbShow()}
+  closeStart();if(p==='board'&&window.lbShow){lbShow();if(window.lpbShow)lpbShow();if(window.bpbShow)bpbShow()}
 }
 function go(p){let h='';try{h=location.hash.slice(1)}catch(e){}if(h===p)show(p);else{try{location.hash=p}catch(e){show(p)}}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){go(b.dataset.go);beep(440,0,.04)}});
@@ -1752,7 +1767,7 @@ async function loadProfile(){
       if(!user){profile=null}
       acctUI();
     });
-    if(location.hash==='#board')setTimeout(()=>{window.lbShow&&lbShow();window.lpbShow&&lpbShow()},300);
+    if(location.hash==='#board')setTimeout(()=>{window.lbShow&&lbShow();window.lpbShow&&lpbShow();window.bpbShow&&bpbShow()},300);
     if(location.search.includes('code=')){try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}}
     acctUI();
   }catch(e){syncMsg='Accounts work on the live site (damiencard243.github.io/blinker).';acctUI();$('chstat').textContent='offline';$('chnote').textContent='Chat works on the live site.'}
@@ -1910,6 +1925,16 @@ window.lapBoard=async(track,spd,el,title)=>{
   el.innerHTML=`<b>${esc(title||'Online best laps')}</b><table class="lb"><thead><tr><th>#</th><th>Player</th><th>Best lap</th></tr></thead><tbody>${data.map((x,i)=>`<tr class="${user&&x.user_id===user.id?'you':''}"><td>${i+1}</td><td><span class="cn" data-uid="${x.user_id}">${avatar(x.avatar,'lbav')}${esc(x.name)}</span></td><td>${(+x.lap).toFixed(2)}s</td></tr>`).join('')||'<tr><td colspan="3">No laps yet. Set the first one!</td></tr>'}</tbody></table>
     <p class="note">${user?'Your Time trial laps post here automatically.':'Log in with Discord (Home page) to post your laps.'}</p>`;
   el.querySelectorAll('[data-uid]').forEach(x=>x.onclick=()=>showProfile(x.dataset.uid))};
+window.bumpBoard=async(kind,metric,el,title)=>{
+  if(!el)return;if(!sb){el.innerHTML='<p class="note">The bumper cars board loads on the live site.</p>';return}
+  el.innerHTML=`<b>${esc(title)}</b><p class="note">Loading…</p>`;
+  const {data,error}=await sb.rpc('bump_board',{p_kind:kind,p_metric:metric});
+  if(error){el.innerHTML=`<b>${esc(title)}</b><p class="note">Couldn't load: ${esc(error.message)}</p>`;return}
+  el.innerHTML=`<b>${esc(title)}</b><table class="lb"><thead><tr><th>#</th><th>Player</th><th>Points</th><th>Bumps</th><th>Longest survival</th></tr></thead><tbody>${data.map((x,i)=>`<tr class="${user&&x.user_id===user.id?'you':''}"><td>${i+1}</td><td><span class="cn" data-uid="${x.user_id}">${avatar(x.avatar,'lbav')}${esc(x.name)}</span></td><td>${x.points}<small style="opacity:.6"> / ${x.rounds}</small></td><td>${x.bumps}</td><td>${(+x.best_survive).toFixed(1)}s</td></tr>`).join('')||'<tr><td colspan="5">Nobody yet. Go bump someone!</td></tr>'}</tbody></table>
+    <p class="note">Points = rounds won (out of rounds played). Bumps = times you rammed someone. ${user?'Your rounds post automatically.':'Log in with Discord (Home page) to post your rounds.'}</p>`;
+  el.querySelectorAll('[data-uid]').forEach(x=>x.onclick=()=>showProfile(x.dataset.uid))};
+window.submitBump=async(kind,win,bumps,surv)=>{if(!sb||!user)return null;const {error}=await sb.rpc('submit_bump',{p_kind:kind,p_win:win,p_bumps:bumps|0,p_survive:Math.round(surv*10)/10});return error?null:true};
+window.bpbShow=()=>{const k=$('bpb-kind'),m=$('bpb-met');if(!k)return;const go=()=>bumpBoard(k.value,m.value,$('bpb-box'),'Bumper cars · '+k.options[k.selectedIndex].text+' · by '+m.options[m.selectedIndex].text.toLowerCase());k.onchange=go;m.onchange=go;go()};
 window.submitLap=async(track,spd,lap)=>{if(!sb||!user||!track)return null;const {data,error}=await sb.rpc('submit_lap',{p_track:track,p_spd:spd,p_lap:Math.round(lap*100)/100});return error?null:data};
 window.lpbShow=()=>{const sel=$('lpb-track');if(!sel)return;
   if(!sel.options.length)sel.innerHTML=[['street','Street'],['snow','Snow'],['race','Race']].map(([k,n])=>`<optgroup label="${n}">${(k==='race'?TR_RACE:TR_LEVELS[k]).map((L,i)=>`<option value="${k}:${i+1}">${n} ${i+1}. ${esc(L.n)}</option>`).join('')}</optgroup>`).join('');
@@ -1979,12 +2004,12 @@ $('chform').addEventListener('submit',async e=>{
   if(!S.games)S.games={ms:{},rc:0};
   if(!S.games.top)S.games.top={ms:[],rc:[],tr:[]};
   window.GAME='tr';                                        // the game window you last touched owns the keyboard
-  ['rc','tr','fe'].forEach(g=>$(g+'win').addEventListener('pointerdown',()=>{GAME=g;['rc','tr','fe'].forEach(x=>$(x+'win').classList.toggle('kbd',x===g))},true));
+  ['rc','tr','fe'].forEach(g=>$(g+'win').addEventListener('pointerdown',()=>{GAME=g;$('rcwin').classList.toggle('kbd',g==='rc');$('vfwin').classList.toggle('kbd',g!=='rc')},true));
   window.addTop=(g,v,label,low)=>{if(typeof sb!=='undefined'&&sb&&user)sb.from('scores').insert({game:g,value:v,label:label||null}).then(r=>{if(!r.error)lbOnline()});const L=S.games.top[g];L.push({v,l:label,d:Date.now()});L.sort((a,b)=>low?a.v-b.v:b.v-a.v);L.length=Math.min(L.length,5);save();lbUI()};
   window.lbUI=()=>{const T=S.games.top,col=(t,g,f)=>`<div><b style="color:#ff2fa0">${t}</b><ol style="margin:4px 0 0;padding-left:18px">${T[g].length?T[g].map(r=>`<li>${f(r.v)} <span style="opacity:.6">${r.l}</span></li>`).join(''):'<li style="list-style:none;opacity:.6">no runs yet</li>'}</ol></div>`;
-    $('lb').innerHTML=col('MINESWEEPER','ms',v=>v+'s')+col('NEON RACER','rc',v=>v)+col('TRACK RACER','tr',v=>v.toFixed(2)+'s')};
+    $('lb').innerHTML=col('MINESWEEPER','ms',v=>v+'s')+col('NEON RACER','rc',v=>v)+col('VAPOR FRENZY','tr',v=>v.toFixed(2)+'s')};
   window.lbOnline=async()=>{const el=$('lb-on');if(typeof sb==='undefined'||!sb){el.innerHTML='<i style="opacity:.6">offline</i>';return}
-    const G=[['MINESWEEPER','ms',true,v=>v+'s'],['NEON RACER','rc',false,v=>v],['TRACK RACER','tr',true,v=>(+v).toFixed(2)+'s']];
+    const G=[['MINESWEEPER','ms',true,v=>v+'s'],['NEON RACER','rc',false,v=>v],['VAPOR FRENZY','tr',true,v=>(+v).toFixed(2)+'s']];
     const cols=await Promise.all(G.map(async([t,g,asc,f])=>{const {data,error}=await sb.from('scores').select('name,value,label').eq('game',g).order('value',{ascending:asc}).limit(60);
       if(error)return `<div><b style="color:#26f0e0">${t}</b><br><span style="opacity:.6">not set up yet</span></div>`;
       const seen=new Set,top=data.filter(r=>!seen.has(r.name)&&seen.add(r.name)).slice(0,10);   // best run per player
@@ -2202,9 +2227,9 @@ const TR_RACE=[
   const RACE_LAPS=3,COLORS=['#ff2fa0','#26f0e0','#ffe259','#7cff4f','#ff9a3c','#b98cff','#ffffff','#5aa9e6'];
   const SETS={solo:['street','snow','race','random','mine'],ai:['race','street','snow','random','mine'],online:['race','street','snow','random','mine','arena'],bump:['arena'],edit:[]};
   const SETNAME={street:'Street',snow:'Snow',race:'Race',random:'Random',mine:'My tracks',arena:'Bumper arenas'};
-  let mode='solo',set='street',SPD=1,idx={street:0,snow:0,race:0,mine:0},seed=1+(Math.random()*1e6|0),seedSnow=false;
+  let mode='solo',set='street',SPD=1,idx={street:0,snow:0,race:0,mine:0,arena:0},seed=1+(Math.random()*1e6|0),seedSnow=false;
   let M,cars=[],me=null,phase='idle',raceT=0,cd=0,lastBeep=0,keys={l:0,r:0,b:0,f:0,k:0,u:0},last=0,trail=[],msg='',msgT=0,results=null,raceSpec=null,endT=0;
-  let bwins={},bround=0,broundOver=false,bT=0,bNext=0;
+  let bumpOnline=false,bwins={},bround=0,broundOver=false,bT=0,bNext=0;
   let lapT=0,lastLap=null,seen=new Set(),prevSeg=0,solo=null;     // time trial
   const fmt=t=>t==null?'—':t.toFixed(2)+'s';
   const ord=n=>n===1?'1st':n===2?'2nd':n===3?'3rd':n+'th';
@@ -2227,8 +2252,8 @@ const TR_RACE=[
   const hash8=t=>{let h=0x811c9dc5;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(16).padStart(8,'0')};
   function onlineKey(){if(set==='random')return null;if(set==='mine'){const d=MINE()[idx.mine];return d?'mine:'+hash8(JSON.stringify([d.c,d.f,d.w,d.s?1:0])):null}return set+':'+(idx[set]+1)}
   let lbTimer=0;
-  function lapUI(){const el=$('tr-lb');el.hidden=mode!=='solo';if(mode!=='solo'||!window.lapBoard)return;clearTimeout(lbTimer);
-    lbTimer=setTimeout(()=>lapBoard(onlineKey(),SPD,el,'Online best laps · '+(M.name||'')+' · '+DN[String(SPD)]),250)}
+  function lapUI(){const el=$('tr-lb'),bm=mode==='bump'||mode==='online'&&set==='arena';el.hidden=!(mode==='solo'||bm);if(el.hidden||!window.lapBoard)return;clearTimeout(lbTimer);
+    lbTimer=setTimeout(()=>bm?bumpBoard(mode==='bump'?'ai':'online','points',el,'Bumper cars · '+(mode==='bump'?'vs AI':'online')+' · most round wins'):lapBoard(onlineKey(),SPD,el,'Online best laps · '+(M.name||'')+' · '+DN[String(SPD)]),250)}
   const bkey=()=>set==='mine'?'mine:'+(M.name||'')+'@'+SPD:set+(idx[set]+1)+'@'+SPD;
   const par=()=>M.par&&(set==='street'||set==='snow')?Math.ceil(M.par/SPD*2)/2:null;
 
@@ -2269,9 +2294,11 @@ const TR_RACE=[
       const nx=dx/d,ny=dy/d,o=CR*2-d;
       if(ra.remote){B.x+=nx*o;B.y+=ny*o}else if(rb.remote){A.x-=nx*o;A.y-=ny*o}else{A.x-=nx*o/2;A.y-=ny*o/2;B.x+=nx*o/2;B.y+=ny*o/2}
       const vn=(A.vx-B.vx)*nx+(A.vy-B.vy)*ny;               // closing speed
+      const agA=(A.vx*nx+A.vy*ny)>=-(B.vx*nx+B.vy*ny);       // who rammed whom
       if(vn>0){const imp=vn*(1+E)/2*MUL;
         if(ra.remote)bump(B,A,-nx,-ny,imp,false);else bump(A,B,nx,ny,imp,!rb.remote)}
       if(!touching.has(k)){touching.add(k);ra.lastBy=rb.id;rb.lastBy=ra.id;
+        if(M.arena&&vn>15){const ag=agA?ra:rb;if(ag.isMe&&!ag.out){ag.bumps=(ag.bumps||0)+1}}
         const sx=(A.x+B.x)/2,sy=(A.y+B.y)/2,hard=Math.min(1,Math.abs(vn)/40);
         for(let q=0;q<4+hard*8;q++)sparks.push([sx,sy,(Math.random()-.5)*60,(Math.random()-.5)*60,.4+Math.random()*.3]);
         if(ra.isMe||rb.isMe)beep(120+hard*120,0,.05+hard*.05,'square')}}}
@@ -2317,10 +2344,11 @@ const TR_RACE=[
   function startBumpAI(){
     const sk={'0.7':.45,'1':.65,'1.3':.8,'1.65':.95}[String(SPD)];
     startRace(curSpec(),[{id:'me',name:cName(),color:COLORS[0],isMe:true},...['Vapor Bot','Neon Bot','Mall Bot'].map((n,i)=>({id:'b'+i,name:n,color:COLORS[i+1],bot:true,skill:sk*[.85,1,1.12][i]}))])}
-  function bReset(){cars.forEach((r,i)=>{r.car=arenaCar(r.slot);r.out=0;r.fallT=0;if(r.remote){Object.assign(r,{x:r.car.x,y:r.car.y,a:r.car.a,tx:r.car.x,ty:r.car.y,ta:r.car.a,vx:0,vy:0})}});
+  function bReset(){cars.forEach((r,i)=>{r.car=arenaCar(r.slot);r.out=0;r.fallT=0;r.bumps=0;r.surv=null;if(r.remote){Object.assign(r,{x:r.car.x,y:r.car.y,a:r.car.a,tx:r.car.x,ty:r.car.y,ta:r.car.a,vx:0,vy:0})}});
     bround++;broundOver=false;bT=0;bNext=0;touching.clear();phase='count';cd=2;lastBeep=3;msgT=0}
   function bEnd(wid,wins,over){                             // a round is over (decided locally, or by the host online)
     broundOver=true;bwins=wins;const w=cars.find(r=>r.id===wid);
+    if(me&&window.submitBump)submitBump(mode==='online'?'online':'ai',!!w&&w.isMe,Math.min(30,me.bumps||0),Math.min(180,me.surv!=null?me.surv:bT)).then(()=>lapUI());
     msg=w?(w.isMe?'YOU WIN THE ROUND!':w.name.toUpperCase().slice(0,12)+' WINS'):'DRAW!';msgT=2.2;w&&w.isMe?jingle():beep(330,0,.12);
     if(over){results=cars.slice().sort((a,b)=>(bwins[b.id]||0)-(bwins[a.id]||0));phase='done';msg=w&&w.isMe?'YOU WIN THE MATCH!':msg;hud()}else bNext=2.2}
   function stepBump(dt){
@@ -2332,7 +2360,7 @@ const TR_RACE=[
       if(r.out){r.fallT=(r.fallT||0)+dt;if(!r.remote){r.car.x+=r.car.vx*dt*.5;r.car.y+=r.car.vy*dt*.5}continue}
       if(r.remote){const k=Math.min(1,dt*12);r.x+=(r.tx-r.x)*k;r.y+=(r.ty-r.y)*k;let da=r.ta-r.a;da=Math.atan2(Math.sin(da),Math.cos(da));r.a+=da*k;continue}
       bstep(r,broundOver&&!r.isMe?{l:0,r:0,f:0,k:0,u:0}:r.bot?bumpBot(r,dt):keys,dt);
-      if(!onArena(r.car.x,r.car.y)){r.out=1;r.fallT=0;if(r.isMe){msg='YOU FELL OFF!';msgT=1.5}beep(r.isMe?110:200,0,.25,'triangle')}}
+      if(!onArena(r.car.x,r.car.y)){r.out=1;r.fallT=0;r.surv=bT;if(r.isMe){msg='YOU FELL OFF!';msgT=1.5}beep(r.isMe?110:200,0,.25,'triangle')}}
     collide();
     if(mode==='online')net.tick(dt);
     if(!broundOver&&raceT>.5&&(mode!=='online'||net.host())){const alive=cars.filter(r=>!r.out&&!r.gone);
@@ -2442,6 +2470,7 @@ const TR_RACE=[
       if(arenaScale()<1){txt('SHRINKING!',120,10,'#ff6ad5')}
       c.fillStyle='#000a';c.fillRect(0,226,240,14);c.font='6px "Press Start 2P",monospace';
       cars.filter(r=>!r.gone).slice(0,4).forEach((r,i)=>txt(`${(r.isMe?'YOU':r.name).slice(0,6)} ${bwins[r.id]||0}`,4+i*60,236,r.color,'left'));
+      if(me){c.font='6px "Press Start 2P",monospace';txt('BUMPS '+(me.bumps||0),203,210,'#ffe259')}
       if(me&&!me.out){const cdn=me.car.bc;c.fillStyle='#000a';c.fillRect(170,214,66,10);c.fillStyle=cdn?'#555':'#ffb000';c.fillRect(172,216,62*(1-cdn/2.2),6);c.font='6px "Press Start 2P",monospace';txt('BOOST',203,222,'#000')}
       c.font='8px "Press Start 2P",monospace'}
     if(phase==='count'){c.font='24px "Press Start 2P",monospace';txt(String(Math.ceil(cd)),120,130,'#ffe259');c.font='8px "Press Start 2P",monospace'}
@@ -2460,11 +2489,11 @@ const TR_RACE=[
       :M&&M.arena?'Bumper cars: W forward, S reverse, A / D steer, Space boost. Last car on the arena wins the round; first to '+3+' rounds wins. The arena shrinks after 25 s.'
       :mode==='ai'?`Race 3 bots over ${RACE_LAPS} laps. ${set==='race'?'Win to unlock the next race track ('+ALV()+'/'+TR_RACE.length+' unlocked).':''}`:mode==='online'?'Race friends live: make a room and send them the code.':'';
     $('tr-go').textContent=phase==='solo'||phase==='go'||phase==='count'?'Restart':mode==='online'?(net.room?(net.host()?(phase==='done'?'Play again':'Start'):'Waiting…'):'Start'):phase==='done'?'Play again':'Start';
-    $('tr-go').disabled=mode==='online'&&(!net.room||!net.host());$('tr-bctl').hidden=!(M&&M.arena);$('tr-auto').hidden=mode!=='bump';$('tr-autock').checked=!!G().bumpAuto;$('tr-b').hidden=!!(M&&M.arena)}
+    $('tr-go').disabled=mode==='online'&&(!net.room||!net.host());$('tr-bctl').hidden=!(M&&M.arena);$('tr-times').hidden=mode!=='solo';$('tr-help').textContent=M&&M.arena||mode==='edit'?'':'Hold A / D, the arrow keys, or the left / right side of the track. Space (or BRK) brakes. You speed up on your own and slow down in corners.';$('tr-auto').hidden=mode!=='bump';$('tr-autock').checked=!!G().bumpAuto;$('tr-b').hidden=!!(M&&M.arena)}
 
   /* ---- track picker UI ---- */
   function setsUI(){
-    const sets=SETS[mode],can=mode!=='online'||!net.room||net.host();
+    const sets=mode==='online'?(bumpOnline?['arena']:SETS.online.filter(x=>x!=='arena')):SETS[mode],can=mode!=='online'||!net.room||net.host();
     $('tr-sets').innerHTML=sets.map(s=>`<button class="trm ${s===set?'on':''}" data-m="${s}" ${can?'':'disabled'}>${SETNAME[s]}</button>`).join('');
     const sel=$('tr-lvl'),L=list(set);sel.hidden=mode==='edit'||set==='random';sel.disabled=!can;
     sel.innerHTML=set==='mine'&&!L.length?'<option>(make one in the editor)</option>':L.map((d,i)=>{const lock=!unlocked(set,i),b=mode==='solo'?LAPS()[(set==='mine'?'mine:'+d.n:set+(i+1))+'@'+SPD]:null;
@@ -2479,9 +2508,9 @@ const TR_RACE=[
     lastLap=null;load()});
   $('tr-lvl').onchange=e=>{e.target.blur();idx[set]=+e.target.value;lastLap=null;load()};
   $('tr-diff').onchange=e=>{e.target.blur();SPD=+e.target.value;lastLap=null;load()};
-  $('tr-mode').onchange=e=>{e.target.blur();const old=mode,bon=e.target.value==='bumpon';mode=bon?'online':e.target.value;if(old==='online'&&mode!=='online')net.leave();
+  $('tr-mode').onchange=e=>{e.target.blur();const old=mode,bon=e.target.value==='bumpon';mode=bon?'online':e.target.value;bumpOnline=bon;if(old==='online'&&mode!=='online')net.leave();
     if((mode==='ai'||mode==='online')&&(old==='solo'||old==='bump')||!SETS[mode].includes(set)&&mode!=='edit')set=SETS[mode][0]||set;if(mode==='ai'&&set==='race'){idx.race=Math.min(idx.race,ALV()-1)}
-    if(bon){set='arena';idx.arena=idx.arena||0}
+    if(bon){set='arena';idx.arena=idx.arena||0}else if(mode==='online'&&set==='arena')set='race';
     if(mode==='edit')ed.open();lastLap=null;load()};
   $('tr-go').onclick=()=>{
     if(mode==='solo')startSolo();else if(mode==='ai')startAI();else if(mode==='bump')startBumpAI();else if(mode==='online')net.start()};
@@ -2581,6 +2610,7 @@ const TR_RACE=[
 
   /* ---- loop + controls ---- */
   function loop(now){const dt=Math.min(.05,(now-last)/1000||0);last=now;if(msgT>0)msgT-=dt;
+    if($('trwin').hidden){requestAnimationFrame(loop);return}
     if(phase==='solo'){stepSolo(dt);$('tr-lap').textContent=lapT.toFixed(2)}else if(phase==='count'||phase==='go'){if(M.arena)stepBump(dt);else stepRace(dt);$('tr-lap').textContent=raceT.toFixed(2)}
     draw();requestAnimationFrame(loop)}
   const hold=(el,k)=>{el.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=1});['pointerup','pointerleave','pointercancel'].forEach(ev=>el.addEventListener(ev,()=>keys[k]=0))};
@@ -2886,13 +2916,32 @@ const TR_RACE=[
   addEventListener('blur',()=>{for(const k in keys)keys[k]=0});
   cv.addEventListener('pointerdown',()=>{if(phase==='menu'&&!$('fe-go').disabled)$('fe-go').click()});
   addEventListener('pagehide',()=>net.leave());
-  let last=0;function loop(now){const dt=Math.min(.033,(now-last)/1000||0);last=now;if(pageId()==='p-games'){step(dt);draw()}requestAnimationFrame(loop)}
+  let last=0;function loop(now){const dt=Math.min(.033,(now-last)/1000||0);last=now;if(pageId()==='p-games'&&!$('fewin').hidden){step(dt);draw()}requestAnimationFrame(loop)}
   hud();requestAnimationFrame(loop);
   }
 }
 
+/* ---------- Vapor Frenzy: one window for the multiplayer games (racing, bumper cars, Pixel Duel, track editor) ---------- */
+{
+  const MODES={race:{p:'tr',sub:[['solo','Time trial'],['ai','vs AI'],['online','Online']]},bump:{p:'tr',sub:[['bump','vs AI'],['bumpon','Online']]},
+    duel:{p:'fe',sub:[['cpu','vs CPU'],['online','Online']]},edit:{p:'tr',sub:[]}};
+  const cur={race:'solo',bump:'bump',duel:'cpu',edit:'edit'};let tab='race';
+  function pick(g,sub){tab=g;if(sub)cur[g]=sub;const m=MODES[g];
+    const T=$('tr-mode'),F=$('fe-mode');                    // leaving a game: drop any online room it was in
+    if(m.p!=='tr'&&(T.value==='online'||T.value==='bumpon')){T.value='solo';T.dispatchEvent(new Event('change'))}
+    if(m.p!=='fe'&&F.value==='online'){F.value='cpu';F.dispatchEvent(new Event('change'))}
+    $('trwin').hidden=m.p!=='tr';$('fewin').hidden=m.p!=='fe';
+    document.querySelectorAll('.vft').forEach(b=>{b.classList.toggle('on',b.dataset.vf===g);b.setAttribute('aria-selected',b.dataset.vf===g)});
+    $('vf-sub').innerHTML=m.sub.map(([v,n])=>`<button class="vfs ${v===cur[g]?'on':''}" data-s="${v}">${n}</button>`).join('');$('vf-sub').hidden=!m.sub.length;
+    const sel=$(m.p==='tr'?'tr-mode':'fe-mode'),v=cur[g];if(sel.value!==v){sel.value=v;sel.dispatchEvent(new Event('change'))}
+    GAME=m.p;$('vfwin').classList.add('kbd');$('rcwin').classList.remove('kbd')}
+  document.querySelector('.vf-tabs').addEventListener('click',e=>{const b=e.target.closest('[data-vf]');if(b){b.blur();pick(b.dataset.vf)}});
+  $('vf-sub').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){b.blur();pick(tab,b.dataset.s)}});
+  pick('race');
+}
+
 /* ---------- home ---------- */
-const HOME_DESC={board:'Top blinkers, preset vs custom',games:'Minesweeper, Neon Racer, Track Racer, Pixel Duel',rip:'Hold the cart, auto rip, skins',stats:'Charts, rip log, totals',shelf:'Finished carts and Geek Bars',geek:'Geek Bar puff counter',
+const HOME_DESC={board:'Top blinkers, preset vs custom',games:'Vapor Frenzy (racing, bumper cars, Pixel Duel), Minesweeper, Neon Racer',rip:'Hold the cart, auto rip, skins',stats:'Charts, rip log, totals',shelf:'Finished carts and Geek Bars',geek:'Geek Bar puff counter',
   puffco:'Peak Pro and Core simulator',extras:'VaporAmp music, screensaver',concepts:'Ideas being built next',config:'Sounds, sizes, reset'};
 function renderHome(){
   const d=day();

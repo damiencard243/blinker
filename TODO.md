@@ -22,8 +22,8 @@
 - [x] **Track Racer: Bumper cars mode** (done: 5 arenas, W/S drive, Space boost, shrinking arena, first to 3) — arena maps, vs AI and online, goal is knocking each other off the map (last car standing / most knock-offs)
 - [x] Pixel Duel v2: throwable swords (deflect + pick up), spears deflect, gun matches (slow shots, ricochet off the other gun), E shield, 3 armor, ←/→ to face
 - [x] Bumper cars: "Bumper cars online" in the mode menu; optional auto-restart when you fall off (vs AI)
-- [ ] **Bumper cars leaderboard**: total points (round wins), bumps landed, and longest survival time; online board like the lap board
-- [ ] **One game launcher**: merge Minesweeper, Neon Racer, Track Racer (all modes) and Pixel Duel into a single game window with a mode picker, instead of separate windows
+- [x] **Bumper cars leaderboard** (bump.sql): total points (round wins), bumps landed, and longest survival time; online board like the lap board
+- [x] **Vapor Frenzy**: one game window for the multiplayer games (Racing, Bumper Cars, Pixel Duel, Track Editor) with tabs + mode buttons. Minesweeper and Neon Racer stay separate. Old version saved: branch backup-2026-12-13-before-vapor-frenzy and versions/2026-12-13/
 - [ ] More games
 
 ## Added Dec 13 (round 3) — done
