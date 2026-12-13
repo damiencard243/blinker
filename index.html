@@ -161,12 +161,11 @@ body.maxw .win.maxed{visibility:visible;position:fixed;left:0;top:0;right:0;bott
   <div class="hgrid">
     <div class="win" id="hchatwin">
       <div class="bar"><span>Chatroom</span><i>_</i><button class="tb maxw" aria-label="Maximize window" title="Maximize">□</button><i>×</i></div>
-      <div class="uc"></div><div class="ucl"><span>IN PROGRESS</span></div>
+      <div class="ucl"><span style="background:#7cff4f">BETA</span><span id="chstat" style="background:#fff">connecting…</span></div>
       <div class="hbox">
-        <div class="hchat ghost" aria-hidden="true"><p><b>neonrabbit:</b> who else is ripping rn</p><p><b>vapor_kid:</b> just hit a MEGA CLOUD lol</p><p><b>pixelpuff:</b> glacier skin is clean</p></div>
-        <div class="row ghost"><input type="text" disabled placeholder="Chat opens soon" aria-label="Chat message (coming soon)"><button disabled>Send</button></div>
-        <p class="note">Live chat for everyone on the site is being built. Sample messages shown.</p>
-        <button data-go="concepts" data-concept="chat">See the chat concept</button>
+        <div class="hchat" id="chlog" aria-live="polite" style="height:220px;overflow:auto"></div>
+        <form class="row" id="chform"><input type="text" id="chin" maxlength="200" disabled placeholder="Log in to chat" aria-label="Chat message"><button id="chsend" disabled>Send</button></form>
+        <p class="note" id="chnote">Be cool. One message every 3 seconds, 200 characters max.</p>
       </div>
     </div>
     <div class="win" id="hacctwin">
@@ -392,6 +391,8 @@ th{position:sticky;top:0;background:var(--g);border-bottom:2px solid #808080;fon
 .empty{padding:14px;color:#555}
 .foot{padding:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .win.maxed .bars{flex:1;height:auto;font-size:15px}
+#hchatwin.maxed .hchat{height:auto!important;flex:1}
+#hchatwin.maxed .hbox{flex:1;grid-template-rows:1fr auto auto}
 .win.maxed .chart{flex:1;display:flex}
 .win.maxed .logbox{max-height:none;flex:1}
 .win.maxed .stats{flex:1}
@@ -1471,6 +1472,7 @@ const saveSM=()=>{try{localStorage.setItem(SM_KEY,JSON.stringify(SM))}catch(e){}
 const activity=d=>(d.total||0)+(d.hits||0)+((d.g&&d.g.puffs)||0)+((d.pf&&d.pf.dabs)||0);
 const summary=d=>`${d.total||0} blinkers, ${(d.g&&d.g.puffs)||0} puffs, ${(d.pf&&d.pf.dabs)||0} dabs`;
 function acctUI(){
+  if(typeof chatUI==='function'&&$('chin'))try{chatUI();initChat()}catch(e){}
   const box=$('acct');if(!box)return;
   if(!sb){box.innerHTML=`<p class="note">${esc(syncMsg||'Loading accounts…')}</p>`;return}
   if(!user){
@@ -1536,9 +1538,40 @@ async function loadProfile(){
     });
     if(location.search.includes('code=')){try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}}
     acctUI();
-  }catch(e){syncMsg='Accounts work on the live site (damiencard243.github.io/blinker).';acctUI()}
+  }catch(e){syncMsg='Accounts work on the live site (damiencard243.github.io/blinker).';acctUI();$('chstat').textContent='offline';$('chnote').textContent='Chat works on the live site.'}
 })();
 addEventListener('visibilitychange',()=>{if(!document.hidden&&user&&!conflict)doSync()});
+
+
+/* ---------- live chatroom ---------- */
+let chatOn=false;
+function chatLine(m){
+  const L=$('chlog'),p=document.createElement('p'),b=document.createElement('b'),t=document.createElement('small');
+  b.textContent=m.name+': ';t.textContent=' '+new Date(m.created_at).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});t.style.color='#888';
+  p.append(b,document.createTextNode(m.body),t);                    // text only: nobody can inject code
+  const atEnd=L.scrollTop+L.clientHeight>=L.scrollHeight-20;L.append(p);while(L.children.length>150)L.firstChild.remove();if(atEnd)L.scrollTop=L.scrollHeight;
+}
+function chatUI(){
+  const ok=!!user;$('chin').disabled=!ok;$('chsend').disabled=!ok;$('chin').placeholder=ok?'Say something…':'Log in with Discord (Account box) to chat';
+}
+async function initChat(){
+  if(chatOn||!sb)return;chatOn=true;
+  const {data,error}=await sb.from('messages').select('name,body,created_at').order('created_at',{ascending:false}).limit(50);
+  if(error){$('chstat').textContent='offline';$('chnote').textContent='Chat couldn\'t load: '+error.message;return}
+  $('chlog').innerHTML='';data.reverse().forEach(chatLine);
+  if(!data.length){const p=document.createElement('p');p.textContent='No messages yet. Say hi!';p.style.color='#888';$('chlog').append(p)}
+  sb.channel('chat').on('postgres_changes',{event:'INSERT',schema:'public',table:'messages'},({new:m})=>{chatLine(m);if(!document.hidden)beep(880,0,.03)})
+    .subscribe(s=>{$('chstat').textContent=s==='SUBSCRIBED'?'● live':s.toLowerCase()});
+  chatUI();
+}
+$('chform').addEventListener('submit',async e=>{
+  e.preventDefault();const t=$('chin').value.trim();if(!t||!user)return;
+  $('chsend').disabled=true;
+  const {error}=await sb.from('messages').insert({body:t.slice(0,200)});
+  $('chsend').disabled=false;
+  if(error){$('chnote').textContent=/slow down/i.test(error.message)?'Slow down: one message every 3 seconds.':'Couldn\'t send: '+error.message;return}
+  $('chin').value='';$('chnote').textContent='Be cool. One message every 3 seconds, 200 characters max.';
+});
 
 /* ---------- home ---------- */
 const HOME_DESC={rip:'Hold the cart, auto rip, skins',stats:'Charts, rip log, totals',shelf:'Finished carts and Geek Bars',geek:'Geek Bar puff counter',
