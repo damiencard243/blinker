@@ -1,5 +1,7 @@
 # dclol's blinker counter: to-do
 
+> **Next up: shooter.exe round 3 comes first, before every other item** (see Later → shooter.exe round 3).
+
 ## Chat moderation (code done: run online.sql)
 - [x] `moderators` table: `user_id` (Discord account's Supabase user id), `added_by`, `added_at`
 - [x] Only dclol's account can add/remove mods (RLS: owner id hard-coded in the policy)
@@ -56,7 +58,7 @@
   - Same as the other games: bots, online rooms, custom map editor (incl. advanced options), community maps + official maps, account sync (stats saved to Discord/website accounts), chatroom integration (in-game chat), owner/mod moderation in rooms
   - [x] Loadout update (Dec 13): class / loadout / mode start screen, 2-3 guns + 3 tools per class, specials on Q, 3 unlockable classes (50 kills, 10 wins, 100 blinkers on Rip), 8 gun skins, detailed pixel guns
   - [ ] Idea: more skins, special for bots' cars, ranked mode
-- [ ] **shooter.exe round 3** (requested Dec 13, 5:49 PM)
+- [ ] **shooter.exe round 3** (requested Dec 13, 5:49 PM) — **DO THIS FIRST, before everything else on this list**
   - [ ] Big team modes: 50v50 and 100v100 (bigger maps, bots fill; lighter drawing/network for that many players)
   - [ ] Fill bots for online: when a match can't fill, add bots that look like real players named "unknown" (same name shown for players who aren't logged in)
   - [ ] Sword class: fast melee, Q = dash that's faster than other dashes
