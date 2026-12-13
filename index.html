@@ -141,6 +141,12 @@ body.maxw .win.maxed{visibility:visible;position:fixed;left:0;top:0;right:0;bott
 .hchat p{margin:0 0 3px}
 .hchat b{color:var(--navy)}
 .hbox input[type=text]{min-height:36px;padding:4px 6px;border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo);flex:1 1 120px}
+.acct{display:grid;gap:8px}
+.acct .who{display:flex;align-items:center;gap:10px;background:#fff;padding:8px;border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo)}
+.acct .who img{width:40px;height:40px;image-rendering:pixelated;border:2px solid #000}
+.acct .ok{color:#0a7a2a;font-weight:700}.acct .bad{color:#b00;font-weight:700}
+.discord{background:#5865f2;color:#fff;font-weight:700}
+.discord:active{background:#4752c4}
 .offline{aspect-ratio:16/9;background:#0e0e10;display:grid;place-items:center;color:#9ef6ff;font:12px "Press Start 2P",monospace;text-align:center;border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo)}
 .offline span{display:block;color:#ff2fa0;margin-bottom:8px;font-size:16px}
 </style>
@@ -165,11 +171,10 @@ body.maxw .win.maxed{visibility:visible;position:fixed;left:0;top:0;right:0;bott
     </div>
     <div class="win" id="hacctwin">
       <div class="bar"><span>Account</span><i>_</i><button class="tb maxw" aria-label="Maximize window" title="Maximize">□</button><i>×</i></div>
-      <div class="uc"></div><div class="ucl"><span>IN PROGRESS</span></div>
+      <div class="ucl"><span style="background:#7cff4f">BETA</span></div>
       <div class="hbox">
-        <div class="row ghost"><button disabled>Log in with Discord</button><button disabled>Log in with Google</button></div>
-        <p class="note">Accounts will sync your stats between devices and put you on the leaderboard. Until then everything saves in this browser.</p>
-        <div class="row"><button data-go="concepts" data-concept="accounts">Set a display name</button><button data-go="concepts" data-concept="saver">Back up my stats</button></div>
+        <div id="acct" aria-live="polite"><p class="note">Loading accounts…</p></div>
+        <div class="row"><button data-go="concepts" data-concept="accounts">Change display name</button><button data-go="concepts" data-concept="saver">Back up my stats</button></div>
       </div>
     </div>
     <div class="win" id="hstreamwin">
@@ -663,7 +668,7 @@ const PROFS=()=>[{n:'Standard',c:'#2f7bff',t:490,d:45},{n:'High',c:'#27d36a',t:5
 try{const s=JSON.parse(localStorage.getItem(KEY));S.pf=Object.assign({},DEF.pf,(s&&s.pf)||{})}catch(e){S.pf=Object.assign({},DEF.pf)}
 if(!S.pf.profs)S.pf.profs=PROFS();
 if(!['onyx','plasma','glacier','daybreak'].includes(S.pf.skin))S.pf.skin='onyx';if(!S.pf.dev)S.pf.dev='peak';
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(window.__onSave)window.__onSave()};
 
 /* ---------- audio ---------- */
 let ac=null,osc=null;
@@ -1219,7 +1224,7 @@ function wireConcept(id){
   }
   if(id==='accounts'){
     $('ac-name').value=cName();
-    $('ac-save').onclick=()=>{const n=$('ac-name').value.trim().slice(0,20);if(!n)return;try{localStorage.setItem('blinker-name',n)}catch(e){}$('ac-msg').textContent=`Saved. You'll show up as "${n}" in the demos.`;beep(660,0,.05)};
+    $('ac-save').onclick=()=>{const n=$('ac-name').value.trim().slice(0,20);if(!n)return;try{localStorage.setItem('blinker-name',n)}catch(e){}if(user&&sb){sb.from('profiles').update({display_name:n}).eq('id',user.id).then(()=>{if(profile)profile.display_name=n;acctUI()})}$('ac-msg').textContent=`Saved. You'll show up as "${n}" in the demos.`;beep(660,0,.05)};
   }
 }
 $('cmenu').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;curConcept=b.dataset.c;renderConcepts();beep(500,0,.04)});
@@ -1453,6 +1458,87 @@ setInterval(()=>{if(S.ss&&!ssOn&&!R&&Date.now()-lastAct>120000)startSS()},5000);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ssOn){setMax(false);setWinMax(null);showDlg(false);closeStart();$('off').classList.remove('on')}});
 
 ampUI();viz();musicUI();setHeat(0);setGeek(0);render();
+
+
+/* ---------- accounts + cloud sync (Supabase) ---------- */
+const SB_URL='https://lgyblveunloighbxrgkx.supabase.co';
+const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxneWJsdmV1bmxvaWdoYnhyZ2t4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxMzMwODIsImV4cCI6MjExMjcwOTA4Mn0.vX2hZnezRsNTcFS0doniA_s-idFi9so9M6tREayuyYA'; // public anon key: safe in the browser because RLS protects every table
+let sb=null,user=null,profile=null,pushT=0,applying=false,syncMsg='',conflict=null;
+const SM_KEY='blinker-sync';
+let SM={dirty:false,pulledAt:null};
+try{SM=Object.assign(SM,JSON.parse(localStorage.getItem(SM_KEY))||{})}catch(e){}
+const saveSM=()=>{try{localStorage.setItem(SM_KEY,JSON.stringify(SM))}catch(e){}};
+const activity=d=>(d.total||0)+(d.hits||0)+((d.g&&d.g.puffs)||0)+((d.pf&&d.pf.dabs)||0);
+const summary=d=>`${d.total||0} blinkers, ${(d.g&&d.g.puffs)||0} puffs, ${(d.pf&&d.pf.dabs)||0} dabs`;
+function acctUI(){
+  const box=$('acct');if(!box)return;
+  if(!sb){box.innerHTML=`<p class="note">${esc(syncMsg||'Loading accounts…')}</p>`;return}
+  if(!user){
+    box.innerHTML=`<div class="acct"><div class="row"><button class="discord" id="ac-discord">Log in with Discord</button><button disabled class="ghost">Google (soon)</button></div>
+      <p class="note">Logging in saves your stats to the cloud so your phone and PC match. ${syncMsg?esc(syncMsg):''}</p></div>`;
+    $('ac-discord').onclick=login;return}
+  const name=(profile&&profile.display_name)||'player',av=user.user_metadata&&user.user_metadata.avatar_url;
+  let html=`<div class="acct"><div class="who">${av?`<img src="${esc(av)}" alt="">`:''}<div><b>${esc(name)}</b><br><small>Logged in with Discord</small></div></div>`;
+  if(conflict){
+    html+=`<p><b>Two different saves found.</b><br>Cloud: ${esc(summary(conflict.data))}<br>This device: ${esc(summary(S))}</p>
+      <div class="row"><button id="ac-cloud">Keep cloud save</button><button id="ac-local">Keep this device</button></div>`;
+  }else html+=`<p class="note">${esc(syncMsg)}</p><div class="row"><button id="ac-sync">Sync now</button><button id="ac-out">Log out</button></div>`;
+  box.innerHTML=html+'</div>';
+  if(conflict){$('ac-cloud').onclick=()=>{applyRemote(conflict);conflict=null;acctUI()};$('ac-local').onclick=()=>{conflict=null;push()}}
+  else{$('ac-sync').onclick=()=>doSync(true);$('ac-out').onclick=logout}
+}
+function loadSB(){return new Promise((res,rej)=>{if(window.supabase)return res(window.supabase);const s=document.createElement('script');
+  s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';s.onload=()=>res(window.supabase);s.onerror=rej;document.head.append(s)})}
+async function login(){
+  try{await sb.auth.signInWithOAuth({provider:'discord',options:{redirectTo:location.origin+location.pathname}})}
+  catch(e){syncMsg='Login failed: '+e.message;acctUI()}
+}
+async function logout(){try{await sb.auth.signOut()}catch(e){}SM={dirty:false,pulledAt:null};saveSM();user=null;profile=null;syncMsg='Logged out. Your stats stay on this device.';acctUI()}
+function applyRemote(row){
+  applying=true;
+  const d=row.data,fresh=JSON.parse(JSON.stringify(DEF));
+  S=Object.assign(fresh,d);S.g=Object.assign({},DEF.g,d.g||{});S.pf=Object.assign({},DEF.pf,d.pf||{});if(!S.pf.profs)S.pf.profs=PROFS();
+  if(!S.cur)S.cur={start:day(),hits:0,blinks:0};if(!S.g.cur)S.g.cur={start:day(),puffs:0};
+  save();render();applying=false;
+  SM={dirty:false,pulledAt:row.updated_at};saveSM();syncMsg='Synced from the cloud ✓';acctUI();
+}
+async function push(){
+  if(!user)return;clearTimeout(pushT);
+  const {data,error}=await sb.from('saves').upsert({user_id:user.id,data:S,updated_at:new Date().toISOString()}).select('updated_at').single();
+  if(error){syncMsg='Sync failed: '+error.message+' (will retry)';acctUI();return}
+  SM={dirty:false,pulledAt:data.updated_at};saveSM();
+  syncMsg='Synced ✓ '+new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});acctUI();
+}
+async function doSync(manual){
+  if(!user)return;
+  const {data,error}=await sb.from('saves').select('data,updated_at').eq('user_id',user.id).maybeSingle();
+  if(error){syncMsg='Couldn\'t reach the cloud: '+error.message;acctUI();return}
+  if(!data){await push();return}                                   // first time: upload this device
+  if(SM.pulledAt===data.updated_at){if(SM.dirty||manual)await push();else{syncMsg='Synced ✓';acctUI()}return}
+  if(!activity(S)||(SM.pulledAt&&!SM.dirty)){applyRemote(data);return} // nothing new here: take the cloud copy
+  if(JSON.stringify(data.data)===JSON.stringify(S)){SM.pulledAt=data.updated_at;SM.dirty=false;saveSM();syncMsg='Synced ✓';acctUI();return}
+  conflict=data;acctUI();                                          // both changed: let the player choose
+}
+window.__onSave=()=>{if(applying||!user)return;SM.dirty=true;saveSM();clearTimeout(pushT);pushT=setTimeout(push,2500)};
+async function loadProfile(){
+  const {data}=await sb.from('profiles').select('display_name').eq('id',user.id).maybeSingle();
+  profile=data;if(profile){let has=null;try{has=localStorage.getItem('blinker-name')}catch(e){}if(!has)try{localStorage.setItem('blinker-name',profile.display_name)}catch(e){}}
+}
+(async()=>{
+  try{
+    const lib=await loadSB();
+    sb=lib.createClient(SB_URL,SB_KEY,{auth:{flowType:'pkce',detectSessionInUrl:true,persistSession:true}});
+    sb.auth.onAuthStateChange((ev,session)=>{
+      const was=user&&user.id;user=session?session.user:null;
+      if(user&&user.id!==was){setTimeout(async()=>{await loadProfile();acctUI();doSync()},0)}
+      if(!user){profile=null}
+      acctUI();
+    });
+    if(location.search.includes('code=')){try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}}
+    acctUI();
+  }catch(e){syncMsg='Accounts work on the live site (damiencard243.github.io/blinker).';acctUI()}
+})();
+addEventListener('visibilitychange',()=>{if(!document.hidden&&user&&!conflict)doSync()});
 
 /* ---------- home ---------- */
 const HOME_DESC={rip:'Hold the cart, auto rip, skins',stats:'Charts, rip log, totals',shelf:'Finished carts and Geek Bars',geek:'Geek Bar puff counter',
