@@ -28,6 +28,7 @@
 - [x] Bumper cars: parked cars now get knocked back (less than moving ones); Arena editor (shape, size, grip, shrink on/off + start/time/smallest, colors, stars, posts + walls, save 20, share codes, vs AI + online)
 - [ ] **Vapor Frenzy full-screen tab** (starting 4:10 PM Dec 13): its own taskbar tab, whole screen, all controls moved into in-game menus (mode switching, picks, settings, rooms, editors)
 - [ ] **Bump Royale** (after the full-screen tab, 4:10 PM Dec 13): 16-player bumper cars vs AI or online, no shrinking arena, power-ups that spawn, random small obstacles that slow / block / freeze you for a few seconds
+- [ ] **Server map saving** (4:10 PM Dec 13): custom tracks / arenas / duel maps saved to Supabase per account (sync across devices); owner-only "official maps" you can add to any game's built-in list for everyone
 - [ ] **Community map sharer** (idea): publish custom maps/arenas/tracks with your Discord account, browse + play them, play counts, likes/dislikes
 - [ ] **Webcam rip detector**: a camera pop-up that spots when you take a hit and logs it (start/stop timing, then count it like a normal rip). All processing stays in the browser; video is never uploaded. Plan: MediaPipe face + hand tracking (device near lips = rip timer runs) + a vapor-cloud check, or a Teachable Machine model trained on your own clips. Ask before saving anything.
 - [ ] More games
