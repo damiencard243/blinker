@@ -546,7 +546,12 @@ th{position:sticky;top:0;background:var(--g);border-bottom:2px solid #808080;fon
 .ms-lcd{background:#000;color:#ff2020;font:28px/1 VT323,monospace;padding:2px 6px;min-width:52px;text-align:right}
 #ms-face{min-height:40px;width:44px;font-size:22px;padding:0}
 .ms-grid{display:grid;gap:0;margin:0 8px 8px;width:max-content;max-width:calc(100% - 16px);overflow:auto;touch-action:manipulation}
-.ms-grid button{width:28px;height:28px;min-height:0;padding:0;font:700 15px/1 Tahoma,sans-serif}
+.ms-grid button{width:28px;height:28px;min-height:0;padding:0;font:11px/1 "Press Start 2P",monospace}
+#mswin .ms-top,#mswin .row,#mswin .note,#mswin select,#mswin button,#rcwin .note,#rcwin .rc-ctl button{font-family:"Press Start 2P",monospace;font-size:9px;line-height:1.7}
+#rcwin .rc-ctl button{font-size:12px}
+.ms-grid svg{width:18px;height:18px;display:block;margin:auto;shape-rendering:crispEdges}
+#ms-face svg{width:28px;height:28px;display:block;margin:auto;shape-rendering:crispEdges}
+.ms-lcd{font-size:32px}
 .ms-grid button.open{border:1px solid #808080;box-shadow:none;background:#bdbdbd}
 .ms-grid button.boom{background:#f00}
 .n1{color:#0000ff}.n2{color:#008000}.n3{color:#f00}.n4{color:#000080}.n5{color:#800000}.n6{color:#008080}.n7{color:#000}.n8{color:#808080}
@@ -559,7 +564,7 @@ th{position:sticky;top:0;background:var(--g);border-bottom:2px solid #808080;fon
     <div class="bar"><span>Minesweeper</span><i>_</i><button class="tb maxw" aria-label="Maximize window" title="Maximize">□</button><i>×</i></div>
     <div class="ms-top">
       <span class="ms-lcd in" id="ms-left">010</span>
-      <button id="ms-face" aria-label="New game">🙂</button>
+      <button id="ms-face" aria-label="New game"></button>
       <span class="ms-lcd in" id="ms-time">000</span>
     </div>
     <div class="row" style="padding:0 8px 8px">
@@ -1616,6 +1621,13 @@ $('chform').addEventListener('submit',async e=>{
 /* ---------- games: minesweeper ---------- */
 {
   let R0=9,C0=9,M0=10,cells=[],started=false,over=false,t0=0,timer=0,flagMode=false;
+  const PX=(rows,pal)=>`<svg viewBox="0 0 ${rows[0].length} ${rows.length}" aria-hidden="true">${rows.map((r,y)=>[...r].map((ch,x)=>pal[ch]?`<rect x="${x}" y="${y}" width="1" height="1" fill="${pal[ch]}"/>`:'').join('')).join('')}</svg>`;
+  const MINE=PX(['...K....','.K.K.K..','..KKK...','KKKWKKK.','..KKK...','.K.K.K..','...K....','........'],{K:'#000',W:'#fff'});
+  const FLAG=PX(['..RR....','..RRRR..','..RRRRR.','..RR....','..K.....','..K.....','.KKKK...','KKKKKK..'],{R:'#f00',K:'#000'});
+  const FACE={s:PX(['..YYYYY..','.YYYYYYY.','YYKYYYKYY','YYYYYYYYY','YKYYYYYKY','YYKKKKKYY','.YYYYYYY.','..YYYYY..'],{Y:'#ffe000',K:'#000'}),
+    d:PX(['..YYYYY..','.KYKYKYK.','YYKYYYKYY','YKYKYKYKY','YYYYYYYYY','YYYKKKYYY','.YKYYYKY.','..YYYYY..'],{Y:'#ffe000',K:'#000'}),
+    c:PX(['..YYYYY..','.YYYYYYY.','KKKKKKKKK','YKKKYKKKY','YYYYYYYYY','YKYYYYYKY','.YKKKKKY.','..YYYYY..'],{Y:'#ffe000',K:'#000'})};
+
   const g=$('ms-grid'),key=()=>R0+'x'+C0;
   if(!S.games)S.games={ms:{},rc:0};
   const best=()=>{const b=S.games.ms[key()];$('ms-best').textContent=b?b+'s':'—'};
@@ -1624,23 +1636,23 @@ $('chform').addEventListener('submit',async e=>{
     cells=Array.from({length:R0*C0},()=>({m:0,o:0,f:0,n:0}));
     g.style.gridTemplateColumns=`repeat(${C0},28px)`;
     g.innerHTML=cells.map((_,i)=>`<button data-i="${i}" aria-label="cell"></button>`).join('');
-    $('ms-face').textContent='🙂';$('ms-time').textContent='000';left();best();
+    $('ms-face').innerHTML=FACE.s;$('ms-time').textContent='000';left();best();
   }
   const nb=i=>{const r=Math.floor(i/C0),c=i%C0,o=[];for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){const rr=r+dr,cc=c+dc;if((dr||dc)&&rr>=0&&rr<R0&&cc>=0&&cc<C0)o.push(rr*C0+cc)}return o};
   function plant(safe){const ban=new Set([safe,...nb(safe)]);let k=0;while(k<M0){const i=Math.floor(Math.random()*cells.length);if(!cells[i].m&&!ban.has(i)){cells[i].m=1;k++}}
     cells.forEach((x,i)=>x.n=nb(i).filter(j=>cells[j].m).length)}
   const left=()=>$('ms-left').textContent=String(M0-cells.filter(x=>x.f).length).padStart(3,'0');
   function draw(i){const x=cells[i],b=g.children[i];
-    if(x.o){b.className='open'+(x.m?' boom':'');b.textContent=x.m?'💣':(x.n||'');if(x.n&&!x.m)b.classList.add('n'+x.n)}else{b.className='';b.textContent=x.f?'🚩':''}}
+    if(x.o){b.className='open'+(x.m?' boom':'');if(x.m)b.innerHTML=MINE;else b.textContent=x.n||'';if(x.n&&!x.m)b.classList.add('n'+x.n)}else{b.className='';b.innerHTML=x.f?FLAG:''}}
   function open(i){const st=[i];while(st.length){const k=st.pop(),x=cells[k];if(x.o||x.f)continue;x.o=1;draw(k);if(!x.n&&!x.m)nb(k).forEach(j=>{if(!cells[j].o)st.push(j)})}}
   function click(i,flag){
     if(over)return;const x=cells[i];
     if(flag){if(!x.o){x.f^=1;draw(i);left();beep(500,0,.03)}return}
     if(x.f||x.o)return;
     if(!started){started=true;plant(i);t0=Date.now();timer=setInterval(()=>$('ms-time').textContent=String(Math.min(999,Math.floor((Date.now()-t0)/1000))).padStart(3,'0'),250)}
-    if(x.m){over=true;clearInterval(timer);cells.forEach((c,k)=>{if(c.m){c.o=1;draw(k)}});$('ms-face').textContent='😵';sad();return}
+    if(x.m){over=true;clearInterval(timer);cells.forEach((c,k)=>{if(c.m){c.o=1;draw(k)}});$('ms-face').innerHTML=FACE.d;sad();return}
     open(i);beep(700,0,.02);
-    if(cells.every(c=>c.m||c.o)){over=true;clearInterval(timer);const s=Math.floor((Date.now()-t0)/1000);$('ms-face').textContent='😎';jingle();
+    if(cells.every(c=>c.m||c.o)){over=true;clearInterval(timer);const s=Math.floor((Date.now()-t0)/1000);$('ms-face').innerHTML=FACE.c;jingle();
       if(!S.games.ms[key()]||s<S.games.ms[key()]){S.games.ms[key()]=s;save()}best()}
   }
   g.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)click(+b.dataset.i,flagMode)});
