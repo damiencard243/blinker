@@ -54,6 +54,8 @@
   - Quick respawns, kill feed, kill streaks; modes: Free-for-All, Team Deathmatch, Zone + custom modes (host-set rules: score limit, time, classes allowed, health, speed, etc.)
   - ~20 hand-made/generated interesting maps, bigger maps with a follow camera
   - Same as the other games: bots, online rooms, custom map editor (incl. advanced options), community maps + official maps, account sync (stats saved to Discord/website accounts), chatroom integration (in-game chat), owner/mod moderation in rooms
+  - [x] Loadout update (Dec 13): class / loadout / mode start screen, 2-3 guns + 3 tools per class, specials on Q, 3 unlockable classes (50 kills, 10 wins, 100 blinkers on Rip), 8 gun skins, detailed pixel guns
+  - [ ] Idea: more skins, special for bots' cars, ranked mode
 - [ ] **Blinker Showdown** (idea only): party mini-game, everyone holds a button for exactly 10.0 s without seeing the timer; closest wins
 - [ ] **Webcam rip detector**: a camera pop-up that spots when you take a hit and logs it (start/stop timing, then count it like a normal rip). All processing stays in the browser; video is never uploaded. Plan: MediaPipe face + hand tracking (device near lips = rip timer runs) + a vapor-cloud check, or a Teachable Machine model trained on your own clips. Ask before saving anything.
 - [ ] More games
