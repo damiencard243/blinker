@@ -1245,7 +1245,9 @@ const CONCEPTS=[
  {id:'accounts',name:'Accounts',sub:'The login every online feature needs',tag:['','Concept'],
   demo:()=>`<div class="demo"><div class="row"><input type="text" id="ac-name" maxlength="20" placeholder="Pick a display name" aria-label="Display name"><button id="ac-save">Save name</button></div><div id="ac-msg" class="note">Sample only: saves the name in this browser so the chat and leaderboard demos use it.</div></div>`,
   how:['Chat, leaderboards and cloud saves all need to know who you are, so accounts come first.','Don\'t store passwords yourself. Use "Log in with Google or Discord" through Firebase Auth or Supabase Auth.','Each account gets an ID, and your stats, messages and scores are saved under it.'],
-  learn:['OAuth and sessions','Firebase Auth or Supabase Auth','Database rules: who can read or write what','This is the best first online feature to build']}
+  learn:['OAuth and sessions','Firebase Auth or Supabase Auth','Database rules: who can read or write what','This is the best first online feature to build']},
+ {id:'about',name:'About Me',sub:'Who runs this site',tag:['','In progress'],blank:true,
+  demo:()=>`<div class="demo" id="about-me"><div class="note">In progress. Coming soon.</div></div>`,how:[],learn:[]}
 ];
 let curConcept=CONCEPTS[0].id;
 const sampleChat=[['neonrabbit','who else is ripping rn'],['vapor_kid','just hit a 15s MEGA CLOUD lol'],['mallsoft_mike','dclol plaza goes hard'],['pixelpuff','glacier skin is clean']];
@@ -1255,10 +1257,10 @@ function renderConcepts(){
   $('cmenu').innerHTML=CONCEPTS.map(c=>`<button data-c="${c.id}" class="${c.id===curConcept?'on':''}"><span><b>${c.name}</b><span class="ctag ${c.tag[0]}">${c.tag[1]}</span><small>${c.sub}</small></span></button>`).join('');
   const c=CONCEPTS.find(x=>x.id===curConcept);
   $('ctitle').textContent=c.name+'.txt';
-  $('cdetail').innerHTML=`<h2>${c.name}</h2><p style="margin:0">${c.sub}.</p>${c.demo()}
+  $('cdetail').innerHTML=`<h2>${c.name}</h2><p style="margin:0">${c.sub}.</p>${c.demo()}${c.blank?'':`
     <div><h3>How it would work</h3><ul>${c.how.map(x=>`<li>${x}</li>`).join('')}</ul></div>
     <div><h3>What to learn to build it yourself</h3><ul>${c.learn.map(x=>`<li>${x}</li>`).join('')}</ul></div>
-    <div class="plan"><b>Plan:</b> build it with Claude first, then rebuild it yourself from the list above and compare the two.</div>`;
+    <div class="plan"><b>Plan:</b> build it with Claude first, then rebuild it yourself from the list above and compare the two.</div>`}`;
   wireConcept(c.id);
 }
 function wireConcept(id){
