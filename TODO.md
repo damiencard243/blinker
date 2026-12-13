@@ -20,6 +20,10 @@
 - [x] Track Racer: custom map editor (draw street/snow tracks, save and share them)
 - [x] Pixel Duel: 2-player fencing platformer (sword/spear, 3 weapon heights, duck/jump, 5 maps, vs CPU + online rooms, PC/keyboard only)
 - [x] **Track Racer: Bumper cars mode** (done: 5 arenas, W/S drive, Space boost, shrinking arena, first to 3) — arena maps, vs AI and online, goal is knocking each other off the map (last car standing / most knock-offs)
+- [x] Pixel Duel v2: throwable swords (deflect + pick up), spears deflect, gun matches (slow shots, ricochet off the other gun), E shield, 3 armor, ←/→ to face
+- [x] Bumper cars: "Bumper cars online" in the mode menu; optional auto-restart when you fall off (vs AI)
+- [ ] **Bumper cars leaderboard**: total points (round wins), bumps landed, and longest survival time; online board like the lap board
+- [ ] **One game launcher**: merge Minesweeper, Neon Racer, Track Racer (all modes) and Pixel Duel into a single game window with a mode picker, instead of separate windows
 - [ ] More games
 
 ## Added Dec 13 (round 3) — done
