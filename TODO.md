@@ -38,7 +38,7 @@
 - [x] Custom blinker length range 5–20 s
 - [x] About Me: bi pride flag + Switch 2 friend code slot (fill in `ABOUT.switchCode` in index.html)
 - [x] 🖼 taskbar button hides all windows to look at the background (Esc or "Show windows" to come back)
-- [ ] Fill in the About Me section
+- [x] Fill in the About Me section (intro + Switch 2 friend code)
 
 ## Added Dec 13
 - [x] **Online games leaderboard** (code done; run scores.sql): a Supabase `scores` table (game, value, label, user_id), with RLS so you can only insert your own rows. Top 10 per game in the High Scores window (the local top 5 is already done).

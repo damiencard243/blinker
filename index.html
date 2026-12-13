@@ -576,6 +576,7 @@ th{position:sticky;top:0;background:var(--g);border-bottom:2px solid #808080;fon
 .demo{background:#fff;padding:10px;display:grid;gap:8px}
 .biflag{display:grid;grid-template-rows:2fr 1fr 2fr;width:150px;height:90px;border:2px solid #000;box-shadow:3px 3px 0 #0004}
 .biflag i:nth-child(1){background:#d60270}.biflag i:nth-child(2){background:#9b4f96}.biflag i:nth-child(3){background:#0038a8}
+.px8{font:10px/1.9 'Press Start 2P',monospace;color:#000080;background:#fff;border:2px solid;border-color:#808080 #fff #fff #808080;padding:10px}
 .fc{font:20px VT323,monospace;letter-spacing:2px;background:#000;color:#7cff4f;padding:0 8px}
 .demo .note{font-size:12px;color:#555}
 .demo textarea{width:100%;min-height:90px;font:12px/1.4 Consolas,monospace;padding:6px;border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo);resize:vertical}
@@ -1329,7 +1330,7 @@ $('autorip').addEventListener('click',()=>{
 }
 
 /* ---------- concepts ---------- */
-const ABOUT={switchCode:''};              // About Me: put your Switch 2 friend code here, like 'SW-1234-5678-9012'
+const ABOUT={switchCode:'SW-6431-0637-1421'};              // About Me: put your Switch 2 friend code here, like 'SW-1234-5678-9012'
 const CONCEPTS=[
  {id:'saver',name:'Stat Saver',sub:'Back up and restore your stats',tag:['live','Works now'],
   demo:()=>`<div class="demo"><b>Export</b><div class="row"><button id="cx-make">Make backup code</button><button id="cx-copy">Copy</button><button id="cx-dl">Download .json</button></div>
@@ -1359,11 +1360,11 @@ const CONCEPTS=[
   demo:()=>`<div class="demo"><div class="row"><input type="text" id="ac-name" maxlength="20" placeholder="Pick a display name" aria-label="Display name"><button id="ac-save">Save name</button></div><div id="ac-msg" class="note">Sample only: saves the name in this browser so the chat and leaderboard demos use it.</div></div>`,
   how:['Chat, leaderboards and cloud saves all need to know who you are, so accounts come first.','Don\'t store passwords yourself. Use "Log in with Google or Discord" through Firebase Auth or Supabase Auth.','Each account gets an ID, and your stats, messages and scores are saved under it.'],
   learn:['OAuth and sessions','Firebase Auth or Supabase Auth','Database rules: who can read or write what','This is the best first online feature to build']},
- {id:'about',name:'About Me',sub:'Who runs this site',tag:['','In progress'],blank:true,
+ {id:'about',name:'About Me',sub:'Who runs this site',tag:['live','Hi!'],blank:true,
   demo:()=>`<div class="demo" id="about-me">
+    <div class="px8">Hi, I'm Damien! I'm a CS student and this is my personal website idea. I'm learning how to build it myself, but this is the working version for now (made with Claude).</div>
     <div class="biflag" role="img" aria-label="Bi pride flag"><i></i><i></i><i></i></div>
-    <p class="f" style="margin:0"><b>Switch 2 friend code:</b> <span class="fc">${ABOUT.switchCode?esc(ABOUT.switchCode):'SW-____-____-____'}</span></p>
-    <div class="note">In progress. Coming soon.</div></div>`,how:[],learn:[]}
+    <p class="f" style="margin:0;font:10px/2 'Press Start 2P',monospace">Switch 2 friend code: <span class="fc">${ABOUT.switchCode?esc(ABOUT.switchCode):'SW-____-____-____'}</span></p></div>`,how:[],learn:[]}
 ];
 let curConcept=CONCEPTS[0].id;
 const sampleChat=[['neonrabbit','who else is ripping rn'],['vapor_kid','just hit a 15s MEGA CLOUD lol'],['mallsoft_mike','dclol plaza goes hard'],['pixelpuff','glacier skin is clean']];
