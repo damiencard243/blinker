@@ -2836,7 +2836,7 @@ const TR_RACE=[
   function hud(){
     $('tr-best').textContent=set==='random'||mode!=='solo'?'—':fmt(LAPS()[bkey()]);$('tr-last').textContent=fmt(lastLap);$('tr-par').textContent=mode==='solo'&&par()?fmt(par()):'—';
     $('tr-info').textContent=mode==='solo'?(set==='street'||set==='snow'?(idx[set]+1<list(set).length?(idx[set]+1<TLV()[set]?'Next level is unlocked.':'Beat par to unlock the next level.'):'Final level!'):set==='random'?'Press Random again for a new track.':'Time trial.')
-      :M&&M.party?PGM[M.gm]+': W forward, S reverse, A / D steer, Space boost. '+{soccer:'Push the ball into the other team\'s goal. First to 5 goals or most after 3:00.',tag:'Bump someone to pass IT. Whoever is IT when the 45 s round ends loses it. 3 rounds; fewest losses wins.',koth:'Sit in the glowing hill alone to score. It moves every 15 s. First to 30.',pizza:'Grab up to 3 pizzas at the shop, deliver them to the green houses, and ram other cars to steal theirs. First to 8.',tanks:'Space fires a shell that bounces off walls twice. 3 hits and you\'re out; the last tank wins the round; first to 3 rounds.'}[M.gm]
+      :M&&M.party?PGM[M.gm]+': W forward, S reverse, A / D steer, Space boost. '+{soccer:'Push the ball into the other team\'s goal. First to 5 goals or most after 3:00.',tag:'Bump someone to pass IT. Whoever is IT when the 45 s round ends loses it. 3 rounds; fewest losses wins.',koth:'The hill keeps gliding around the field: drive to stay in it alone to score. Cars get knocked much farther in this mode, so ram them out. First to 30.',pizza:'Grab up to 3 pizzas at the shop, deliver them to the green houses, and ram other cars to steal theirs. First to 8.',tanks:'Space fires a shell that bounces off walls twice. 3 hits and you\'re out; the last tank wins the round; first to 3 rounds.'}[M.gm]
       :mode==='pedit'?'':M&&M.royale?'Bump Royale: 16 cars, last car on the arena wins the round, first to '+ROY_WIN+'. Grab power-ups (green speed, orange giant, cyan shield, pink shockwave, yellow extra boosts). Oil slows you, ice freezes you, barriers block you. After '+ROY_TIME+' s the car closest to the middle wins.'
       :M&&M.arena?'Bumper cars: W forward, S reverse, A / D steer, Space boost. Last car on the arena wins the round; first to '+3+' rounds wins. The arena shrinks after 25 s.'
       :mode==='ai'?`Race 3 bots over ${(M&&M.laps||3)} laps. ${set==='race'?'Win to unlock the next race track ('+ALV()+'/'+TR_RACE.length+' unlocked).':''}`:mode==='online'?'Race friends live: make a room and send them the code.':'';
@@ -3052,7 +3052,7 @@ $('tr-ctl').hidden=EDIT;
     &&Number.isFinite(d.goal)&&d.goal>=30&&d.goal<=110&&Array.isArray(d.hills)&&d.hills.length>=1&&d.hills.length<=6&&d.hills.every(inF)&&inF(d.shop)&&Array.isArray(d.houses)&&d.houses.length>=2&&d.houses.length<=8&&d.houses.every(inF)&&advOk(d.adv,ADV.party)}
   const plist=g=>PFIELDS[g].concat(PMINE(g).map(d=>Object.assign({},d,{n:'★ '+d.n})),OFFP[g].map(d=>Object.assign({},d,{n:'✪ '+d.n})));
   const pdef=i=>{const L=plist(pgm),d=L[i]||L[0];return Object.assign({},d,{n:d.n.replace(/^[★✪] /,'')})};
-  function buildField(d){return Object.assign({},d,{goalN:advV(d,'goal','party'),timeN:advV(d,'time','party'),sm:advV(d,'spd','party'),kb:advV(d,'kb','party'),vape:advV(d,'vape','party'),party:true,gm:d.gm,name:d.n,pts:[[PX0,PY0],[PX1,PY0],[PX1,PY1],[PX0,PY1]],w:30,shrink:{on:0},voidc:'#000',sp:[]})}
+  function buildField(d){return Object.assign({},d,{goalN:advV(d,'goal','party'),timeN:advV(d,'time','party'),sm:advV(d,'spd','party'),kb:d.gm==='koth'&&!(d.adv&&d.adv.kb)?1.9:advV(d,'kb','party'),vape:advV(d,'vape','party'),party:true,gm:d.gm,name:d.n,pts:[[PX0,PY0],[PX1,PY0],[PX1,PY1],[PX0,PY1]],w:30,shrink:{on:0},voidc:'#000',sp:[]})}
   /* keep a car (or the ball) inside the walls; soccer goals are gaps in the left and right walls */
   function inGoalGap(y){return M.gm==='soccer'&&Math.abs(y-PCY)<M.goal/2}
   function wallKeep(c,r,isBall){const e=isBall?.85:.5;
@@ -3066,7 +3066,7 @@ $('tr-ctl').hidden=EDIT;
     if(M.gm==='soccer'){const T=L.filter(x=>x.team===r.team),k=T.indexOf(r),n=T.length,side=r.team?1:-1,x=PCX+side*(40+(k%2)*28),y=PCY+(k-(n-1)/2)*34;return {x,y,a:side>0?Math.PI:0,v:0,vx:0,vy:0,seg:0,bt:0,bc:0}}
     const n=Math.max(1,L.length),a=i/n*6.283-1.571,x=PCX+Math.cos(a)*78,y=PCY+Math.sin(a)*78;return {x,y,a:Math.atan2(PCY-y,PCX-x),v:0,vx:0,vy:0,seg:0,bt:0,bc:0}}
   function pInit(){const L=cars.filter(r=>!r.gone);
-    PS={t:0,sc:{},kick:0,pause:0,over:false,ball:{x:PCX,y:PCY,vx:0,vy:0},it:null,itT:{},imm:{},rd:1,rt:0,hi:0,ht:0,ca:{},sendT:0,last:''};
+    PS={t:0,sc:{},kick:0,pause:0,over:false,ball:{x:PCX,y:PCY,vx:0,vy:0},it:null,itT:{},imm:{},rd:1,rt:0,hi:0,ht:0,ca:{},sendT:0,last:'',hpos:M.hills?M.hills[0].slice():[120,120]};
     PS.hp={};PS.bul=[];PS.bid=1;L.forEach(r=>{r.car=spawnAt(r);PS.sc[r.id]=0;PS.ca[r.id]=[];PS.hp[r.id]=3;r.out=0;r.fcd=0});if(M.gm==='soccer'){PS.sc.t0=0;PS.sc.t1=0}
     if(M.gm==='tag'){PS.it=L[Math.random()*L.length|0].id;PS.imm={}}}
   function kickoff(){if(PS.hp)cars.forEach(r=>{PS.hp[r.id]=3;r.out=0});PS.bul=[];PS.kick++;PS.pause=1.4;PS.ball={x:PCX,y:PCY,vx:0,vy:0};cars.forEach(r=>{if(!r.remote&&!r.gone)r.car=spawnAt(r)})}
@@ -3084,7 +3084,7 @@ $('tr-ctl').hidden=EDIT;
     else if(M.gm==='tag'){if(PS.it===r.id){const t=near(x=>!PS.imm[x.o.id]);k=t?steer(c,t.T.x+(t.T.vx||0)*.3,t.T.y+(t.T.vy||0)*.3,{boost:t.d<50&&Math.random()<r.skill*.5}):steer(c,PCX,PCY)}
       else{const it=others.find(x=>x.o.id===PS.it);if(it&&Math.hypot(it.T.x-c.x,it.T.y-c.y)<90){let ax=c.x-it.T.x,ay=c.y-it.T.y;const l=Math.hypot(ax,ay)||1;let tx=c.x+ax/l*60+(PCX-c.x)*.35,ty=c.y+ay/l*60+(PCY-c.y)*.35;k=steer(c,tx,ty,{boost:l<30&&Math.random()<r.skill*.4})}
         else{r.wx=r.wx||[PCX,PCY];if(Math.hypot(r.wx[0]-c.x,r.wx[1]-c.y)<20)r.wx=[PX0+30+Math.random()*180,PY0+30+Math.random()*160];k=steer(c,r.wx[0],r.wx[1])}}}
-    else if(M.gm==='koth'){const h=M.hills[PS.hi%M.hills.length],inH=Math.hypot(h[0]-c.x,h[1]-c.y)<24,t=near(x=>Math.hypot(h[0]-x.T.x,h[1]-x.T.y)<26);
+    else if(M.gm==='koth'){const h=[PS.hpos[0]+(PS.hv?PS.hv[0]*.6:0),PS.hpos[1]+(PS.hv?PS.hv[1]*.6:0)],inH=Math.hypot(h[0]-c.x,h[1]-c.y)<24,t=near(x=>Math.hypot(h[0]-x.T.x,h[1]-x.T.y)<26);
       k=inH&&t?steer(c,t.T.x,t.T.y,{boost:Math.random()<r.skill*.3}):steer(c,h[0],h[1]);if(inH&&!t){k.f=Math.random()<.4?1:0}}
     else if(M.gm==='tanks'){const t=near(x=>!x.o.out);if(!t)k=steer(c,PCX,PCY);else{const a=Math.atan2(t.T.y-c.y,t.T.x-c.x);let e=a-c.a;e=Math.atan2(Math.sin(e),Math.cos(e));
         const clear=!(M.obs||[]).some(o=>{for(let q=.15;q<1;q+=.15){const x=c.x+(t.T.x-c.x)*q,y=c.y+(t.T.y-c.y)*q;if(o.t==='post'?Math.hypot(o.x-x,o.y-y)<o.r+2:x>o.x-2&&x<o.x+o.w+2&&y>o.y-2&&y<o.y+o.h+2)return true}return false});
@@ -3112,6 +3112,11 @@ $('tr-ctl').hidden=EDIT;
     else if(M.gm==='tag'){results=L.slice().sort((x,y)=>s(x.id)-s(y.id)||(PS.itT[x.id]||0)-(PS.itT[y.id]||0));msg=results[0]&&results[0].isMe?'YOU WIN!':(results[0]?results[0].name.toUpperCase().slice(0,10)+' WINS':'')}
     else{results=L.slice().sort((x,y)=>s(y.id)-s(x.id));msg=results[0]&&results[0].isMe?'YOU WIN!':(results[0]?results[0].name.toUpperCase().slice(0,10)+' WINS':'')}
     msgT=0;hud()}
+  /* King of the Hill: the hill glides between the hill points (or loops around a single one) so you have to keep driving to stay in it */
+  function hillMove(dt){const H=M.hills,sp=22+Math.min(18,PS.t*.15);if(!PS.tg){PS.tg=H.length>1?H[(PS.hi+1)%H.length].slice():[H[0][0]+60,H[0][1]]}
+    const dx=PS.tg[0]-PS.hpos[0],dy=PS.tg[1]-PS.hpos[1],d=Math.hypot(dx,dy);
+    if(d<3){if(H.length>1){PS.hi=(PS.hi+1+(H.length>2?Math.random()*(H.length-1)|0:0))%H.length;PS.tg=H[PS.hi].slice()}else{const a=Math.random()*6.283;PS.tg=[Math.max(40,Math.min(200,H[0][0]+Math.cos(a)*70)),Math.max(50,Math.min(190,H[0][1]+Math.sin(a)*60))]}}
+    else{PS.hv=[dx/d*sp,dy/d*sp];PS.hpos[0]+=dx/d*sp*dt;PS.hpos[1]+=dy/d*sp*dt}}
   function pRules(dt){const L=cars.filter(r=>!r.gone),g=M.gm;PS.t+=dt;
     if(g==='soccer'){const B=PS.ball;if(PS.pause<=0&&(B.x<PX0-2||B.x>PX1+2)){const t=B.x<PX0?'t1':'t0';pScore(t,1);PS.bm='G'+PS.kick;PS.last=(me&&('t'+me.team)===t)?'GOAL!':'THEY SCORE';msg=PS.last;msgT=1.4;beep(880,0,.1);beep(1100,.12,.15);
         if(PS.sc[t]>=(M.goalN||5))return pEnd();kickoff()}if(PS.t>=(M.timeN||180))return pEnd()}
@@ -3120,8 +3125,8 @@ $('tr-ctl').hidden=EDIT;
       if(PS.tagCd){PS.tagCd=Math.max(0,PS.tagCd-dt)}
       if(PS.rt>=(M.timeN||45)){if(PS.it)pScore(PS.it,1);const lo=L.find(r=>r.id===PS.it);msg=(lo&&lo.isMe?'YOU WERE IT':(lo?lo.name.toUpperCase().slice(0,10)+' WAS IT':''));PS.bm='R'+PS.rd;msgT=1.6;beep(220,0,.2);
         if(PS.rd>=(M.goalN||3))return pEnd();PS.rd++;PS.rt=0;PS.it=L[Math.random()*L.length|0].id;PS.imm={};kickoff()}}
-    else if(g==='koth'){PS.ht+=dt;if(PS.ht>=15){PS.ht=0;PS.hi=(PS.hi+1+(M.hills.length>2?Math.random()*(M.hills.length-1)|0:0))%M.hills.length;PS.bm='H'+PS.t.toFixed(0);if(M.hills.length>1){msg='THE HILL MOVED!';msgT=1}}
-      const h=M.hills[PS.hi%M.hills.length],inn=L.filter(r=>{const T=carOf(r);return Math.hypot(h[0]-T.x,h[1]-T.y)<24});PS.cont=inn.length>1;
+    else if(g==='koth'){hillMove(dt);
+      const h=PS.hpos,inn=L.filter(r=>{const T=carOf(r);return Math.hypot(h[0]-T.x,h[1]-T.y)<24});PS.cont=inn.length>1;
       if(inn.length===1){pScore(inn[0].id,dt);if(PS.sc[inn[0].id]>=(M.goalN||30))return pEnd()}if(PS.t>=(M.timeN||150))return pEnd()}
     else if(g==='tanks'){const al=L.filter(r=>!r.out);if(al.length<=1&&L.length>1&&PS.pause<=0){const w=al[0];if(w)pScore(w.id,1);msg=w?(w.isMe?'YOU WIN THE ROUND!':w.name.toUpperCase().slice(0,10)+' WINS'):'DRAW!';msgT=1.6;PS.bm='R'+PS.rd;w&&w.isMe?jingle():beep(330,0,.15);
         if(w&&PS.sc[w.id]>=(M.goalN||3))return pEnd();PS.rd++;kickoff()}if(M.timeN&&PS.t>=M.timeN)return pEnd()}
@@ -3154,14 +3159,14 @@ $('tr-ctl').hidden=EDIT;
       if(r.remote){const k=Math.min(1,dt*12);r.x+=(r.tx-r.x)*k;r.y+=(r.ty-r.y)*k;let da=r.ta-r.a;da=Math.atan2(Math.sin(da),Math.cos(da));r.a+=da*k;continue}
       if(r.out)continue;let k=PS.pause>0?Z:r.bot?partyBot(r,dt):keys;if(M.gm==='tanks'){r.fcd=(r.fcd||0)-dt;if(k.u&&r.fcd<=0&&phase==='go'){fire(r);if(r.car.fx&&r.car.fx.rapid>0)r.fcd=.25}k=Object.assign({},k,{u:0})}const keep=SPD;if(M.gm==='tag'&&PS.it===r.id)SPD*=1.08;bstep(r,k,dt);SPD=keep;wallKeep(r.car,5,false)}
     collide();if(M.gm==='soccer')ballStep(dt);if(M.gm==='tanks')bulStep(dt);vapeStep(dt);vapeFx();
-    if(auth())pRules(dt);
+    if(auth())pRules(dt);else if(M.gm==='koth'&&PS.hv){PS.hpos[0]+=PS.hv[0]*dt;PS.hpos[1]+=PS.hv[1]*dt}
     if(mode==='online'){net.tick(dt);if(net.host()){PS.sendT-=dt;if(PS.sendT<=0||PS.over){PS.sendT=.1;net.send('pst',pPack())}}}}
-  function pPack(){const B=PS.ball;return {t:+PS.t.toFixed(2),sc:PS.sc,k:PS.kick,p:+PS.pause.toFixed(2),b:[+B.x.toFixed(1),+B.y.toFixed(1),+B.vx.toFixed(1),+B.vy.toFixed(1)],it:PS.it,imm:Object.keys(PS.imm),rd:PS.rd,rt:+PS.rt.toFixed(1),hi:PS.hi,ht:+PS.ht.toFixed(1),ca:PS.ca,hp:PS.hp,ov:PS.over?1:0,m:PS.bm||''}}
+  function pPack(){const B=PS.ball;return {t:+PS.t.toFixed(2),sc:PS.sc,k:PS.kick,p:+PS.pause.toFixed(2),b:[+B.x.toFixed(1),+B.y.toFixed(1),+B.vx.toFixed(1),+B.vy.toFixed(1)],it:PS.it,imm:Object.keys(PS.imm),rd:PS.rd,rt:+PS.rt.toFixed(1),hi:PS.hi,ht:+PS.ht.toFixed(1),hpos:PS.hpos.map(v=>Math.round(v)),hv:PS.hv?PS.hv.map(v=>Math.round(v)):null,ca:PS.ca,hp:PS.hp,ov:PS.over?1:0,m:PS.bm||''}}
   function pApply(q){if(!PS||!M||!M.party||!q||net.host())return;const num=v=>Number.isFinite(+v)?+v:0;
     PS.t=num(q.t);if(q.sc&&typeof q.sc==='object'){const o={};for(const k in q.sc)o[String(k).slice(0,64)]=num(q.sc[k]);PS.sc=o}
     if(Array.isArray(q.b)&&q.b.length===4){const B=PS.ball;B.x+=(num(q.b[0])-B.x)*.6;B.y+=(num(q.b[1])-B.y)*.6;B.vx=num(q.b[2]);B.vy=num(q.b[3])}
     if(num(q.k)!==PS.kick){PS.kick=num(q.k);PS.ball={x:PCX,y:PCY,vx:0,vy:0};cars.forEach(r=>{if(!r.remote&&!r.gone)r.car=spawnAt(r)})}
-    PS.pause=num(q.p);PS.it=q.it==null?null:String(q.it);PS.imm={};(Array.isArray(q.imm)?q.imm:[]).forEach(k=>PS.imm[String(k)]=1);PS.rd=num(q.rd)||1;PS.rt=num(q.rt);PS.hi=num(q.hi)|0;PS.ht=num(q.ht);
+    PS.pause=num(q.p);PS.it=q.it==null?null:String(q.it);PS.imm={};(Array.isArray(q.imm)?q.imm:[]).forEach(k=>PS.imm[String(k)]=1);PS.rd=num(q.rd)||1;PS.rt=num(q.rt);PS.hi=num(q.hi)|0;PS.ht=num(q.ht);if(Array.isArray(q.hpos)&&q.hpos.length===2)PS.hpos=[num(q.hpos[0]),num(q.hpos[1])];if(Array.isArray(q.hv))PS.hv=[num(q.hv[0]),num(q.hv[1])];
     if(q.ca&&typeof q.ca==='object'){const o={};for(const k in q.ca)o[String(k).slice(0,64)]=(Array.isArray(q.ca[k])?q.ca[k]:[]).slice(0,3).map(v=>v|0).filter(v=>v>=0&&v<M.houses.length);PS.ca=o}
     if(q.m&&String(q.m)!==PS.lastM){PS.lastM=String(q.m);const k=PS.lastM[0];if(k==='R'&&M.gm==='tanks'){msg='ROUND OVER';PS.bul=[]}else if(k==='G'){const myT='t'+(me?me.team:0);msg=(PS.sc[myT]||0)!==(PS.prevMy||0)?'GOAL!':'THEY SCORE';PS.prevMy=PS.sc[myT]||0;beep(880,0,.1)}else if(k==='R'){msg='ROUND OVER';beep(220,0,.2)}else if(k==='H')msg='THE HILL MOVED!';msgT=1.2}
     if(M.gm==='tag'&&me&&PS.it===me.id&&PS.prevIt!==me.id){msg="YOU'RE IT!";msgT=1;beep(660,0,.08)}PS.prevIt=PS.it;
@@ -3172,7 +3177,9 @@ $('tr-ctl').hidden=EDIT;
     c.strokeStyle=d.edge;c.lineWidth=2;c.strokeRect(PX0,PY0,PX1-PX0,PY1-PY0);c.lineWidth=1;
     if(d.gm==='soccer'){c.strokeStyle=d.edge+'aa';c.beginPath();c.moveTo(PCX,PY0);c.lineTo(PCX,PY1);c.stroke();c.beginPath();c.arc(PCX,PCY,24,0,6.283);c.stroke();
       const g=d.goal/2;c.fillStyle='#ff2fa0';c.fillRect(PX0-6,PCY-g,6,d.goal);c.fillStyle='#26f0e0';c.fillRect(PX1,PCY-g,6,d.goal);c.fillStyle='#fff';c.fillRect(PX0-2,PCY-g-2,4,4);c.fillRect(PX0-2,PCY+g-2,4,4);c.fillRect(PX1-2,PCY-g-2,4,4);c.fillRect(PX1-2,PCY+g-2,4,4)}
-    if(d.gm==='koth'){d.hills.forEach((h,i)=>{const on=PS&&!editing&&i===PS.hi%d.hills.length;if(!on&&!editing){c.strokeStyle='#ffffff22';c.setLineDash([2,3]);c.beginPath();c.arc(h[0],h[1],24,0,6.283);c.stroke();c.setLineDash([]);return}
+    if(d.gm==='koth'&&PS&&!editing){const h=PS.hpos,t=performance.now()/300;c.fillStyle=PS.cont?'#ff2fa055':'#ffe25955';c.beginPath();c.arc(h[0],h[1],24,0,6.283);c.fill();c.strokeStyle='#ffe259';c.lineWidth=2;c.setLineDash([4,3]);c.lineDashOffset=-t*4;c.stroke();c.setLineDash([]);c.lineWidth=1;
+      c.fillStyle='#ffe259';c.font='6px "Press Start 2P",monospace';c.textAlign='center';c.fillText('HILL',h[0],h[1]+3);if(PS.hv){c.strokeStyle='#ffe25988';c.beginPath();c.moveTo(h[0],h[1]);c.lineTo(h[0]+PS.hv[0]*1.2,h[1]+PS.hv[1]*1.2);c.stroke()}}
+    if(d.gm==='koth'&&editing){d.hills.forEach((h,i)=>{const on=false;if(!on&&!editing){c.strokeStyle='#ffffff22';c.setLineDash([2,3]);c.beginPath();c.arc(h[0],h[1],24,0,6.283);c.stroke();c.setLineDash([]);return}
       c.fillStyle=on?(PS.cont?'#ff2fa055':'#ffe25955'):'#ffe25933';c.beginPath();c.arc(h[0],h[1],24,0,6.283);c.fill();c.strokeStyle='#ffe259';c.stroke();c.fillStyle='#ffe259';c.font='6px "Press Start 2P",monospace';c.textAlign='center';c.fillText(editing?String(i+1):'HILL',h[0],h[1]+3)})}
     if(d.gm==='pizza'){const [sx,sy]=d.shop;c.fillStyle='#000';c.fillRect(sx-12,sy-10,24,20);c.fillStyle='#ff5f5f';c.fillRect(sx-11,sy-9,22,18);c.fillStyle='#fff';for(let k=0;k<22;k+=4)c.fillRect(sx-11+k,sy-9,2,4);c.fillStyle='#ffe259';c.font='5px "Press Start 2P",monospace';c.textAlign='center';c.fillText('PIZZA',sx,sy+5);
       const mine=PS&&me&&!editing?(PS.ca[me.id]||[]):[];d.houses.forEach((h,i)=>{const want=mine.includes(i);c.fillStyle='#000';c.fillRect(h[0]-8,h[1]-6,16,13);c.fillStyle=want?'#7cff4f':'#b98cff';c.fillRect(h[0]-7,h[1]-5,14,11);c.fillStyle='#3a1a2e';c.fillRect(h[0]-2,h[1],4,6);c.fillStyle=want?'#7cff4f':'#ff9a3c';c.beginPath();c.moveTo(h[0]-9,h[1]-5);c.lineTo(h[0],h[1]-12);c.lineTo(h[0]+9,h[1]-5);c.fill();
@@ -3210,7 +3217,7 @@ $('tr-ctl').hidden=EDIT;
         txt(M.gm==='soccer'?'':M.gm==='tag'?s(r.id)+' lost':M.gm==='koth'?Math.floor(s(r.id))+' pts':M.gm==='tanks'?s(r.id)+' wins':s(r.id)+' 🍕',216,80+i*12,'#fff','right')})}
     else if(msgT>0){box(104,24);txt(msg,120,120,'#ffe259')}
     else if(phase==='idle'){box(56,128);txt(mode==='online'?(net.room?'ROOM '+net.room:PGM[pgm].toUpperCase()):PGM[pgm].toUpperCase(),120,72,'#ffe259');txt(M.name.toUpperCase().slice(0,22),120,86,'#9ef6ff');c.font='7px "Press Start 2P",monospace';
-      const H={soccer:['push the ball into','the other goal','first to 5 or 3:00'],tag:['bump someone to pass IT','IT when time runs out','loses the round · 3 rounds'],koth:['hold the glowing hill','alone to score','first to 30 · hill moves'],pizza:['grab pizzas at the shop','deliver to green houses','ram players to steal · 8 wins'],tanks:['SPACE fires a bouncing shell','3 hits and you\'re out','last tank wins · first to 3']}[pgm];
+      const H={soccer:['push the ball into','the other goal','first to 5 or 3:00'],tag:['bump someone to pass IT','IT when time runs out','loses the round · 3 rounds'],koth:['the hill keeps moving:','stay in it alone to score','ram cars out · first to 30'],pizza:['grab pizzas at the shop','deliver to green houses','ram players to steal · 8 wins'],tanks:['SPACE fires a bouncing shell','3 hits and you\'re out','last tank wins · first to 3']}[pgm];
       H.forEach((t,i)=>txt(t,120,104+i*12));txt(pgm==='tanks'?'W/S drive  A/D turn  SPACE fire':'W/S drive  A/D steer  SPACE boost',120,146,'#ff6ad5');
       c.font='8px "Press Start 2P",monospace';txt(mode==='online'?(net.room?(net.host()?'press start':'waiting for host'):'make or join a room'):'press start',120,170)}
     c.textAlign='left'}
