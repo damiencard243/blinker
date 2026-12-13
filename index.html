@@ -2152,12 +2152,30 @@ const TR_RACE=[
     const f=P[(cc.seg+14)%n],h=Math.atan2(f[1]-p[1],f[0]-p[0])-cc.a,turn=Math.abs(Math.atan2(Math.sin(h),Math.cos(h)));
     if(r.oops>0){r.oops-=dt;return {l:0,r:0,b:0}}if(Math.random()<dt*r.mistake)r.oops=.2+Math.random()*.2;
     return {l:e<-.06?1:0,r:e>.06?1:0,b:turn>.9&&cc.v>40*SPD*r.skill?1:0}}
-  const touching=new Set();
-  function collide(){const L=cars.filter(r=>!r.remote);       // cars bump apart; a new bump costs a little speed once
-    for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const A=L[i].car,B=L[j].car,dx=B.x-A.x,dy=B.y-A.y,d=Math.hypot(dx,dy),k=i+'-'+j;
-      if(d>0&&d<9){const o=(9-d)/2,nx=dx/d,ny=dy/d;A.x-=nx*o;A.y-=ny*o;B.x+=nx*o;B.y+=ny*o;
-        if(!touching.has(k)){touching.add(k);const back=(Math.cos(A.a)*nx+Math.sin(A.a)*ny)>0?A:B;back.v*=.85;if(L[i].isMe||L[j].isMe)beep(200,0,.03,'square')}}
-      else touching.delete(k)}}
+  /* car-to-car collisions: cars are circles (radius 5). Overlaps are pushed apart and the hit trades momentum
+     (equal masses, a little bounce), so rear-ending someone shoves them forward and side hits knock you sideways.
+     Online, each player only moves their own car, and every other player does the same on their screen. */
+  const CR=5,touching=new Set();let sparks=[];
+  const carOf=r=>r.remote?{x:r.x,y:r.y,vx:r.vx||0,vy:r.vy||0,a:r.a}:r.car;
+  function bump(A,B,nx,ny,j,moveB){                       // j>0: impulse along n (from A to B)
+    A.vx-=j*nx;A.vy-=j*ny;A.v=Math.max(0,A.vx*Math.cos(A.a)+A.vy*Math.sin(A.a));
+    A.a+=(-Math.sin(A.a)*-nx+Math.cos(A.a)*-ny)*j*.006;   // side hits twist the car a little
+    if(moveB){B.vx+=j*nx;B.vy+=j*ny;B.v=Math.max(0,B.vx*Math.cos(B.a)+B.vy*Math.sin(B.a));B.a+=(-Math.sin(B.a)*nx+Math.cos(B.a)*ny)*j*.006}}
+  function collide(){
+    const L=cars.filter(r=>!r.gone&&r.fin==null||r.isMe);
+    for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){
+      const ra=L[i],rb=L[j];if(ra.remote&&rb.remote)continue;
+      const A=carOf(ra),B=carOf(rb),dx=B.x-A.x,dy=B.y-A.y,d=Math.hypot(dx,dy),k=ra.id+'|'+rb.id;
+      if(d<=0||d>=CR*2){touching.delete(k);continue}
+      const nx=dx/d,ny=dy/d,o=CR*2-d;
+      if(ra.remote){B.x+=nx*o;B.y+=ny*o}else if(rb.remote){A.x-=nx*o;A.y-=ny*o}else{A.x-=nx*o/2;A.y-=ny*o/2;B.x+=nx*o/2;B.y+=ny*o/2}
+      const vn=(A.vx-B.vx)*nx+(A.vy-B.vy)*ny;               // closing speed
+      if(vn>0){const imp=vn*(1+.4)/2;
+        if(ra.remote)bump(B,A,-nx,-ny,imp,false);else bump(A,B,nx,ny,imp,!rb.remote)}
+      if(!touching.has(k)){touching.add(k);
+        const sx=(A.x+B.x)/2,sy=(A.y+B.y)/2,hard=Math.min(1,Math.abs(vn)/40);
+        for(let q=0;q<4+hard*8;q++)sparks.push([sx,sy,(Math.random()-.5)*60,(Math.random()-.5)*60,.4+Math.random()*.3]);
+        if(ra.isMe||rb.isMe)beep(120+hard*120,0,.05+hard*.05,'square')}}}
 
   /* ---- starting things ---- */
   function load(){                                         // the track shown when nothing is running
@@ -2165,7 +2183,7 @@ const TR_RACE=[
     solo={car:TR.car(M)};lapT=0;seen=new Set([0]);prevSeg=0;trail=[];hud();setsUI();if(mode==='online'&&net.host())net.sel()}
   function startSolo(){M=track(curSpec());solo={car:TR.car(M)};lapT=0;seen=new Set([0]);prevSeg=0;trail=[];results=null;phase='solo';msgT=0;hud();beep(523,0,.08);beep(784,.12,.1)}
   function startRace(spec,roster){                         // roster: [{id,name,color,bot?,skill?,mistake?}]
-    raceSpec=spec;M=track(spec);trail=[];results=null;endT=0;
+    raceSpec=spec;M=track(spec);trail=[];sparks=[];touching.clear();results=null;endT=0;
     cars=roster.map((p,i)=>racer(Object.assign({},p,{slot:i,car:gridCar(i)})));
     cars.forEach(r=>{r.prev=r.car.seg;if(r.remote){Object.assign(r,{x:r.car.x,y:r.car.y,a:r.car.a,tx:r.car.x,ty:r.car.y,ta:r.car.a,p:-1e6+r.slot})}});
     me=cars.find(r=>r.isMe);phase='count';cd=3;lastBeep=4;msgT=0;hud()}
@@ -2203,7 +2221,7 @@ const TR_RACE=[
       const hit=TR.step(r.car,M,k,SPD*(r.skill||1),dt);
       if(r.isMe){if(hit){if(!r.hit){beep(140,0,.08,'square');r.hit=1}trail.push([r.car.x,r.car.y,1])}else r.hit=0}
       lapLogic(r,M.pts.length)}
-    if(mode==='ai')collide();
+    collide();
     if(mode==='online')net.tick(dt);
     const left=cars.filter(r=>r.fin==null&&!r.gone).length;
     if(endT&&(!left||raceT-endT>(mode==='online'?45:8)))finishRace()}
@@ -2227,6 +2245,7 @@ const TR_RACE=[
     if(mode==='edit'){ed.draw();return}
     drawTrack(M);c.font='8px "Press Start 2P",monospace';
     trail=trail.filter(t=>(t[2]-=.02)>0);trail.forEach(t=>{c.fillStyle=M.grip<5?'rgba(255,255,255,'+t[2]+')':'rgba(180,160,220,'+t[2]+')';c.fillRect(t[0]|0,t[1]|0,3,3)});
+    sparks=sparks.filter(p=>(p[4]-=1/60)>0);sparks.forEach(p=>{p[0]+=p[2]/60;p[1]+=p[3]/60;c.fillStyle=p[4]>.3?'#fff8c0':'#ffb000';c.fillRect(p[0]|0,p[1]|0,2,2)});
     if(mode==='solo'||!cars.length){drawCar(solo.car.x,solo.car.y,solo.car.a,COLORS[0])}
     else{cars.filter(r=>!r.isMe&&!r.gone).forEach(r=>{const x=r.remote?r.x:r.car.x,y=r.remote?r.y:r.car.y;drawCar(x,y,r.remote?r.a:r.car.a,r.color);
         c.font='6px "Press Start 2P",monospace';txt(r.name.slice(0,8),x,y-8,'#fff')});
@@ -2300,6 +2319,7 @@ const TR_RACE=[
         .on('broadcast',{event:'start'},({payload})=>{const sp=payload.spec;if(!okSpec(sp))return;SPD=+payload.spd||1;setDiff(SPD);applySpec(sp);
           startRace(sp,payload.roster.slice(0,8).map((p,i)=>({id:p.id,name:String(p.name).slice(0,16),color:COLORS[i%8],isMe:p.id===this.myId,remote:p.id!==this.myId})));hud()})
         .on('broadcast',{event:'pos'},({payload:q})=>{const r=cars.find(x=>x.id===q.id&&x.remote);if(!r)return;
+          {const now=performance.now(),dt=(now-(r.lastT||now))/1000;if(dt>0&&dt<.5){r.vx=(+q.x-r.tx)/dt;r.vy=(+q.y-r.ty)/dt}r.lastT=now}
           r.tx=+q.x;r.ty=+q.y;r.ta=+q.a;r.p=+q.p;r.lapsDone=q.l|0;r.started=!!q.s;if(q.f!=null&&r.fin==null){r.fin=+q.f;if(!endT)endT=raceT}})
         .subscribe(s=>{if(s==='SUBSCRIBED')ch.track({id:me.id,name:me.name,t:this.joined});else if(s==='CHANNEL_ERROR'||s==='TIMED_OUT'){$('tr-net').innerHTML='<p class="note">Couldn\'t connect to the room. Try again.</p>';this.room=null}});
       setsUI();hud()},
