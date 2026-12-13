@@ -688,8 +688,20 @@ th{position:sticky;top:0;background:var(--g);border-bottom:2px solid #808080;fon
     <div class="vf-tabs" role="tablist" aria-label="Game"><button class="vft on" data-vf="race" role="tab">Racing</button><button class="vft" data-vf="bump" role="tab">Bumper Cars</button><button class="vft" data-vf="duel" role="tab">Pixel Duel</button><button class="vft" data-vf="edit" role="tab">Track Editor</button></div>
     <div class="vf-sub" id="vf-sub"></div>
     <div id="trwin">
-    <div class="row" style="padding:8px;flex-wrap:wrap"><select id="tr-mode" aria-label="Game mode" hidden><option value="solo">Time trial</option><option value="ai">Race vs AI</option><option value="online">Online race</option><option value="bump">Bumper cars vs AI</option><option value="bumpon">Bumper cars online</option><option value="edit">Track editor</option></select><span id="tr-sets" class="row" style="gap:4px;flex-wrap:wrap"></span><select id="tr-lvl" aria-label="Level"></select><select id="tr-diff" aria-label="Difficulty"><option value=".7">Chill</option><option value="1" selected>Normal</option><option value="1.3">Fast</option><option value="1.65">Insane</option></select><span class="ms-lcd in" id="tr-lap" style="font-size:26px">0.00</span></div>
+    <div class="row" style="padding:8px;flex-wrap:wrap"><select id="tr-mode" aria-label="Game mode" hidden><option value="solo">Time trial</option><option value="ai">Race vs AI</option><option value="online">Online race</option><option value="bump">Bumper cars vs AI</option><option value="bumpon">Bumper cars online</option><option value="bedit">Arena editor</option><option value="edit">Track editor</option></select><span id="tr-sets" class="row" style="gap:4px;flex-wrap:wrap"></span><select id="tr-lvl" aria-label="Level"></select><select id="tr-diff" aria-label="Difficulty"><option value=".7">Chill</option><option value="1" selected>Normal</option><option value="1.3">Fast</option><option value="1.65">Insane</option></select><span class="ms-lcd in" id="tr-lap" style="font-size:26px">0.00</span></div>
     <div id="tr-net" class="trp" hidden></div>
+    <div id="tr-bed" class="trp" hidden>
+      <div class="row"><button data-bt="post" class="on">Add post</button><button data-bt="wall">Draw wall</button><button data-bt="erase">Erase</button><label>Post size <input type="range" id="bed-pr" min="4" max="20" value="8"></label><button id="bed-clear">Clear obstacles</button><button id="bed-new">New</button></div>
+      <div class="row"><label>Shape <select id="bed-shape"><option value="0">Square</option><option value="1">Circle</option><option value="2">Plus</option><option value="3">Donut</option><option value="4">Twin pads</option></select></label>
+        <label>Size <input type="range" id="bed-size" min="50" max="115" value="100"></label><label>Grip (ice ↔ grippy) <input type="range" id="bed-grip" min="12" max="80" value="50"></label></div>
+      <div class="row"><label><input type="checkbox" id="bed-shr" checked> Arena shrinks</label><label>Starts after <input type="range" id="bed-delay" min="0" max="120" value="25"> <b id="bed-delayv">25s</b></label>
+        <label>Shrink time <input type="range" id="bed-dur" min="5" max="120" value="26"> <b id="bed-durv">26s</b></label><label>Smallest <input type="range" id="bed-min" min="25" max="95" value="42"> <b id="bed-minv">42%</b></label></div>
+      <div class="row"><label>Floor <input type="color" id="bed-floor"></label><label>Edge &amp; obstacles <input type="color" id="bed-edge"></label><label>Space <input type="color" id="bed-void"></label><label><input type="checkbox" id="bed-stars" checked> Stars</label></div>
+      <div class="row"><input type="text" id="bed-name" maxlength="24" placeholder="Arena name" aria-label="Arena name"><button id="bed-save">Save</button><button id="bed-play">Play vs AI</button></div>
+      <div class="row"><select id="bed-list" aria-label="Your arenas"></select><button id="bed-load">Edit</button><button id="bed-del">Delete</button><button id="bed-share">Share code</button></div>
+      <div class="row"><textarea id="bed-code" rows="2" placeholder="Paste an arena code here" aria-label="Arena code"></textarea><button id="bed-import">Load code</button></div>
+      <p class="note" id="bed-msg"></p>
+    </div>
     <div id="tr-ed" class="trp" hidden>
       <div class="row"><button data-et="add" class="on">Add / move</button><button data-et="del">Delete corner</button><button id="ed-undo">Undo</button><button id="ed-clear">Clear</button></div>
       <div class="row"><label>Road <input type="range" id="ed-w" min="22" max="44" value="30"></label><label>Corners <input type="range" id="ed-f" min="14" max="70" value="34"></label><label><input type="checkbox" id="ed-snow"> Snow</label></div>
@@ -2215,7 +2227,7 @@ const TR_ARENAS=(()=>{const ring=(r,n,cx=120,cy=120,o=0)=>Array.from({length:n},
   {n:'Ice Disc',poly:ring(100,32),sp:spin8(68),floor:'#bfe6ff',edge:'#ffffff',voidc:'#02101e',grip:2.2},
   {n:'Crossroads',poly:[[88,22],[152,22],[152,88],[218,88],[218,152],[152,152],[152,218],[88,218],[88,152],[22,152],[22,88],[88,88]],sp:[[120,40],[120,200],[40,120],[200,120],[120,75],[120,165],[75,120],[165,120]],floor:'#2e3a5e',edge:'#26f0e0',voidc:'#061027',grip:5},
   {n:'Donut',poly:ring(102,32),hole:ring(34,20),sp:spin8(68),floor:'#5a1a4a',edge:'#ff6ad5',voidc:'#14062b',grip:4.5},
-  {n:'Twin Pads',poly:[[20,60],[100,60],[100,106],[140,106],[140,60],[220,60],[220,180],[140,180],[140,134],[100,134],[100,180],[20,180]],sp:[[45,85],[195,155],[195,85],[45,155],[75,120],[165,120],[45,120],[195,120]],floor:'#22313f',edge:'#7cff4f',voidc:'#000',grip:5}]})();
+  {n:'Twin Pads',poly:[[20,60],[100,60],[100,106],[140,106],[140,60],[220,60],[220,180],[140,180],[140,134],[100,134],[100,180],[20,180]],sp:[[45,85],[195,155],[195,85],[45,155],[75,120],[165,120],[45,120],[195,120]],floor:'#22313f',edge:'#7cff4f',voidc:'#000',grip:5}].map(a=>Object.assign(a,{stars:1,obs:[],shrink:{on:1,delay:25,dur:26,min:.42}}))})();
 const TR_RACE=[
   {n:'Neon Oval',c:[[30,60],[210,60],[210,180],[30,180]],f:60,w:40},
   {n:'Mall Loop',c:[[30,35],[210,35],[210,205],[120,160],[30,205]],f:46,w:38},
@@ -2234,7 +2246,7 @@ const TR_RACE=[
   const ALV=()=>G().alv||1;                                  // race levels unlocked vs AI
   const DN={'0.7':'Chill','1':'Normal','1.3':'Fast','1.65':'Insane'};
   const RACE_LAPS=3,COLORS=['#ff2fa0','#26f0e0','#ffe259','#7cff4f','#ff9a3c','#b98cff','#ffffff','#5aa9e6'];
-  const SETS={solo:['street','snow','race','random','mine'],ai:['race','street','snow','random','mine'],online:['race','street','snow','random','mine','arena'],bump:['arena'],edit:[]};
+  const SETS={solo:['street','snow','race','random','mine'],ai:['race','street','snow','random','mine'],online:['race','street','snow','random','mine','arena'],bump:['arena'],edit:[],bedit:[]};
   const SETNAME={street:'Street',snow:'Snow',race:'Race',random:'Random',mine:'My tracks',arena:'Bumper arenas'};
   let mode='solo',set='street',SPD=1,idx={street:0,snow:0,race:0,mine:0,arena:0},seed=1+(Math.random()*1e6|0),seedSnow=false;
   let M,cars=[],me=null,phase='idle',raceT=0,cd=0,lastBeep=0,keys={l:0,r:0,b:0,f:0,k:0,u:0},last=0,trail=[],msg='',msgT=0,results=null,raceSpec=null,endT=0;
@@ -2249,15 +2261,16 @@ const TR_RACE=[
   function makeTrack(def,pal,fit){
     const raw=TR.fillet(def.c,def.f),pts=TR.startOnStraight(fit?TR.fit(raw,def.w):raw,def.w);
     const T=Object.assign({},pal,{pts,w:def.w,name:def.n},def.g?{grip:def.g}:{});const d=TR.drive(T,1);T.par=Math.ceil((d?d.time:30)*1.15*2)/2;return T}
-  function list(st){return st==='arena'?TR_ARENAS:st==='race'?TR_RACE:st==='mine'?MINE():st==='random'?[]:TR_LEVELS[st]}
+  const MYAR=()=>G().myArenas||(G().myArenas=[]);
+  function list(st){return st==='arena'?TR_ARENAS.concat(MYAR().map(a=>Object.assign({},a,{n:'★ '+a.n}))):st==='race'?TR_RACE:st==='mine'?MINE():st==='random'?[]:TR_LEVELS[st]}
   function unlocked(st,i){if(mode==='online'||st==='mine'||st==='arena')return true;if(st==='race')return mode==='ai'?i<ALV():true;return i<TLV()[st]}
   function track(spec){
-    if(spec.set==='arena'){const A=TR_ARENAS[spec.i]||TR_ARENAS[0];return Object.assign({},A,{arena:true,name:A.n,pts:A.poly,w:30,grip:A.grip})}
+    if(spec.set==='arena'){const A=spec.def&&okArena(spec.def)?buildArena(spec.def):spec.i>=TR_ARENAS.length&&MYAR()[spec.i-TR_ARENAS.length]?buildArena(MYAR()[spec.i-TR_ARENAS.length]):TR_ARENAS[spec.i]||TR_ARENAS[0];return Object.assign({},A,{arena:true,name:A.n,pts:A.poly,w:30,grip:A.grip})}
     if(spec.set==='random'){let s=spec.seed,T=null;for(let k=0;k<5&&!T;k++)T=TR.random(spec.snow,TR.rng(s+k*7919));T=T||track({set:'street',i:0});return Object.assign({},T,{name:'Random #'+spec.seed,par:null})}
     if(spec.set==='mine'){const d=spec.def||MINE()[spec.i];if(!d)return track({set:'street',i:0});return makeTrack(d,d.s?TR.SNOW:TR.STREET,false)}
     const k=spec.set+spec.i;if(built[k])return built[k];
     const L=list(spec.set)[spec.i];return built[k]=makeTrack(L,spec.set==='snow'||L.s?TR.SNOW:spec.set==='race'?TR.RACE:TR.STREET,true)}
-  function curSpec(){if(set==='random')return {set,seed,snow:seedSnow};const s={set,i:idx[set]};if(set==='mine'&&MINE()[s.i])s.def=MINE()[s.i];return s}
+  function curSpec(){if(set==='random')return {set,seed,snow:seedSnow};const s={set,i:idx[set]};if(set==='mine'&&MINE()[s.i])s.def=MINE()[s.i];if(set==='arena'&&s.i>=TR_ARENAS.length&&MYAR()[s.i-TR_ARENAS.length])s.def=MYAR()[s.i-TR_ARENAS.length];return s}
   const hash8=t=>{let h=0x811c9dc5;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(16).padStart(8,'0')};
   function onlineKey(){if(set==='random')return null;if(set==='mine'){const d=MINE()[idx.mine];return d?'mine:'+hash8(JSON.stringify([d.c,d.f,d.w,d.s?1:0])):null}return set+':'+(idx[set]+1)}
   let lbTimer=0;
@@ -2291,6 +2304,7 @@ const TR_RACE=[
   const CR=5,touching=new Set();let sparks=[];
   const carOf=r=>r.remote?{x:r.x,y:r.y,vx:r.vx||0,vy:r.vy||0,a:r.a}:r.car;
   function bump(A,B,nx,ny,j,moveB){                       // j>0: impulse along n (from A to B)
+    if(M.arena){A.kx=(A.kx||0)-j*nx*.6;A.ky=(A.ky||0)-j*ny*.6;if(moveB){B.kx=(B.kx||0)+j*nx*.6;B.ky=(B.ky||0)+j*ny*.6}}   // a shove that slides you even if you were parked
     A.vx-=j*nx;A.vy-=j*ny;A.v=Math.max(0,A.vx*Math.cos(A.a)+A.vy*Math.sin(A.a));
     A.a+=(-Math.sin(A.a)*-nx+Math.cos(A.a)*-ny)*j*.006;   // side hits twist the car a little
     if(moveB){B.vx+=j*nx;B.vy+=j*ny;B.v=Math.max(0,B.vx*Math.cos(B.a)+B.vy*Math.sin(B.a));B.a+=(-Math.sin(B.a)*nx+Math.cos(B.a)*ny)*j*.006}}
@@ -2326,7 +2340,15 @@ const TR_RACE=[
   /* ---- bumper cars: W forward, S reverse, A/D steer, Space boost. Knock everyone off the arena. ---- */
   const BWIN=3;
   const inPoly=(P,x,y)=>{let k=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const [xi,yi]=P[i],[xj,yj]=P[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)k=!k}return k};
-  const arenaScale=()=>bT<25?1:Math.max(.42,1-(bT-25)/45);                // the arena shrinks after 25 s
+  const arenaScale=()=>{const z=M.shrink||{on:1,delay:25,dur:26,min:.42};if(!z.on||bT<z.delay)return 1;return Math.max(z.min,1-(bT-z.delay)/z.dur*(1-z.min))};   // shrink settings come from the arena
+  /* custom arenas: {n,shape,size,grip,shrink:{on,delay,dur,min},floor,edge,voidc,stars,obs:[{t:'post',x,y,r}|{t:'wall',x,y,w,h}]} */
+  const AHEX=/^#[0-9a-f]{6}$/i;
+  function okArena(d){const n=v=>Number.isFinite(v);return !!d&&typeof d.n==='string'&&d.n.length<=24&&Number.isInteger(d.shape)&&d.shape>=0&&d.shape<TR_ARENAS.length&&n(d.size)&&d.size>=.5&&d.size<=1.15&&n(d.grip)&&d.grip>=1.2&&d.grip<=8
+    &&d.shrink&&n(d.shrink.delay)&&d.shrink.delay>=0&&d.shrink.delay<=120&&n(d.shrink.dur)&&d.shrink.dur>=5&&d.shrink.dur<=180&&n(d.shrink.min)&&d.shrink.min>=.25&&d.shrink.min<=.95
+    &&[d.floor,d.edge,d.voidc].every(c=>AHEX.test(c))&&Array.isArray(d.obs)&&d.obs.length<=24&&d.obs.every(o=>o&&(o.t==='post'&&[o.x,o.y,o.r].every(n)&&o.r>=4&&o.r<=20||o.t==='wall'&&[o.x,o.y,o.w,o.h].every(n)&&o.w>=4&&o.h>=4&&o.w<=200&&o.h<=200)&&o.x>=0&&o.x<=240&&o.y>=0&&o.y<=240)}
+  function buildArena(d){const A=TR_ARENAS[d.shape],z=d.size,sc=P=>P&&P.map(([x,y])=>[120+(x-120)*z,120+(y-120)*z]);
+    return {n:d.n,poly:sc(A.poly),hole:sc(A.hole),sp:sc(A.sp),floor:d.floor,edge:d.edge,voidc:d.voidc,stars:d.stars?1:0,grip:d.grip,obs:d.obs,
+      shrink:{on:d.shrink.on?1:0,delay:d.shrink.delay,dur:d.shrink.dur,min:d.shrink.min}}}
   function onArena(x,y){const s=arenaScale(),X=(x-120)/s+120,Y=(y-120)/s+120;return inPoly(M.poly,X,Y)&&!(M.hole&&inPoly(M.hole,X,Y))}
   function arenaCar(i){const p=M.sp[i%8],a=Math.atan2(120-p[1],120-p[0]);return {x:p[0],y:p[1],a,v:0,vx:0,vy:0,seg:0,bt:0,bc:0}}
   function bstep(r,k,dt){const c=r.car,sp=SPD;
@@ -2338,7 +2360,15 @@ const TR_RACE=[
     if(c.bt>0)c.v+=Math.max(0,want-c.v)*Math.min(1,10*dt);
     else{const acc=(want===0?70:k.f&&c.v<0||k.k&&c.v>0?160:60)*sp*dt;c.v+=Math.max(-acc,Math.min(acc,want-c.v))}
     const g=Math.min(1,(M.grip||5)*dt);c.vx+=(Math.cos(c.a)*c.v-c.vx)*g;c.vy+=(Math.sin(c.a)*c.v-c.vy)*g;
-    c.x+=c.vx*dt;c.y+=c.vy*dt}
+    const kd=Math.exp(-(.5+(M.grip||5)*.45)*dt);c.kx=(c.kx||0)*kd;c.ky=(c.ky||0)*kd;          // knock-back fades (slower on ice)
+    c.x+=(c.vx+c.kx)*dt;c.y+=(c.vy+c.ky)*dt;hitObstacles(c)}
+  /* posts and walls inside custom arenas: cars bounce off them */
+  function hitObstacles(c){if(!M.obs||!M.obs.length)return;const s=arenaScale();
+    for(const o of M.obs){let px,py;
+      if(o.t==='post'){px=120+(o.x-120)*s;py=120+(o.y-120)*s;const r=o.r*s+5,dx=c.x-px,dy=c.y-py,d=Math.hypot(dx,dy);if(d>=r||d===0)continue;bounce(c,dx/d,dy/d,r-d)}
+      else{const x0=120+(o.x-120)*s,y0=120+(o.y-120)*s,x1=x0+o.w*s,y1=y0+o.h*s,qx=Math.max(x0,Math.min(x1,c.x)),qy=Math.max(y0,Math.min(y1,c.y)),dx=c.x-qx,dy=c.y-qy,d=Math.hypot(dx,dy);
+        if(d>=5)continue;if(d===0){const l=c.x-x0,rr=x1-c.x,t=c.y-y0,b=y1-c.y,m=Math.min(l,rr,t,b);bounce(c,m===l?-1:m===rr?1:0,m===t?-1:m===b?1:0,m+5)}else bounce(c,dx/d,dy/d,5-d)}}}
+  function bounce(c,nx,ny,o){c.x+=nx*o;c.y+=ny*o;for(const [a,b] of [['vx','vy'],['kx','ky']]){const vn=(c[a]||0)*nx+(c[b]||0)*ny;if(vn<0){c[a]-=1.6*vn*nx;c[b]-=1.6*vn*ny}}c.v*=.7}
   function bumpBot(r,dt){const c=r.car;r.think=(r.think||0)-dt;
     if(r.think<=0||!r.k){r.think=.06+.14*(1-r.skill)+Math.random()*.05;
       const near=cars.filter(o=>o!==r&&!o.out&&!o.gone).map(o=>{const T=carOf(o);return {T,d:Math.hypot(T.x-c.x,T.y-c.y)}}).sort((a,b)=>a.d-b.d)[0];
@@ -2378,13 +2408,18 @@ const TR_RACE=[
       else if(alive.length<=1&&cars.length>1){const w=alive[0];const wins=Object.assign({},bwins);if(w)wins[w.id]=(wins[w.id]||0)+1;const over=!!w&&wins[w.id]>=BWIN;
         if(mode==='online')net.send('bround',{w:w?w.id:null,wins,over});bEnd(w&&w.id,wins,over)}}}
   function drawArena(){
-    c.fillStyle=M.voidc;c.fillRect(0,0,240,240);for(let i=0;i<60;i++){c.fillStyle=i%5?'#ffffff44':'#ffffffaa';c.fillRect((i*67)%240,(i*131)%240,1,1)}
+    c.fillStyle=M.voidc;c.fillRect(0,0,240,240);if(M.stars!==0)for(let i=0;i<60;i++){c.fillStyle=i%5?'#ffffff44':'#ffffffaa';c.fillRect((i*67)%240,(i*131)%240,1,1)}
     const s=arenaScale();c.save();c.translate(120,120);c.scale(s,s);c.translate(-120,-120);
     const path=()=>{c.beginPath();[M.poly,M.hole].filter(Boolean).forEach(P=>{P.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath()})};
     c.fillStyle='#0008';c.save();c.translate(0,6);path();c.fill('evenodd');c.restore();
     path();c.fillStyle=M.floor;c.fill('evenodd');
     c.save();path();c.clip('evenodd');c.strokeStyle='#ffffff14';for(let x=0;x<=240;x+=12){c.beginPath();c.moveTo(x,0);c.lineTo(x,240);c.stroke();c.beginPath();c.moveTo(0,x);c.lineTo(240,x);c.stroke()}c.restore();
-    path();c.lineWidth=4;c.strokeStyle='#111';c.stroke();c.setLineDash([5,5]);c.strokeStyle=M.edge;c.stroke();c.setLineDash([]);c.restore()}
+    path();c.lineWidth=4;c.strokeStyle='#111';c.stroke();c.setLineDash([5,5]);c.strokeStyle=M.edge;c.stroke();c.setLineDash([]);
+    (M.obs||[]).forEach(o=>{if(o.t==='post'){c.fillStyle='#0008';c.beginPath();c.arc(o.x,o.y+3,o.r,0,6.283);c.fill();c.fillStyle='#111';c.beginPath();c.arc(o.x,o.y,o.r,0,6.283);c.fill();
+        c.fillStyle=M.edge;c.beginPath();c.arc(o.x,o.y,o.r-2,0,6.283);c.fill();c.fillStyle='#111';c.beginPath();c.arc(o.x,o.y,Math.max(1,o.r-5),0,6.283);c.fill()}
+      else{c.fillStyle='#0008';c.fillRect(o.x,o.y+3,o.w,o.h);c.fillStyle='#111';c.fillRect(o.x,o.y,o.w,o.h);c.fillStyle=M.edge;c.fillRect(o.x+1,o.y+1,o.w-2,o.h-2);
+        c.fillStyle='#111';for(let k=4;k<o.w+o.h;k+=8){c.fillRect(o.x+Math.min(k,o.w-2),o.y+Math.max(1,k-o.w),2,2)}}});
+    c.restore()}
 
   function startAI(){
     const base={'0.7':.88,'1':.94,'1.3':.98,'1.65':1.01}[String(SPD)],sk=[.95,.99,1.03].sort(()=>Math.random()-.5);
@@ -2443,6 +2478,7 @@ const TR_RACE=[
   const txt=(t,x,y,col,al)=>{c.fillStyle=col||'#fff';c.textAlign=al||'center';c.fillText(t,x,y)};
   function draw(){
     if(mode==='edit'){ed.draw();return}
+    if(mode==='bedit'){bed.draw();return}
     if(M.arena){drawBump();return}
     drawTrack(M);c.font='8px "Press Start 2P",monospace';
     trail=trail.filter(t=>(t[2]-=.02)>0);trail.forEach(t=>{c.fillStyle=M.grip<5?'rgba(255,255,255,'+t[2]+')':'rgba(180,160,220,'+t[2]+')';c.fillRect(t[0]|0,t[1]|0,3,3)});
@@ -2498,18 +2534,18 @@ const TR_RACE=[
       :M&&M.arena?'Bumper cars: W forward, S reverse, A / D steer, Space boost. Last car on the arena wins the round; first to '+3+' rounds wins. The arena shrinks after 25 s.'
       :mode==='ai'?`Race 3 bots over ${RACE_LAPS} laps. ${set==='race'?'Win to unlock the next race track ('+ALV()+'/'+TR_RACE.length+' unlocked).':''}`:mode==='online'?'Race friends live: make a room and send them the code.':'';
     $('tr-go').textContent=phase==='solo'||phase==='go'||phase==='count'?'Restart':mode==='online'?(net.room?(net.host()?(phase==='done'?'Play again':'Start'):'Waiting…'):'Start'):phase==='done'?'Play again':'Start';
-    $('tr-go').disabled=mode==='online'&&(!net.room||!net.host());$('tr-bctl').hidden=!(M&&M.arena);$('tr-times').hidden=mode!=='solo';$('tr-help').textContent=M&&M.arena||mode==='edit'?'':'Hold A / D, the arrow keys, or the left / right side of the track. Space (or BRK) brakes. You speed up on your own and slow down in corners.';$('tr-auto').hidden=mode!=='bump';$('tr-autock').checked=!!G().bumpAuto;$('tr-b').hidden=!!(M&&M.arena)}
+    $('tr-go').disabled=mode==='online'&&(!net.room||!net.host());$('tr-bctl').hidden=!(M&&M.arena)||mode==='bedit';$('tr-times').hidden=mode!=='solo';$('tr-help').textContent=M&&M.arena||mode==='edit'||mode==='bedit'?'':'Hold A / D, the arrow keys, or the left / right side of the track. Space (or BRK) brakes. You speed up on your own and slow down in corners.';$('tr-auto').hidden=mode!=='bump';$('tr-autock').checked=!!G().bumpAuto;$('tr-b').hidden=!!(M&&M.arena)}
 
   /* ---- track picker UI ---- */
   function setsUI(){
     const sets=mode==='online'?(bumpOnline?['arena']:SETS.online.filter(x=>x!=='arena')):SETS[mode],can=mode!=='online'||!net.room||net.host();
     $('tr-sets').innerHTML=sets.map(s=>`<button class="trm ${s===set?'on':''}" data-m="${s}" ${can?'':'disabled'}>${SETNAME[s]}</button>`).join('');
-    const sel=$('tr-lvl'),L=list(set);sel.hidden=mode==='edit'||set==='random';sel.disabled=!can;
+    const EDIT=mode==='edit'||mode==='bedit',sel=$('tr-lvl'),L=list(set);sel.hidden=EDIT||set==='random';sel.disabled=!can;
     sel.innerHTML=set==='mine'&&!L.length?'<option>(make one in the editor)</option>':L.map((d,i)=>{const lock=!unlocked(set,i),b=mode==='solo'?LAPS()[(set==='mine'?'mine:'+d.n:set+(i+1))+'@'+SPD]:null;
       return `<option value="${i}" ${lock?'disabled':''}>${lock?'🔒 ':''}${i+1}. ${esc(d.n)}${b?' · '+b.toFixed(2)+'s':''}</option>`}).join('');
     if(L.length)sel.value=Math.min(idx[set],L.length-1);
-    $('tr-diff').disabled=!can;$('tr-sets').hidden=mode==='edit';$('tr-diff').hidden=mode==='edit';
-    $('tr-net').hidden=mode!=='online';$('tr-ed').hidden=mode!=='edit';$('tr-ctl').hidden=mode==='edit';
+    $('tr-diff').disabled=!can;$('tr-sets').hidden=EDIT;$('tr-diff').hidden=EDIT;
+    $('tr-net').hidden=mode!=='online';$('tr-ed').hidden=mode!=='edit';$('tr-bed').hidden=mode!=='bedit';$('tr-ctl').hidden=EDIT;
     if(mode==='online')net.ui()}
   $('tr-sets').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;
     const st=b.dataset.m;if(st==='random'){seed=1+(Math.random()*1e6|0);seedSnow=Math.random()<.35}
@@ -2520,7 +2556,7 @@ const TR_RACE=[
   $('tr-mode').onchange=e=>{e.target.blur();const old=mode,bon=e.target.value==='bumpon';mode=bon?'online':e.target.value;bumpOnline=bon;if(old==='online'&&mode!=='online')net.leave();
     if((mode==='ai'||mode==='online')&&(old==='solo'||old==='bump')||!SETS[mode].includes(set)&&mode!=='edit')set=SETS[mode][0]||set;if(mode==='ai'&&set==='race'){idx.race=Math.min(idx.race,ALV()-1)}
     if(bon){set='arena';idx.arena=idx.arena||0}else if(mode==='online'&&set==='arena')set='race';
-    if(mode==='edit')ed.open();lastLap=null;load()};
+    if(mode==='edit')ed.open();lastLap=null;load();if(mode==='bedit')bed.open()};
   $('tr-go').onclick=()=>{
     if(mode==='solo')startSolo();else if(mode==='ai')startAI();else if(mode==='bump')startBumpAI();else if(mode==='online')net.start()};
 
@@ -2564,7 +2600,7 @@ const TR_RACE=[
     fin(t){this.sendT=0;this.tick(1)}};
   function applySpec(sp){set=sp.set;if(sp.set==='random'){seed=sp.seed;seedSnow=!!sp.snow}else if(sp.set!=='mine')idx[sp.set]=sp.i;setsUI()}
   function okSpec(sp){if(!sp||!SETS.online.includes(sp.set))return false;if(sp.set==='random')return Number.isFinite(sp.seed);
-    if(sp.set==='mine')return okDef(sp.def);return Number.isInteger(sp.i)&&sp.i>=0&&sp.i<list(sp.set).length}
+    if(sp.set==='mine')return okDef(sp.def);if(sp.set==='arena'&&sp.def)return okArena(sp.def);return Number.isInteger(sp.i)&&sp.i>=0&&sp.i<list(sp.set).length}
   function okDef(d){return d&&Array.isArray(d.c)&&d.c.length>=3&&d.c.length<=40&&d.c.every(p=>Array.isArray(p)&&p.length===2&&p.every(v=>Number.isFinite(v)&&v>=0&&v<=240))
     &&Number.isFinite(d.f)&&d.f>=12&&d.f<=70&&Number.isFinite(d.w)&&d.w>=22&&d.w<=44&&typeof d.n==='string'&&d.n.length<=24}
 
@@ -2617,6 +2653,52 @@ const TR_RACE=[
   $('ed-import').onclick=()=>{try{const v=$('ed-code').value.trim();if(!v.startsWith('BLKTRK1.'))throw 0;const d=JSON.parse(decodeURIComponent(escape(atob(v.slice(8)))));if(!okDef(d))throw 0;
       ed.push();Object.assign(ed,{c:d.c,f:d.f,w:d.w,s:!!d.s,n:d.n});ed.ui();ed.check();ed.say(`Loaded "${d.n}". Press Save to keep it.`)}catch(e){ed.say('That isn\'t a valid track code.')}};
 
+  /* ---- bumper arena editor ---- */
+  const bed={d:null,tool:'post',drag:null,
+    blank(){return {n:'My arena',shape:0,size:1,grip:5,shrink:{on:1,delay:25,dur:26,min:.42},floor:'#3a2a5e',edge:'#ffe259',voidc:'#05010f',stars:1,obs:[]}},
+    open(){if(!this.d)this.d=this.blank();this.ui();this.apply()},
+    apply(){M=Object.assign(buildArena(this.d),{arena:true,name:this.d.n,w:30});M.pts=M.poly;bT=0;cars=[];me=null;phase='idle';this.check()},
+    at(e){const r=cv.getBoundingClientRect();return [Math.round((e.clientX-r.left)/r.width*240/4)*4,Math.round((e.clientY-r.top)/r.height*240/4)*4]},
+    hitAt(x,y){return this.d.obs.findIndex(o=>o.t==='post'?Math.hypot(o.x-x,o.y-y)<=o.r+2:x>=o.x-2&&x<=o.x+o.w+2&&y>=o.y-2&&y<=o.y+o.h+2)},
+    down(e){const [x,y]=this.at(e),d=this.d;
+      if(this.tool==='erase'){const i=this.hitAt(x,y);if(i>=0)d.obs.splice(i,1);this.apply();return}
+      if(d.obs.length>=24){this.say('24 obstacles max.');return}
+      if(this.tool==='post'){d.obs.push({t:'post',x,y,r:+$('bed-pr').value});this.apply();return}
+      this.drag=[x,y,x,y]},
+    move(e){if(!this.drag)return;const [x,y]=this.at(e);this.drag[2]=x;this.drag[3]=y},
+    up(){if(!this.drag)return;const [a,b,c2,d2]=this.drag;this.drag=null;const w=Math.abs(c2-a),h=Math.abs(d2-b);
+      if(w<4||h<4){this.say('Drag out a box to draw a wall (at least 4 × 4).');return}this.d.obs.push({t:'wall',x:Math.min(a,c2),y:Math.min(b,d2),w,h});this.apply()},
+    check(){const d=this.d,blocked=M.sp.slice(0,4).some(([x,y])=>d.obs.some(o=>o.t==='post'?Math.hypot(o.x-x,o.y-y)<o.r+7:x>o.x-7&&x<o.x+o.w+7&&y>o.y-7&&y<o.y+o.h+7));
+      this.say(blocked?'An obstacle is on a starting spot (the dotted cars). Move it so cars can spawn.':`${d.obs.length} obstacles · ${d.shrink.on?'shrinks after '+d.shrink.delay+' s, over '+d.shrink.dur+' s, down to '+Math.round(d.shrink.min*100)+'%':'never shrinks'}. Save it, then pick it (★) in Bumper Cars.`)},
+    draw(){drawArena();c.setLineDash([2,2]);M.sp.slice(0,4).forEach(([x,y],i)=>{c.strokeStyle=COLORS[i];c.strokeRect(x-6,y-4,12,8)});
+      if(this.drag){const [a,b,c2,d2]=this.drag;c.strokeStyle='#fff';c.strokeRect(Math.min(a,c2),Math.min(b,d2),Math.abs(c2-a),Math.abs(d2-b))}c.setLineDash([]);
+      if(this.d.shrink.on){const s=this.d.shrink.min;c.save();c.translate(120,120);c.scale(s,s);c.translate(-120,-120);c.beginPath();M.poly.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.strokeStyle='#ff6ad588';c.setLineDash([3,3]);c.lineWidth=1/s;c.stroke();c.setLineDash([]);c.restore()}},
+    ui(){const d=this.d;$('bed-name').value=d.n;$('bed-shape').value=d.shape;$('bed-size').value=Math.round(d.size*100);$('bed-grip').value=Math.round(d.grip*10);
+      $('bed-shr').checked=!!d.shrink.on;$('bed-delay').value=d.shrink.delay;$('bed-dur').value=d.shrink.dur;$('bed-min').value=Math.round(d.shrink.min*100);
+      $('bed-delayv').textContent=d.shrink.delay+'s';$('bed-durv').textContent=d.shrink.dur+'s';$('bed-minv').textContent=Math.round(d.shrink.min*100)+'%';
+      $('bed-floor').value=d.floor;$('bed-edge').value=d.edge;$('bed-void').value=d.voidc;$('bed-stars').checked=!!d.stars;
+      document.querySelectorAll('[data-bt]').forEach(b=>b.classList.toggle('on',b.dataset.bt===this.tool));
+      $('bed-list').innerHTML=MYAR().length?MYAR().map((a,i)=>`<option value="${i}">${esc(a.n)}</option>`).join(''):'<option value="">(no saved arenas)</option>'},
+    read(){const d=this.d;d.shape=+$('bed-shape').value;d.size=+$('bed-size').value/100;d.grip=+$('bed-grip').value/10;
+      d.shrink={on:$('bed-shr').checked?1:0,delay:+$('bed-delay').value,dur:+$('bed-dur').value,min:+$('bed-min').value/100};
+      d.floor=$('bed-floor').value;d.edge=$('bed-edge').value;d.voidc=$('bed-void').value;d.stars=$('bed-stars').checked?1:0;this.ui();this.apply()},
+    say(t){$('bed-msg').textContent=t}};
+  document.querySelectorAll('[data-bt]').forEach(b=>b.onclick=()=>{bed.tool=b.dataset.bt;bed.ui();b.blur()});
+  ['bed-shape','bed-size','bed-grip','bed-shr','bed-delay','bed-dur','bed-min','bed-floor','bed-edge','bed-void','bed-stars'].forEach(id=>$(id).addEventListener('input',()=>bed.read()));
+  $('bed-name').oninput=e=>{bed.d.n=e.target.value.slice(0,24)||'My arena'};
+  $('bed-new').onclick=()=>{bed.d=bed.blank();bed.ui();bed.apply()};$('bed-clear').onclick=()=>{bed.d.obs=[];bed.apply()};
+  $('bed-save').onclick=()=>{const d=JSON.parse(JSON.stringify(bed.d)),L=MYAR(),i=L.findIndex(a=>a.n===d.n);if(!okArena(d)){bed.say('Something in this arena is out of range.');return}
+    if(i>=0)L[i]=d;else{if(L.length>=20){bed.say('You can keep 20 arenas. Delete one first.');return}L.push(d)}save();bed.ui();bed.say(`Saved "${d.n}". It's in Bumper Cars as ★ ${d.n}.`)};
+  $('bed-play').onclick=()=>{$('bed-save').onclick();const i=MYAR().findIndex(a=>a.n===bed.d.n);if(i<0)return;
+    if(window.vfPick)vfPick('bump','bump');else{$('tr-mode').value='bump';$('tr-mode').dispatchEvent(new Event('change'))}set='arena';idx.arena=TR_ARENAS.length+i;load()};
+  $('bed-load').onclick=()=>{const a=MYAR()[+$('bed-list').value];if(!a)return;bed.d=JSON.parse(JSON.stringify(a));bed.ui();bed.apply()};
+  $('bed-del').onclick=()=>{const i=+$('bed-list').value,a=MYAR()[i];if(!a)return;const b=$('bed-del');if(b.dataset.sure!==String(i)){b.dataset.sure=String(i);bed.say(`Press Delete again to remove "${a.n}".`);return}
+    delete b.dataset.sure;MYAR().splice(i,1);save();bed.ui();bed.say(`Deleted "${a.n}".`)};
+  $('bed-share').onclick=()=>{const code='BLKARENA1.'+btoa(unescape(encodeURIComponent(JSON.stringify(bed.d))));$('bed-code').value=code;$('bed-code').select();
+    try{navigator.clipboard.writeText(code);bed.say('Arena code copied. A friend pastes it and presses Load code.')}catch(e){bed.say('Copy the code from the box.')}};
+  $('bed-import').onclick=()=>{try{const v=$('bed-code').value.trim();if(!v.startsWith('BLKARENA1.'))throw 0;const d=JSON.parse(decodeURIComponent(escape(atob(v.slice(10)))));if(!okArena(d))throw 0;
+      bed.d=d;bed.ui();bed.apply();bed.say(`Loaded "${d.n}". Press Save to keep it.`)}catch(e){bed.say('That isn\'t a valid arena code.')}};
+
   /* ---- loop + controls ---- */
   function loop(now){const dt=Math.min(.05,(now-last)/1000||0);last=now;if(msgT>0)msgT-=dt;
     if($('trwin').hidden){requestAnimationFrame(loop);return}
@@ -2626,12 +2708,12 @@ const TR_RACE=[
   $('tr-autock').onchange=e=>{G().bumpAuto=e.target.checked;save();e.target.blur()};
   hold($('tr-l'),'l');hold($('tr-r'),'r');hold($('tr-b'),'b');hold($('tr-fw'),'f');hold($('tr-bk'),'k');hold($('tr-boost'),'u');
   const driving=()=>phase==='solo'||phase==='go'||phase==='count';
-  cv.addEventListener('pointerdown',e=>{e.preventDefault();if(mode==='edit'){cv.setPointerCapture(e.pointerId);ed.down(e);return}
+  cv.addEventListener('pointerdown',e=>{e.preventDefault();if(mode==='bedit'){try{cv.setPointerCapture(e.pointerId)}catch(err){}bed.down(e);return}if(mode==='edit'){cv.setPointerCapture(e.pointerId);ed.down(e);return}
     if(!driving()){if(!$('tr-go').disabled)$('tr-go').click();return}const r=cv.getBoundingClientRect();keys[e.clientX<r.left+r.width/2?'l':'r']=1});
-  cv.addEventListener('pointermove',e=>{if(mode==='edit')ed.move(e)});
-  ['pointerup','pointerleave','pointercancel'].forEach(ev=>cv.addEventListener(ev,()=>{keys.l=keys.r=0;if(mode==='edit')ed.up()}));
+  cv.addEventListener('pointermove',e=>{if(mode==='edit')ed.move(e);if(mode==='bedit')bed.move(e)});
+  ['pointerup','pointerleave','pointercancel'].forEach(ev=>cv.addEventListener(ev,()=>{keys.l=keys.r=0;if(mode==='edit')ed.up();if(mode==='bedit')bed.up()}));
   const onGames=()=>pageId()==='p-games';
-  document.addEventListener('keydown',e=>{if(!onGames()||GAME!=='tr'||mode==='edit'||/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName))return;const k=e.key.toLowerCase();if(k==='a'||k==='arrowleft')keys.l=1;if(k==='d'||k==='arrowright')keys.r=1;
+  document.addEventListener('keydown',e=>{if(!onGames()||GAME!=='tr'||mode==='edit'||mode==='bedit'||/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName))return;const k=e.key.toLowerCase();if(k==='a'||k==='arrowleft')keys.l=1;if(k==='d'||k==='arrowright')keys.r=1;
     if(M&&M.arena){if(k==='w'||k==='arrowup'){keys.f=1;e.preventDefault()}if(k==='s'||k==='arrowdown'){keys.k=1;e.preventDefault()}if(e.code==='Space'){e.preventDefault();keys.u=1}return}
     if(e.code==='Space'&&driving()){e.preventDefault();keys.b=1}});
   document.addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(k==='a'||k==='arrowleft')keys.l=0;if(k==='d'||k==='arrowright')keys.r=0;if(k==='w'||k==='arrowup')keys.f=0;if(k==='s'||k==='arrowdown')keys.k=0;if(e.code==='Space')keys.b=keys.u=0});
@@ -3017,7 +3099,7 @@ const TR_RACE=[
 
 /* ---------- Vapor Frenzy: one window for the multiplayer games (racing, bumper cars, Pixel Duel, track editor) ---------- */
 {
-  const MODES={race:{p:'tr',sub:[['solo','Time trial'],['ai','vs AI'],['online','Online']]},bump:{p:'tr',sub:[['bump','vs AI'],['bumpon','Online']]},
+  const MODES={race:{p:'tr',sub:[['solo','Time trial'],['ai','vs AI'],['online','Online']]},bump:{p:'tr',sub:[['bump','vs AI'],['bumpon','Online'],['bedit','Arena editor']]},
     duel:{p:'fe',sub:[['cpu','vs CPU'],['online','Online'],['edit','Map editor']]},edit:{p:'tr',sub:[]}};
   const cur={race:'solo',bump:'bump',duel:'cpu',edit:'edit'};let tab='race';
   function pick(g,sub){tab=g;if(sub)cur[g]=sub;const m=MODES[g];

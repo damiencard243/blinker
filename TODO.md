@@ -25,6 +25,8 @@
 - [x] **Bumper cars leaderboard** (bump.sql): total points (round wins), bumps landed, and longest survival time; online board like the lap board
 - [x] **Vapor Frenzy**: one game window for the multiplayer games (Racing, Bumper Cars, Pixel Duel, Track Editor) with tabs + mode buttons. Minesweeper and Neon Racer stay separate. Old version saved: branch backup-2026-12-13-before-vapor-frenzy and versions/2026-12-13/
 - [x] Pixel Duel: map editor (blocks, platforms, spawns, background + colors, save 20, share codes, play vs CPU / online) and Endless mode on any map (auto-scroll, generated ground, fall behind = out)
+- [x] Bumper cars: parked cars now get knocked back (less than moving ones); Arena editor (shape, size, grip, shrink on/off + start/time/smallest, colors, stars, posts + walls, save 20, share codes, vs AI + online)
+- [ ] **Community map sharer** (idea): publish custom maps/arenas/tracks with your Discord account, browse + play them, play counts, likes/dislikes
 - [ ] **Webcam rip detector**: a camera pop-up that spots when you take a hit and logs it (start/stop timing, then count it like a normal rip). All processing stays in the browser; video is never uploaded. Plan: MediaPipe face + hand tracking (device near lips = rip timer runs) + a vapor-cloud check, or a Teachable Machine model trained on your own clips. Ask before saving anything.
 - [ ] More games
 
