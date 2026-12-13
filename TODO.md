@@ -26,10 +26,22 @@
 - [x] **Vapor Frenzy**: one game window for the multiplayer games (Racing, Bumper Cars, Pixel Duel, Track Editor) with tabs + mode buttons. Minesweeper and Neon Racer stay separate. Old version saved: branch backup-2026-12-13-before-vapor-frenzy and versions/2026-12-13/
 - [x] Pixel Duel: map editor (blocks, platforms, spawns, background + colors, save 20, share codes, play vs CPU / online) and Endless mode on any map (auto-scroll, generated ground, fall behind = out)
 - [x] Bumper cars: parked cars now get knocked back (less than moving ones); Arena editor (shape, size, grip, shrink on/off + start/time/smallest, colors, stars, posts + walls, save 20, share codes, vs AI + online)
-- [ ] **Vapor Frenzy full-screen tab** (starting 4:10 PM Dec 13): its own taskbar tab, whole screen, all controls moved into in-game menus (mode switching, picks, settings, rooms, editors)
+- [ ] **Vapor Frenzy full-screen tab** (starting 4:10 PM Dec 13): its own taskbar tab, whole screen, all controls moved into in-game menus, with a separate **Multiplayer** tab (online rooms for every mode) and **Custom** tab (editors + custom maps for every mode)
 - [ ] **Bump Royale** (after the full-screen tab, 4:10 PM Dec 13): 16-player bumper cars vs AI or online, no shrinking arena, power-ups that spawn, random small obstacles that slow / block / freeze you for a few seconds
 - [ ] **Server map saving** (4:10 PM Dec 13): custom tracks / arenas / duel maps saved to Supabase per account (sync across devices); owner-only "official maps" you can add to any game's built-in list for everyone
 - [ ] **Community maps** (4:10 PM Dec 13, with server saving): anyone logged in can upload a map; it waits in a review queue until the owner approves it; then everyone can browse, play, see play counts and like/dislike; authors see pending/approved/rejected
+- [ ] **New Vapor Frenzy modes** (after the 4:10 jobs), each with vs AI/CPU, online multiplayer and its own custom editor:
+  - [ ] Car Soccer (push a big ball into goals, 1v1 to 4v4)
+  - [ ] Tag / "It" (bump to pass It; whoever is It at time-up loses)
+  - [ ] King of the Hill (hold a moving zone for points)
+  - [ ] Pizza Delivery Rush (grab orders, deliver to houses, bump others to steal pizzas)
+  - [ ] Pixel Brawl (Pixel Duel with up to 4 fighters, free-for-all or teams)
+  - [ ] Capture the Flag (Pixel Duel, two bases)
+  - [ ] Lava Rise (Pixel Duel, vertical scroll, rising lava, last alive wins)
+  - [ ] Vapor Tron (neon light-cycles, trails, crash = out)
+  - [ ] Snake Royale (8–16 snakes, pellets, cut each other off)
+  - [ ] Pixel Tanks (top-down tanks, bouncing shots)
+- [ ] **Blinker Showdown** (idea only): party mini-game, everyone holds a button for exactly 10.0 s without seeing the timer; closest wins
 - [ ] **Webcam rip detector**: a camera pop-up that spots when you take a hit and logs it (start/stop timing, then count it like a normal rip). All processing stays in the browser; video is never uploaded. Plan: MediaPipe face + hand tracking (device near lips = rip timer runs) + a vapor-cloud check, or a Teachable Machine model trained on your own clips. Ask before saving anything.
 - [ ] More games
 
