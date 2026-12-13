@@ -26,7 +26,8 @@ Live: https://damiencard243.github.io/blinker/ · Repo: damiencard243/blinker ·
 - Chat moderation: owner + mods (MOD/OWNER badges), hide messages, timeouts and bans, word filter, report button, Mod panel. SQL in online.sql.
 
 ## Games
-- Minesweeper (pixel art), Neon Racer (dodger), Track Racer.
+- Minesweeper (pixel art), Neon Racer (dodger), Track Racer, Pixel Duel.
+- Pixel Duel: two pixel fencers, WASD to move/jump/duck, ↑/↓ for weapon height (high/mid/low; same height = parry), sword (quick) or spear (long), 5 maps (Dojo, Rooftops, Vapor Bridge, Mall, Neon Tower) with pits, first to 5. vs CPU (Easy/Normal/Hard) or online 2-player rooms. PC with keyboard only.
 - Track Racer: two-key steering, auto cornering slowdown, walls, lap times, Street & Snow maps, Random track generator, difficulty (Chill 0.7× / Normal / Fast 1.3× / Insane 1.65×), Space / BRK brake, best laps per map + difficulty.
 - Track Racer levels: 10 Street + 10 Snow hand-made tracks, level picker, par time per level (beat it to unlock the next), best lap per level + difficulty. Snow gets slipperier as you go.
 - Track Racer random tracks: corners joined by straights, smooth curves, a straight at the start line; every track is test-driven by an autopilot before you get it.
