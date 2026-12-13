@@ -68,6 +68,8 @@
   - [ ] Juggernaut mode: one giant Juggernaut with a huge health bar across the top of the screen; everyone else gets Vapor Blasters and 5 lives. 100,000 HP is far too much (the team would need thousands of hits), so scale it with the number of hunters (about 1,500 HP per hunter, e.g. 15,000 vs 10)
   - [ ] Better pixel art for characters + selectable character skins for each class
   - [ ] Random online matchmaking (Quick match) for every Vapor Frenzy mode, not just room codes
+  - [ ] Zombie mode: players team up against a horde of bot zombies
+  - [ ] Infection mode: players vs zombies (bot zombies, or players who get infected and join the zombie side)
 - [ ] **Lava Rise: Endless round 2**
   - [ ] Double jump
   - [ ] No cooldown on the vape (Q smoke)
