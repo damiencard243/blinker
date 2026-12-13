@@ -46,7 +46,13 @@
   - [x] Vapor Tron (neon light-cycles, trails, crash = out)
   - [x] Snake Royale (8–16 snakes, pellets, cut each other off)
   - [x] Pixel Tanks (top-down tanks, bouncing shots)
-- [ ] **shooter.exe** (Vertix.io-style top-down shooter for Vapor Frenzy): WASD move + mouse aim/shoot (twin sticks on phones), ~6 classes (Sniper, Shotgun, SMG, Rocket, Pistol, bouncing Vapor Blaster) with different damage / fire rate / spread / range / reload, quick respawns, kill feed + kill streaks, Free-for-All / Team Deathmatch / Zone modes, bigger maps with a follow camera, bots, online rooms, map editor + community maps (build on the Pixel Tanks code)
+- [ ] **shooter.exe** (do AFTER everything else on this list): Vertix.io-style top-down shooter and the MAIN Vapor Frenzy game mode
+  - Its own highlighted section in Vapor Frenzy (featured at the top of the menu, styled as the headline game)
+  - WASD move + mouse aim/shoot (twin sticks on phones); ~6 classes (Sniper, Shotgun, SMG, Rocket, Pistol, bouncing Vapor Blaster) with different damage / fire rate / spread / range / reload
+  - **V = hit the cart**: plays a character-hitting-a-cart animation (vapor cloud), works while moving
+  - Quick respawns, kill feed, kill streaks; modes: Free-for-All, Team Deathmatch, Zone + custom modes (host-set rules: score limit, time, classes allowed, health, speed, etc.)
+  - ~20 hand-made/generated interesting maps, bigger maps with a follow camera
+  - Same as the other games: bots, online rooms, custom map editor (incl. advanced options), community maps + official maps, account sync (stats saved to Discord/website accounts), chatroom integration (in-game chat), owner/mod moderation in rooms
 - [ ] **Blinker Showdown** (idea only): party mini-game, everyone holds a button for exactly 10.0 s without seeing the timer; closest wins
 - [ ] **Webcam rip detector**: a camera pop-up that spots when you take a hit and logs it (start/stop timing, then count it like a normal rip). All processing stays in the browser; video is never uploaded. Plan: MediaPipe face + hand tracking (device near lips = rip timer runs) + a vapor-cloud check, or a Teachable Machine model trained on your own clips. Ask before saving anything.
 - [ ] More games
