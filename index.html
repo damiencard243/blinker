@@ -583,6 +583,20 @@ th{position:sticky;top:0;background:var(--g);border-bottom:2px solid #808080;fon
 #rc{display:block;width:100%;max-width:360px;margin:8px auto;image-rendering:pixelated;background:#14062b;touch-action:none}
 .rc-ctl{display:flex;gap:8px;padding:0 8px 8px}.rc-ctl button{flex:1;min-height:56px;font-size:20px}
 </style>
+<section class="page" id="p-board">
+  <div class="win" id="boardwin">
+    <div class="bar"><span>Leaderboard</span><i>_</i><button class="tb maxw" aria-label="Maximize window" title="Maximize">□</button><i>×</i></div>
+    <div class="demo">
+      <div class="row" style="flex-wrap:wrap"><button class="lbb on" data-b="preset">Preset (10 s)</button><button class="lbb" data-b="custom">Custom length</button>
+        <select id="lb-per" aria-label="Time period"><option value="all">All time</option><option value="week">This week</option></select>
+        <select id="lb-met" aria-label="Rank by"><option value="blinkers">Most blinkers</option><option value="longest">Longest rip</option></select>
+        <button id="lb-ref">Refresh</button></div>
+      <div id="lb-box"></div>
+      <p class="note" id="lb-note">Only rips made while logged in count. Turn on "Show my stats" in Edit profile (Account box on Home) to appear here. Preset = the standard 10 s blinker; Custom = any other length (5–20 s). Click a name to see their profile.</p>
+      <p class="note">Game high scores live on the <a href="#games">Games</a> page.</p>
+    </div>
+  </div>
+</section>
 <section class="page" id="p-games">
  <div class="duo">
   <div class="win" id="mswin">
@@ -1261,13 +1275,6 @@ const CONCEPTS=[
     <div class="note">Sample chat: only you see this. Messages stay on this page until you reload.</div></div>`,
   how:['GitHub Pages only serves files, so a chat needs a server that stays connected to everyone.','When you send a message it goes to the server over a WebSocket, and the server instantly pushes it to every other open browser.','Easiest route: a hosted realtime database (Firebase or Supabase). Hands-on route: your own Node.js server with Socket.IO.','Must-haves: accounts, a word filter and mute/ban tools, rate limits, and showing messages as text (never as HTML) so nobody can inject code.'],
   learn:['WebSockets and Node.js','Accounts and login (OAuth with Google or Discord)','Security basics: XSS and input escaping (WGU Fundamentals of Information Security)','Moderation design']},
- {id:'board',name:'Leaderboard',sub:'Rank everyone\'s blinkers',tag:['live','Live'],
-  demo:()=>`<div class="demo"><div class="tools" style="padding:0;flex-wrap:wrap"><button class="lbb on" data-b="preset">Preset (10 s)</button><button class="lbb" data-b="custom">Custom length</button>
-    <select id="lb-per" aria-label="Time period"><option value="all">All time</option><option value="week">This week</option></select>
-    <select id="lb-met" aria-label="Rank by"><option value="blinkers">Most blinkers</option><option value="longest">Longest rip</option></select></div>
-    <div id="lb-box"></div><div class="note" id="lb-note">Only rips made while logged in count. Turn on "Show my stats" in Edit profile to appear here.</div></div>`,
-  how:['Every cart rip you make while logged in is saved as a row in a Supabase "rips" table: how long it was and your blinker-length setting.','Preset = the standard 10 s blinker, Custom = any other length (5–20 s). They\'re ranked separately so nobody wins by setting 5 s.','Anti-spam: the server refuses a rip if it would overlap your last one (a 10 s blinker needs 10 s since your last rip), and caps you at 400 rips a day. The site has the same cooldown on the +1 button.','The board is a SQL function (GROUP BY player, COUNT blinkers, MAX longest rip) that only shows people who opted in.'],
-  learn:['SQL: SELECT, GROUP BY, COUNT, MAX, ORDER BY, LIMIT (WGU Data Management)','Postgres triggers and functions','Server-side validation and anti-cheat','Row level security and privacy settings']},
  {id:'stream',name:'Stream Hub',sub:'Your stream, chat and live rip counter',tag:['part','Player works'],
   demo:()=>`<div class="demo"><div class="row"><input type="text" id="tw-in" maxlength="25" placeholder="Twitch channel name" aria-label="Twitch channel name"><button id="tw-go">Load stream</button></div>
     <div class="twitch" id="tw-box">Enter a channel to load its player</div>
@@ -1328,21 +1335,6 @@ function wireConcept(id){
     const send=()=>{const t=$('ch-in').value.trim();if(!t)return;chatLog.push([cName(),t,1]);$('ch-in').value='';draw();beep(660,0,.04);
       setTimeout(()=>{chatLog.push([sampleChat[Math.floor(Math.random()*4)][0],bots[Math.floor(Math.random()*bots.length)]]);draw()},900)};
     $('ch-send').onclick=send;$('ch-in').onkeydown=e=>{if(e.key==='Enter')send()};draw();
-  }
-  if(id==='board'){
-    let board='preset';
-    const sample=()=>{const rows=[['neonrabbit',214,31.2],['vapor_kid',187,24.8],['mallsoft_mike',120,19.5],['pixelpuff',96,22.1],['glacier_gang',61,15.0]].map(r=>({name:r[0],blinkers:r[1],longest:r[2]}));
-      rows.push({name:cName()+' (You)',blinkers:S.total,longest:S.best,you:1});return rows};
-    const draw=(rows,met,note)=>{if($('lb-box'))$('lb-box').innerHTML=`<table class="lb"><thead><tr><th>#</th><th>Player</th><th>Blinkers</th><th>Longest</th></tr></thead><tbody>${rows.map((x,i)=>`<tr class="${x.you||(user&&x.user_id===user.id)?'you':''}"><td>${i+1}</td><td>${x.user_id?`<span class="cn" data-uid="${x.user_id}">${avatar(x.avatar,'lbav')}${esc(x.name)}</span>`:esc(x.name)}</td><td>${x.blinkers}</td><td>${x.longest!=null?(+x.longest).toFixed(1)+'s':'—'}</td></tr>`).join('')||'<tr><td colspan="4">Nobody yet. Be first!</td></tr>'}</tbody></table>`;
-      $('lb-box').querySelectorAll('[data-uid]').forEach(x=>x.onclick=()=>showProfile(x.dataset.uid));if(note)$('lb-note').textContent=note};
-    const show=async()=>{const per=$('lb-per').value,met=$('lb-met').value;
-      if(!sb){const r=sample();r.sort((a,b)=>met==='longest'?b.longest-a.longest:b.blinkers-a.blinkers);draw(r,met,'Sample data: the live board works on the real site.');return}
-      $('lb-box').innerHTML='<p class="note">Loading…</p>';
-      const {data,error}=await sb.rpc('leaderboard',{board,period:per,metric:met});
-      if(error){const r=sample();draw(r,met,'Live board not set up yet (run online.sql). Showing sample data.');return}
-      draw(data,met)};
-    document.querySelectorAll('.lbb').forEach(b=>b.onclick=()=>{document.querySelectorAll('.lbb').forEach(x=>x.classList.toggle('on',x===b));board=b.dataset.b;show()});
-    $('lb-per').onchange=show;$('lb-met').onchange=show;show();
   }
   if(id==='stream'){
     let saved='';try{saved=localStorage.getItem('blinker-twitch')||''}catch(e){}
@@ -1438,6 +1430,7 @@ $('dlgok').addEventListener('click',()=>showDlg(false));$('dlgx').addEventListen
 
 /* ---------- pages, taskbar, start menu ---------- */
 const IC={
+  board:'<rect x="3" y="2" width="10" height="5" fill="#ffd34d"/><rect x="1" y="3" width="2" height="3" fill="#ffd34d"/><rect x="13" y="3" width="2" height="3" fill="#ffd34d"/><rect x="4" y="7" width="8" height="2" fill="#e0a800"/><rect x="7" y="9" width="2" height="3" fill="#e0a800"/><rect x="4" y="12" width="8" height="2" fill="#000"/><rect x="5" y="3" width="1" height="3" fill="#fff"/>',
   games:'<rect x="2" y="5" width="12" height="7" fill="#808080"/><rect x="3" y="6" width="10" height="5" fill="#c0c0c0"/><rect x="4" y="8" width="3" height="1" fill="#000"/><rect x="5" y="7" width="1" height="3" fill="#000"/><rect x="10" y="7" width="1" height="1" fill="#c00"/><rect x="11" y="9" width="1" height="1" fill="#00c"/>',
   home:'<rect x="7" y="1" width="2" height="1" fill="#c00"/><rect x="5" y="2" width="6" height="2" fill="#c00"/><rect x="3" y="4" width="10" height="2" fill="#c00"/><rect x="4" y="6" width="8" height="9" fill="#ffd800"/><rect x="7" y="10" width="2" height="5" fill="#8a5a3a"/><rect x="5" y="8" width="2" height="2" fill="#26a0f0"/><rect x="9" y="8" width="2" height="2" fill="#26a0f0"/>',
   concepts:'<rect x="5" y="1" width="6" height="1" fill="#000"/><rect x="4" y="2" width="8" height="7" fill="#ffe259"/><rect x="3" y="3" width="1" height="5" fill="#ffe259"/><rect x="12" y="3" width="1" height="5" fill="#ffe259"/><rect x="5" y="9" width="6" height="2" fill="#ffb000"/><rect x="6" y="11" width="4" height="3" fill="#808080"/><rect x="6" y="4" width="2" height="2" fill="#fff"/>',
@@ -1453,7 +1446,7 @@ const IC={
   off:'<rect x="3" y="3" width="10" height="10" fill="#c00"/><rect x="7" y="1" width="2" height="7" fill="#fff"/>'
 };
 const ic=k=>`<svg class="ic" viewBox="0 0 16 16" aria-hidden="true">${IC[k]}</svg>`;
-const PAGES=[['home','Home'],['rip','Rip'],['stats','Stats'],['shelf','Shelf'],['geek','Geek Bar'],['puffco','Puffco'],['extras','Extras'],['games','Games'],['concepts','Concepts'],['config','Settings']];
+const PAGES=[['home','Home'],['rip','Rip'],['stats','Stats'],['shelf','Shelf'],['geek','Geek Bar'],['puffco','Puffco'],['extras','Extras'],['games','Games'],['board','Leaderboard'],['concepts','Concepts'],['config','Settings']];
 $('tabs').innerHTML=PAGES.map(([k,n])=>`<button data-go="${k}" aria-label="${n}">${ic(k)}<span>${n}</span></button>`).join('');
 $('snav').innerHTML=PAGES.map(([k,n])=>`<button role="menuitem" data-go="${k}">${ic(k)}${n}</button>`).join('')+
   `<hr><button role="menuitem" id="smmusic" class="mtoggle">${ic('extras')}<span>Music: On</span></button><button role="menuitem" id="smss">${ic('ss')}Screensaver</button><button role="menuitem" class="fsbtn">${ic('fs')}Fullscreen</button><hr><button role="menuitem" id="smoff">${ic('off')}Shut Down…</button>`;
@@ -1464,7 +1457,7 @@ function show(p){
   document.querySelectorAll('.view .cloud,.view .pop,.view .ring,.view .tier').forEach(x=>x.remove());
   document.querySelectorAll('.page').forEach(s=>s.classList.toggle('on',s.id==='p-'+p));
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.go===p));
-  closeStart();
+  closeStart();if(p==='board'&&window.lbShow)lbShow();
 }
 function go(p){let h='';try{h=location.hash.slice(1)}catch(e){}if(h===p)show(p);else{try{location.hash=p}catch(e){show(p)}}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){go(b.dataset.go);beep(440,0,.04)}});
@@ -1682,6 +1675,7 @@ async function loadProfile(){
       if(!user){profile=null}
       acctUI();
     });
+    if(location.hash==='#board')setTimeout(()=>window.lbShow&&lbShow(),300);
     if(location.search.includes('code=')){try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}}
     acctUI();
   }catch(e){syncMsg='Accounts work on the live site (damiencard243.github.io/blinker).';acctUI();$('chstat').textContent='offline';$('chnote').textContent='Chat works on the live site.'}
@@ -1813,6 +1807,21 @@ async function modPanel(){
     $('mp-res').innerHTML=error?esc(error.message):(data||[]).map(p=>`<div class="row">${avatar(p.avatar,'lbav')}<b>${esc(p.name)}</b>${MOD.ids.has(p.id)?' (already a mod)':`<button data-mkmod="${p.id}">Make mod</button>`}</div>`).join('')||'Nobody found.';
     $('mp-res').querySelectorAll('[data-mkmod]').forEach(x=>x.onclick=()=>act(sb.from('moderators').insert({user_id:x.dataset.mkmod})))};
 }
+
+/* blinker leaderboard page */
+let lbBoard='preset';
+window.lbShow=async()=>{
+  const per=$('lb-per').value,met=$('lb-met').value;
+  const draw=(rows,note)=>{$('lb-box').innerHTML=`<table class="lb"><thead><tr><th>#</th><th>Player</th><th>Blinkers</th><th>Longest</th></tr></thead><tbody>${rows.map((x,i)=>`<tr class="${x.you||(user&&x.user_id===user.id)?'you':''}"><td>${i+1}</td><td>${x.user_id?`<span class="cn" data-uid="${x.user_id}">${avatar(x.avatar,'lbav')}${esc(x.name)}</span>`:esc(x.name)}</td><td>${x.blinkers}</td><td>${x.longest!=null?(+x.longest).toFixed(1)+'s':'—'}</td></tr>`).join('')||'<tr><td colspan="4">Nobody yet. Be first!</td></tr>'}</tbody></table>${note?`<p class="note">${note}</p>`:''}`;
+    $('lb-box').querySelectorAll('[data-uid]').forEach(x=>x.onclick=()=>showProfile(x.dataset.uid))};
+  if(!sb){draw([{name:cName()+' (You, this device)',blinkers:S.total,longest:S.best,you:1}],'The live leaderboard loads on the real site.');return}
+  $('lb-box').innerHTML='<p class="note">Loading…</p>';
+  const {data,error}=await sb.rpc('leaderboard',{board:lbBoard,period:per,metric:met});
+  if(error){draw([],'Couldn\'t load the leaderboard: '+esc(error.message));return}
+  draw(data);
+};
+document.querySelectorAll('.lbb').forEach(b=>b.onclick=()=>{document.querySelectorAll('.lbb').forEach(x=>x.classList.toggle('on',x===b));lbBoard=b.dataset.b;lbShow()});
+$('lb-per').onchange=lbShow;$('lb-met').onchange=lbShow;$('lb-ref').onclick=lbShow;
 
 /* show the background: hide every window */
 function peek(on){document.body.classList.toggle('peek',on);$('peekback').hidden=!on;if(on)$('peekback').focus()}
@@ -2142,13 +2151,13 @@ const TR_LEVELS={
 }
 
 /* ---------- home ---------- */
-const HOME_DESC={games:'Minesweeper, Neon Racer, Track Racer',rip:'Hold the cart, auto rip, skins',stats:'Charts, rip log, totals',shelf:'Finished carts and Geek Bars',geek:'Geek Bar puff counter',
+const HOME_DESC={board:'Top blinkers, preset vs custom',games:'Minesweeper, Neon Racer, Track Racer',rip:'Hold the cart, auto rip, skins',stats:'Charts, rip log, totals',shelf:'Finished carts and Geek Bars',geek:'Geek Bar puff counter',
   puffco:'Peak Pro and Core simulator',extras:'VaporAmp music, screensaver',concepts:'Ideas being built next',config:'Sounds, sizes, reset'};
 function renderHome(){
   const d=day();
   $('hname').textContent=cName();$('htoday').textContent=S.days[d]||0;$('hpuffs').textContent=S.g.days[d]||0;$('hdabs').textContent=S.pf.days[d]||0;
   const live={rip:`${S.days[d]||0} blinkers today`,stats:`${S.total} blinkers all-time`,shelf:`${S.carts} carts finished`,geek:`${(S.g.juice/S.g.cap*100).toFixed(0)}% juice left`,
-    puffco:`${Math.round(S.pf.batt)}% battery`,extras:mPlay?'Now playing':`${TRACKS.length} songs`,concepts:`${CONCEPTS.length} concepts`,config:'Settings'};
+    puffco:`${Math.round(S.pf.batt)}% battery`,extras:mPlay?'Now playing':`${TRACKS.length} songs`,board:'All-time & this week',concepts:`${CONCEPTS.length} concepts`,config:'Settings'};
   $('launch').innerHTML=PAGES.filter(p=>p[0]!=='home').map(([k,n])=>`<button data-go="${k}">${ic(k)}<b>${n}</b><small>${HOME_DESC[k]||''}</small><span class="live">${esc(live[k]||'')}</span></button>`).join('');
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-concept]');if(b){curConcept=b.dataset.concept;renderConcepts()}});
