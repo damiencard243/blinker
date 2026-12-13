@@ -17,7 +17,7 @@
 - [x] Geek Bar / cart power-ups in Vapor Frenzy games (car modes, Pixel Duel modes, Snake Royale)
 - [x] Advanced options in every editor
 - [x] In-game moderation for the owner and mods (kick/ban from rooms, hide players) + in-game chat in Vapor Frenzy rooms
-- [ ] Music: favorite songs in VaporAmp; game soundtracks that play during Vapor Frenzy games
+- [x] Music: favorite songs in VaporAmp; game soundtracks that play during Vapor Frenzy games
 - [ ] Stream hub: OBS overlay + !blinkers bot
 - [ ] Puffco Link: read and mirror a real device
 - [ ] Donation links (Ko-fi / Cash App)

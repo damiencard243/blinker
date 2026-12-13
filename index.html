@@ -531,6 +531,7 @@ th{position:sticky;top:0;background:var(--g);border-bottom:2px solid #808080;fon
 .list{background:#fff;padding:2px;max-height:260px;overflow:auto}
 .list button{display:flex;width:100%;justify-content:space-between;align-items:center;gap:8px;min-height:36px;border:0;box-shadow:none;background:#fff;text-align:left}
 .list button.on{background:#000080;color:#fff}
+.mrow{display:flex;align-items:stretch}.mrow>button[data-t]{flex:1}.list .mfav{width:38px;flex:0 0 38px;justify-content:center;font-size:18px;color:#999}.list .mfav.on{color:#ffb000;background:#fff}.mhead{margin:6px 4px 2px;font:9px 'Press Start 2P',monospace;color:#000080}
 .monitor{margin:12px auto;width:min(240px,80%);aspect-ratio:4/3;background:#c0c0c0;border:3px solid;border-color:#fff #000 #000 #fff;padding:12px 12px 28px;position:relative}
 .monitor div{width:100%;height:100%;background:radial-gradient(circle at 50% 120%,#ff6ad5,#4b1670 60%,#000);display:grid;place-items:center;color:#fff;font:10px "Press Start 2P",monospace;border:2px solid;border-color:#808080 #fff #fff #808080;animation:hue 6s linear infinite}
 @keyframes hue{to{filter:hue-rotate(360deg)}}
@@ -547,6 +548,8 @@ th{position:sticky;top:0;background:var(--g);border-bottom:2px solid #808080;fon
       </div>
       <label class="f" for="vol">Volume <input id="vol" type="range" min="0" max="1" step="0.05" value="0.5"></label>
       <div class="list in" id="mlist"></div>
+      <label class="f"><input type="checkbox" id="mfavonly"> Shuffle my ★ favorites only</label>
+      <label class="f"><input type="checkbox" id="mgame" checked> Game soundtracks in Vapor Frenzy</label>
     </div>
   </div>
   <div class="win" id="sswin">
@@ -1657,7 +1660,7 @@ function show(p){
   document.querySelectorAll('.view .cloud,.view .pop,.view .ring,.view .tier').forEach(x=>x.remove());
   document.querySelectorAll('.page').forEach(s=>s.classList.toggle('on',s.id==='p-'+p));
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.go===p));
-  closeStart();if(p==='vf'&&window.vfShow)vfShow();if(p==='board'&&window.lbShow){lbShow();if(window.lpbShow)lpbShow();if(window.bpbShow)bpbShow()}
+  closeStart();if(p==='vf'&&window.vfShow)vfShow();else if(window.vfMusicOff&&TRACKS[mi]&&TRACKS[mi].game)vfMusicOff();if(p==='board'&&window.lbShow){lbShow();if(window.lpbShow)lpbShow();if(window.bpbShow)bpbShow()}
 }
 function go(p){let h='';try{h=location.hash.slice(1)}catch(e){}if(h===p)show(p);else{try{location.hash=p}catch(e){show(p)}}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){go(b.dataset.go);beep(440,0,.04)}});
@@ -1721,8 +1724,32 @@ const TRACKS=[
   {n:"kawaii arcade ☆",g:'bitpop',bpm:168,lw:'square',lv:0.035,arp:1,pt:'triangle',pc:3000,
    lead:P('84 . 88 . 91 . 88 84 86 . 89 . 93 . 89 86 88 . 91 . 96 . 91 88 86 84 83 . 84 . . . 79 81 84 . 88 . 86 84 81 . 84 . 86 . 88 . 89 88 86 84 86 . 83 . 84 . . . . . . .'),bass:P('48 . 48 . 55 . 48 . 53 . 53 . 60 . 53 . 55 . 55 . 62 . 55 . 57 . 57 . 64 . 57 .'),
    pad:[[60, 64, 67], [65, 69, 72], [67, 71, 74], [69, 72, 76]],padEvery:8,kick:'x...x...x...x.x.',snare:'..x...x...x...x.',hats:'x.x.x.x.x.x.x.x.',hv:0.02}
+,
+  {n:"Frenzy Menu",g:'game soundtrack',game:'menu',bpm:112,lw:'square',lv:0.04,echo:1,pc:1200,
+   lead:P('69 . 72 . 76 . 72 . 74 . 72 . 71 . 67 . 69 . 72 . 76 . 79 . 77 . 76 . 74 . 72 .'),bass:P('45 . 45 . 45 . 45 . 41 . 41 . 41 . 41 . 43 . 43 . 43 . 43 . 40 . 40 . 40 . 40 .'),
+   pad:[[57,60,64],[53,57,60],[55,59,62],[52,56,59]],padEvery:8,kick:'x...x...x...x...',snare:'....x.......x...',hats:'x.x.x.x.x.x.x.x.'},
+  {n:"Turbo Lap",g:'game soundtrack',game:'race',bpm:150,lw:'square',lv:0.035,arp:1,pt:'square',pc:2200,
+   lead:P('76 . 79 . 83 . 79 . 81 . 79 . 78 . 74 . 76 . 79 . 83 . 86 . 84 . 83 . 81 . 79 .'),bass:P('40 52 40 52 40 52 40 52 36 48 36 48 36 48 36 48 38 50 38 50 38 50 38 50 35 47 35 47 35 47 35 47'),
+   pad:[[64,67,71],[60,64,67],[62,66,69],[59,62,66]],padEvery:8,kick:'x...x...x...x...',snare:'..x...x...x...x.',hats:'xxxxxxxxxxxxxxxx',hv:0.015},
+  {n:"Bumper Brawl",g:'game soundtrack',game:'bump',bpm:132,lw:'square',lv:0.045,
+   lead:P('72 . 72 75 . 72 . 70 72 . . 67 . 70 . 72 75 . 77 . 75 72 . 70 . 72 . . . . .'),bass:P('36 . 36 48 . 36 46 . 36 . 36 48 . 39 41 . 41 . 41 53 . 41 51 . 43 . 43 55 . 43 46 .'),
+   kick:'x..x..x.x..x..x.',snare:'....x.......x...',hats:'x.xxx.xxx.xxx.xx',hv:0.02},
+  {n:"Pixel Steel",g:'game soundtrack',game:'duel',bpm:140,lw:'sawtooth',lv:0.03,pc:1500,
+   lead:P('74 . 74 77 . 74 . 81 . 79 77 . 76 . 74 . 77 . 77 81 . 77 . 84 . 82 81 . 79 . 77 .'),bass:P('38 . 38 . 38 . 38 . 34 . 34 . 34 . 34 . 36 . 36 . 36 . 36 . 33 . 33 . 33 . 33 .'),
+   pad:[[62,65,69],[58,62,65],[60,64,67],[57,61,64]],padEvery:8,kick:'x...x...x.x.x...',snare:'....x.......x...',hats:'x.x.x.x.x.x.x.x.'},
+  {n:"Neon Grid",g:'game soundtrack',game:'grid',bpm:124,lw:'sawtooth',lv:0.028,pt:'square',pc:900,
+   lead:P('64 67 71 76 71 67 64 67 60 64 67 72 67 64 60 64 62 66 69 74 69 66 62 66 59 63 66 71 66 63 59 63'),bass:P('40 . 40 . 40 . 40 . 36 . 36 . 36 . 36 . 38 . 38 . 38 . 38 . 35 . 35 . 35 . 35 .'),
+   pad:[[52,55,59],[48,52,55],[50,54,57],[47,51,54]],padEvery:8,kick:'x...x...x...x...',snare:'....x.......x...',hats:'xxxxxxxxxxxxxxxx',hv:0.015},
+  {n:"Party Rush",g:'game soundtrack',game:'party',bpm:158,lw:'square',lv:0.035,arp:1,pt:'triangle',pc:2800,
+   lead:P('79 . 81 . 83 . 86 . 84 . 83 . 81 . 79 . 81 . 83 . 81 . 79 . 76 . 74 . 76 . 79 . . .'),bass:P('43 . 55 . 43 . 55 . 48 . 60 . 48 . 60 . 45 . 57 . 45 . 57 . 50 . 62 . 50 . 62 .'),
+   pad:[[67,71,74],[72,76,79],[69,72,76],[74,78,81]],padEvery:8,kick:'x...x...x...x.x.',snare:'..x...x...x...x.',hats:'x.x.x.x.x.x.x.x.',hv:0.02}
 ];
-let mi=Math.floor(Math.random()*TRACKS.length),mPlay=false,mTimer=0,mStep=0,mNext=0,mGain=null,mAn=null,mStart=0,noiseBuf=null;
+let mi=0,mPlay=false,mTimer=0,mStep=0,mNext=0,mGain=null,mAn=null,mStart=0,noiseBuf=null;
+const FAVS=()=>Array.isArray(S.favs)?S.favs:(S.favs=[]);
+const isFav=i=>FAVS().includes(TRACKS[i].n);
+const pool=()=>{const F=TRACKS.map((t,i)=>i).filter(i=>S.favOnly&&isFav(i));return F.length?F:TRACKS.map((t,i)=>i).filter(i=>!TRACKS[i].game)};
+mi=(()=>{const L=pool();return L[Math.random()*L.length|0]})();
+function stepTrack(d){const L=S.favOnly&&FAVS().length?pool():TRACKS.map((t,i)=>i);const k=L.indexOf(mi);mi=L[((k<0?0:k)+d+L.length)%L.length]}
 const hz=m=>440*Math.pow(2,(m-69)/12);
 let mDelay=null;
 function note(type,m,t,d,vol,echo){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=hz(m);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(mGain);if(echo)g.connect(mDelay);o.start(t);o.stop(t+d+.02)}
@@ -1757,7 +1784,8 @@ function setMusic(on){S.music=on;save();on?playMusic():stopMusic();render();musi
 function musicUI(){const t='Music: '+(S.music?'On':'Off');$('smmusic').lastChild.textContent=t;$('musck').checked=S.music}
 function ampUI(){$('mname').textContent=`${mi+1}. ${TRACKS[mi].n} — dclol FM`;$('mplay').textContent=mPlay?'❚❚':'▶';$('mplay').setAttribute('aria-label',mPlay?'Pause':'Play');
   $('mstat').textContent=(mPlay?'playing':'stopped')+' · '+(TRACKS[mi].g||(TRACKS[mi].pad?'vaporwave':'chiptune'))+' · '+TRACKS[mi].bpm+' bpm';
-  $('mlist').innerHTML=TRACKS.map((t,i)=>`<button data-t="${i}" class="${i===mi?'on':''}"><span>${i+1}. ${t.n}</span><span>${t.g||(t.pad?'vaporwave':'chiptune')} · ${t.bpm}</span></button>`).join('')}
+  $('mlist').innerHTML=TRACKS.map((t,i)=>(t.game&&!(TRACKS[i-1]||{}).game?'<p class="mhead">🎮 Vapor Frenzy game soundtracks</p>':'')+`<div class="mrow"><button data-t="${i}" class="${i===mi?'on':''}"><span>${i+1}. ${t.n}</span><span>${t.g||(t.pad?'vaporwave':'chiptune')} · ${t.bpm}</span></button><button class="mfav ${isFav(i)?'on':''}" data-fav="${i}" aria-pressed="${isFav(i)}" title="${isFav(i)?'Remove from favorites':'Add to favorites'}">${isFav(i)?'★':'☆'}</button></div>`).join('');
+  if($('mfavonly'))$('mfavonly').checked=!!S.favOnly;if($('mgame'))$('mgame').checked=S.gameMusic!==false}
 function viz(){const cv=$('viz'),c=cv.getContext('2d'),buf=new Uint8Array(32);
   (function f(){c.fillStyle='#000';c.fillRect(0,0,160,35);
     if(mPlay&&mAn){mAn.getByteFrequencyData(buf);for(let i=0;i<20;i++){const h=Math.round(buf[i]/255*32);for(let y=0;y<h;y+=2){c.fillStyle=y>24?'#ff2fa0':y>14?'#ffe259':'#5dff6a';c.fillRect(i*8,34-y,6,1)}}
@@ -1765,9 +1793,16 @@ function viz(){const cv=$('viz'),c=cv.getContext('2d'),buf=new Uint8Array(32);
     else{c.fillStyle='#5dff6a';for(let i=0;i<20;i++)c.fillRect(i*8,33,6,1)}})()}
 $('mplay').addEventListener('click',()=>setMusic(!mPlay));
 $('mstop').addEventListener('click',()=>{setMusic(false);$('mtime').textContent='0:00'});
-$('mnext').addEventListener('click',()=>{mi=(mi+1)%TRACKS.length;mPlay?playMusic():ampUI()});
-$('mprev').addEventListener('click',()=>{mi=(mi+TRACKS.length-1)%TRACKS.length;mPlay?playMusic():ampUI()});
-$('mlist').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){mi=+b.dataset.t;setMusic(true)}});
+$('mnext').addEventListener('click',()=>{stepTrack(1);mPlay?playMusic():ampUI()});
+$('mprev').addEventListener('click',()=>{stepTrack(-1);mPlay?playMusic():ampUI()});
+$('mlist').addEventListener('click',e=>{const f=e.target.closest('[data-fav]');if(f){const n=TRACKS[+f.dataset.fav].n,F=FAVS(),k=F.indexOf(n);k<0?F.push(n):F.splice(k,1);save();ampUI();beep(k<0?988:440,0,.05);return}
+  const b=e.target.closest('[data-t]');if(b){mi=+b.dataset.t;window.vfPrevMi=null;setMusic(true)}});
+$('mfavonly').addEventListener('change',e=>{S.favOnly=e.target.checked;save();ampUI()});
+$('mgame').addEventListener('change',e=>{S.gameMusic=e.target.checked;save();if(window.vfMusicNow)vfMusicNow()});
+/* Vapor Frenzy soundtracks: each game plays its own track while you're in the Vapor Frenzy tab, then your song comes back */
+window.vfPrevMi=null;
+window.vfMusic=key=>{if(window.LITE||!S.music||S.gameMusic===false)return;const i=TRACKS.findIndex(t=>t.game===key);if(i<0||i===mi&&mPlay)return;if(window.vfPrevMi==null&&!TRACKS[mi].game)window.vfPrevMi=mi;mi=i;playMusic()};
+window.vfMusicOff=()=>{if(window.vfPrevMi==null){if(TRACKS[mi].game&&S.music){mi=pool()[0];playMusic()}return}mi=window.vfPrevMi;window.vfPrevMi=null;if(S.music)playMusic();else ampUI()};
 /* background music: browsers only allow sound after the first click or key press */
 function autoMusic(e){if(window.LITE||!S.music||mPlay||ssOn)return;if(e.target.closest&&e.target.closest('#mplay,#mstop,#mlist,#smmusic,#musck,#off'))return;playMusic()}
 addEventListener('pointerdown',autoMusic,true);addEventListener('keydown',autoMusic,true);
@@ -3872,7 +3907,7 @@ $('tr-ctl').hidden=EDIT;
     document.querySelectorAll('.vft').forEach(b=>{b.classList.toggle('on',b.dataset.vf===g);b.setAttribute('aria-selected',b.dataset.vf===g)});
     $('vf-sub').innerHTML=m.sub.map(([v,n])=>`<button class="vfs ${v===cur[g]?'on':''}" data-s="${v}">${n}</button>`).join('');$('vf-sub').hidden=!m.sub.length;
     const sel=$({tr:'tr-mode',fe:'fe-mode',gd:'gd-mode'}[m.p]),v=cur[g];if(sel.value!==v){sel.value=v;sel.dispatchEvent(new Event('change'))}
-    GAME=m.p;$('vfwin').classList.add('kbd');$('rcwin').classList.remove('kbd')}
+    GAME=m.p;$('vfwin').classList.add('kbd');$('rcwin').classList.remove('kbd');if(pageId()==='p-vf'&&window.vfMusicNow)vfMusicNow()}
   document.querySelector('.vf-tabs').addEventListener('click',e=>{const b=e.target.closest('[data-vf]');if(b){b.blur();pick(b.dataset.vf)}});
   $('vf-sub').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){b.blur();pick(tab,b.dataset.s)}});
   window.vfPick=pick;pick('race');
@@ -3912,7 +3947,7 @@ $('tr-ctl').hidden=EDIT;
     if(e.target.closest('[data-board]')){menu(false);go('board');return}
     if(e.target.closest('[data-lap]')){menu(false);if(tab!=='race')pick('race','solo');setOpts(true);const lb=$('tr-lb');lb&&lb.scrollIntoView({block:'nearest'});return}
     const b=e.target.closest('[data-g]');if(!b)return;beep(660,0,.05);
-    pick(b.dataset.g,b.dataset.s);started=true;hud();menu(false);
+    pick(b.dataset.g,b.dataset.s);started=true;hud();menu(false);vfMusicNow();
     setOpts(!!b.dataset.o||isOnline()||/edit/.test(b.dataset.s))});
   $('vfm-resume').onclick=()=>menu(false);
   $('vf-menub').onclick=e=>{e.currentTarget.blur();menu(true)};
@@ -3921,8 +3956,10 @@ $('tr-ctl').hidden=EDIT;
   addEventListener('keydown',e=>{if(pageId()!=='p-vf')return;const typing=/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName);
     if(e.key==='Escape'){e.preventDefault();if(typing)document.activeElement.blur();if(started||!window.vfMenuOpen)menu(!window.vfMenuOpen||!started);return}
     if(!typing&&!window.vfMenuOpen&&e.key.toLowerCase()==='o'&&!(GAME==='tr'&&/edit/.test(cur[tab]))){setOpts($('vf-opts').hidden)}});
-  window.vfGo=(g,sb2)=>{pick(g,sb2);started=true;hud();menu(false);setOpts(false)};
-  window.vfShow=()=>{GAME=MODES[tab].p;if(!started)menu(true)};
+  window.vfGo=(g,sb2)=>{pick(g,sb2);started=true;hud();menu(false);setOpts(false);vfMusicNow()};
+  const MKEY={race:'race',edit:'race',bump:'bump',duel:'duel',brawl:'duel',lava:'duel',ctf:'duel',tron:'grid',snake:'grid',soccer:'party',tag:'party',koth:'party',pizza:'party',tanks:'party'};
+  window.vfMusicNow=()=>{if(S.gameMusic===false){vfMusicOff();return}vfMusic(started?MKEY[tab]||'menu':'menu')};
+  window.vfShow=()=>{GAME=MODES[tab].p;if(!started)menu(true);setTimeout(vfMusicNow,0)};
   hud();menu(false);
 }
 

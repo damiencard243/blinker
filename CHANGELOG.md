@@ -33,6 +33,8 @@ Live: https://damiencard243.github.io/blinker/ · Repo: damiencard243/blinker ·
 - Older-browser safety: removed ?. and ?? syntax, CSS fallbacks for inset / aspect-ratio / overflow clip.
 
 ## Music
+- ☆/★ favorite any song in VaporAmp (saved to your account); "Shuffle my ★ favorites only" makes next/previous and the random song on startup use only your favorites.
+- 6 new Vapor Frenzy game soundtracks (Frenzy Menu, Turbo Lap, Bumper Brawl, Pixel Steel, Neon Grid, Party Rush): each game plays its own track while you're in the Vapor Frenzy tab, then your song comes back when you leave. Toggle: "Game soundtracks in Vapor Frenzy" in VaporAmp.
 - VaporAmp: 18 chiptune / vaporwave songs synthesized live with the Web Audio API.
 - Autoplays after the first click, loops, Music on/off; picks a random song every time the site opens.
 
