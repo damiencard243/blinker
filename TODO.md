@@ -49,6 +49,7 @@
 - [ ] **shooter.exe** (do AFTER everything else on this list): Vertix.io-style top-down shooter and the MAIN Vapor Frenzy game mode
   - Its own highlighted section in Vapor Frenzy (featured at the top of the menu, styled as the headline game)
   - WASD move + mouse aim/shoot (twin sticks on phones); ~6 classes (Sniper, Shotgun, SMG, Rocket, Pistol, bouncing Vapor Blaster) with different damage / fire rate / spread / range / reload
+  - **Cars you can drive and shoot out of** (hop in/out with a key; drive with the bumper-car physics while aiming and shooting from the window; cars can be blown up)
   - **V = hit the cart**: plays a character-hitting-a-cart animation (vapor cloud), works while moving
   - Quick respawns, kill feed, kill streaks; modes: Free-for-All, Team Deathmatch, Zone + custom modes (host-set rules: score limit, time, classes allowed, health, speed, etc.)
   - ~20 hand-made/generated interesting maps, bigger maps with a follow camera
