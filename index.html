@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>dclol's blinker counter</title>
-<meta name="claude:search" content="A blinker and puff counter styled like an old Windows 95 desktop over a vaporwave sunset. Hold the pixel-art cart, disposable or dab rig to rip it, or set an auto-rip timer, watch it heat up, and get bigger pixel smoke the longer you go. Taskbar pages for rips, stats and a rip log, a shelf of finished carts, a Geek Bar puff counter, a Concepts page (stat backup, Bluetooth pairing, chatroom, leaderboard, stream hub, accounts), a Puffco-style dab rig page (Peak Pro and Core) with heat profiles, a session timer, boost and colourway skins, a chiptune music player, a screensaver and settings, plus a pixel-art dancing guy in the corner.">
+<meta name="claude:search" content="A blinker and puff counter styled like an old Windows 95 desktop over a vaporwave sunset. Hold the pixel-art cart (with skins), disposable or dab rig to rip it, or set an auto-rip timer, watch it heat up, and get bigger pixel smoke the longer you go. Taskbar pages for rips, stats and a rip log, a shelf of finished carts, a Geek Bar puff counter, a homepage with shortcuts and in-progress chat, account, stream and donation boxes, a Concepts page (stat backup, Bluetooth pairing, chatroom, leaderboard, stream hub, accounts), a Puffco-style dab rig page (Peak Pro and Core) with heat profiles, a session timer, boost and colourway skins, a chiptune music player, a screensaver and settings, plus a pixel-art dancing guy in the corner.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=VT323&family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
@@ -119,37 +119,86 @@ body.maxw .win.maxed{visibility:visible;position:fixed;left:0;top:0;right:0;bott
 .win.maxed .hold{min-height:110px;font-size:22px}
 </style>
 
+<!-- ================= HOME ================= -->
+<style>
+.hi{margin:0;font-size:15px}
+.hi b{color:var(--navy)}
+.launch{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.launch button{display:grid;justify-items:start;align-content:start;gap:4px;text-align:left;padding:10px;min-height:96px}
+.launch .ic{width:28px;height:28px}
+.launch b{font-size:14px}
+.launch small{color:#333;font-size:12px}
+.launch .live{color:#b0127a;font-weight:700;font-size:12px}
+.hgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px;align-items:start}
+@media(max-width:720px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+.uc{height:14px;background:repeating-linear-gradient(45deg,#ffd800 0 10px,#000 10px 20px)}
+.ucl{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font:10px "Press Start 2P",monospace;color:#000;padding:8px 10px 0}
+.ucl span{background:#ffd800;border:2px solid #000;padding:3px 5px}
+.hbox{padding:10px;display:grid;gap:8px}
+.hbox .note{font-size:12px;color:#444;margin:0}
+.ghost{opacity:.55;pointer-events:none}
+.hchat{background:#fff;height:110px;overflow:hidden;padding:6px;font-size:13px;border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo)}
+.hchat p{margin:0 0 3px}
+.hchat b{color:var(--navy)}
+.hbox input[type=text]{min-height:36px;padding:4px 6px;border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo);flex:1 1 120px}
+.offline{aspect-ratio:16/9;background:#0e0e10;display:grid;place-items:center;color:#9ef6ff;font:12px "Press Start 2P",monospace;text-align:center;border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo)}
+.offline span{display:block;color:#ff2fa0;margin-bottom:8px;font-size:16px}
+</style>
+<section class="page" id="p-home">
+  <div class="win" id="homewin">
+    <div class="bar"><span>Welcome.exe</span><i>_</i><button class="tb maxw" aria-label="Maximize window" title="Maximize">□</button><i>×</i></div>
+    <div class="body">
+      <p class="hi">Welcome back, <b id="hname">dclol</b>. Today: <b id="htoday">0</b> blinkers · <b id="hpuffs">0</b> puffs · <b id="hdabs">0</b> dabs</p>
+      <div class="launch" id="launch"></div>
+    </div>
+  </div>
+  <div class="hgrid">
+    <div class="win" id="hchatwin">
+      <div class="bar"><span>Chatroom</span><i>_</i><button class="tb maxw" aria-label="Maximize window" title="Maximize">□</button><i>×</i></div>
+      <div class="uc"></div><div class="ucl"><span>IN PROGRESS</span></div>
+      <div class="hbox">
+        <div class="hchat ghost" aria-hidden="true"><p><b>neonrabbit:</b> who else is ripping rn</p><p><b>vapor_kid:</b> just hit a MEGA CLOUD lol</p><p><b>pixelpuff:</b> glacier skin is clean</p></div>
+        <div class="row ghost"><input type="text" disabled placeholder="Chat opens soon" aria-label="Chat message (coming soon)"><button disabled>Send</button></div>
+        <p class="note">Live chat for everyone on the site is being built. Sample messages shown.</p>
+        <button data-go="concepts" data-concept="chat">See the chat concept</button>
+      </div>
+    </div>
+    <div class="win" id="hacctwin">
+      <div class="bar"><span>Account</span><i>_</i><button class="tb maxw" aria-label="Maximize window" title="Maximize">□</button><i>×</i></div>
+      <div class="uc"></div><div class="ucl"><span>IN PROGRESS</span></div>
+      <div class="hbox">
+        <div class="row ghost"><button disabled>Log in with Discord</button><button disabled>Log in with Google</button></div>
+        <p class="note">Accounts will sync your stats between devices and put you on the leaderboard. Until then everything saves in this browser.</p>
+        <div class="row"><button data-go="concepts" data-concept="accounts">Set a display name</button><button data-go="concepts" data-concept="saver">Back up my stats</button></div>
+      </div>
+    </div>
+    <div class="win" id="hstreamwin">
+      <div class="bar"><span>Stream</span><i>_</i><button class="tb maxw" aria-label="Maximize window" title="Maximize">□</button><i>×</i></div>
+      <div class="uc"></div><div class="ucl"><span>IN PROGRESS</span></div>
+      <div class="hbox">
+        <div class="offline"><div><span>● OFFLINE</span>dclol is not live</div></div>
+        <p class="note">The stream hub will show the live stream, chat and an on-stream rip counter.</p>
+        <button data-go="concepts" data-concept="stream">Open the Stream Hub concept</button>
+      </div>
+    </div>
+    <div class="win" id="hdonatewin">
+      <div class="bar"><span>Donate</span><i>_</i><button class="tb maxw" aria-label="Maximize window" title="Maximize">□</button><i>×</i></div>
+      <div class="uc"></div><div class="ucl"><span>IN PROGRESS</span></div>
+      <div class="hbox">
+        <div class="row ghost"><button disabled>Ko-fi</button><button disabled>Cash App</button><button disabled>Twitch Bits</button></div>
+        <p class="note">Donations aren't set up yet. Nothing here takes payments.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ================= RIP ================= -->
 <section class="page" id="p-rip">
  <div class="duo">
   <div class="win devwin" id="cartwin">
     <div class="bar"><span>cart.exe — hold to rip</span><i>_</i><button class="tb devmax" aria-label="Maximize with controls" title="Maximize">□</button><i>×</i></div>
     <div class="view in" id="box" aria-label="Hold to rip the cart" role="button" tabindex="0">
-      <svg class="dev" id="cart" viewBox="0 0 16 50" aria-hidden="true">
-        <rect x="5" y="0" width="6" height="1" fill="#000"/>
-        <rect x="4" y="1" width="8" height="4" fill="#26302b"/>
-        <rect x="5" y="1" width="1" height="4" fill="#4a5a52"/>
-        <rect x="4" y="1" width="1" height="4" fill="#000"/><rect x="11" y="1" width="1" height="4" fill="#000"/>
-        <rect x="3" y="5" width="10" height="2" fill="#e0d6f0"/><rect x="3" y="6" width="10" height="1" fill="#9a8fb3"/>
-        <rect x="4" y="7" width="8" height="18" fill="#2a1840"/>
-        <rect id="oil" x="4" y="11" width="8" height="14" fill="#ffb000"/>
-        <rect id="oilhi" x="5" y="11" width="1" height="14" fill="#ffe08a"/>
-        <g id="bubbles" fill="#fff4c0"></g>
-        <rect id="coilglow" x="3" y="15" width="10" height="9" fill="#ff3b6f" opacity="0"/>
-        <rect x="7" y="7" width="2" height="18" fill="#b9b0cc"/>
-        <g id="coil" fill="#6b5a4a"><rect x="5" y="17" width="6" height="1"/><rect x="5" y="19" width="6" height="1"/><rect x="5" y="21" width="6" height="1"/></g>
-        <rect x="3" y="7" width="1" height="18" fill="#e6f6ff"/><rect x="12" y="7" width="1" height="18" fill="#a9c6dd"/>
-        <rect x="4" y="8" width="1" height="2" fill="#fff" opacity=".8"/>
-        <rect x="3" y="25" width="10" height="2" fill="#e0d6f0"/><rect x="3" y="26" width="10" height="1" fill="#9a8fb3"/>
-        <rect x="5" y="27" width="6" height="1" fill="#5e5475"/>
-        <rect x="2" y="28" width="12" height="22" fill="#000"/>
-        <rect x="3" y="28" width="10" height="21" fill="#3a2a5e"/>
-        <rect x="4" y="29" width="1" height="19" fill="#6b55a0"/>
-        <rect x="11" y="29" width="2" height="20" fill="#24183d"/>
-        <rect id="ledhalo" x="6" y="31" width="4" height="4" fill="#26f0e0" opacity="0"/>
-        <rect id="led" x="7" y="32" width="2" height="2" fill="#140c24"/>
-        <rect x="6" y="40" width="4" height="1" fill="#24183d"/><rect x="6" y="42" width="4" height="1" fill="#24183d"/><rect x="6" y="44" width="4" height="1" fill="#24183d"/>
-      </svg>
+      <svg class="dev" id="cart" viewBox="0 0 16 50" aria-hidden="true"></svg>
     </div>
   </div>
   <div class="win ctlwin" id="monwin">
@@ -178,6 +227,12 @@ body.maxw .win.maxed{visibility:visible;position:fixed;left:0;top:0;right:0;bott
         <button id="newcart">New cart</button>
       </div>
     </div>
+  </div>
+ </div>
+ <div class="stack2">
+  <div class="win" id="cskinwin">
+    <div class="bar"><span>Cart Skins</span><i>_</i><button class="tb maxw" aria-label="Maximize window" title="Maximize">□</button><i>×</i></div>
+    <div class="skins" id="cskins"></div>
   </div>
  </div>
 </section>
@@ -597,7 +652,7 @@ const r1=x=>Math.round(x*10)/10;
 const KEY='blinker-counter-v1';
 const day=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const fmtD=s=>{if(!s)return'';const[y,m,d]=s.split('-');return `${+m}/${+d}/${String(y).slice(2)}`};
-const DEF={total:0,hits:0,best:0,streak:0,days:{},log:[],len:10,snd:true,oil:500,cap:500,carts:0,cur:null,shelf:[],ss:false,vol:.5,dancer:true,music:true,track:3,autoS:10,
+const DEF={total:0,hits:0,best:0,streak:0,days:{},log:[],len:10,snd:true,oil:500,cap:500,carts:0,cur:null,shelf:[],ss:false,vol:.5,dancer:true,music:true,track:3,autoS:10,cartSkin:'vapor',
   pf:{dev:'peak',cskin:'core_black',profs:null,sel:0,heat:25,bT:10,bS:15,unit:'F',stealth:false,lantern:false,haptic:true,skin:'onyx',batt:100,dabs:0,hits:0,days:{},hdays:{},best:0},
   g:{puffs:0,days:{},juice:15000,cap:15000,best:0,flavor:'',cur:null},gshelf:[]};
 let S=JSON.parse(JSON.stringify(DEF));
@@ -671,6 +726,7 @@ const gcost=el=>Math.max(.5,r1(el/2));
 /* ---------- render ---------- */
 let chartM='b',chartR=7;
 function render(){
+  applyCartSkin();
   const d=day();
   $('today').textContent=S.days[d]||0;
   const pct=S.oil/S.cap,h=S.oil>0?Math.max(1,Math.round(17*pct)):0;
@@ -692,7 +748,7 @@ function render(){
   $('total').textContent=S.total;$('hits').textContent=S.hits;$('best').textContent=S.best.toFixed(1)+'s';
   $('streak').textContent=S.streak;$('gpuffs').textContent=g.puffs.toLocaleString();$('cartsdone').textContent=S.carts;
   $('pdabsall').textContent=S.pf.dabs;$('phitsall').textContent=S.pf.hits;$('pbestall').textContent=S.pf.best.toFixed(1)+'s';
-  $('autos').value=S.autoS;pfRender();
+  $('autos').value=S.autoS;pfRender();if(typeof renderHome==='function'&&$('launch'))try{renderHome()}catch(e){}
   /* chart */
   const days=[];for(let i=chartR-1;i>=0;i--){const x=new Date();x.setDate(x.getDate()-i);days.push(x)}
   const src=chartM==='b'?S.days:chartM==='g'?g.days:S.pf.days,vals=days.map(x=>src[day(x)]||0),max=Math.max(1,...vals);
@@ -719,6 +775,45 @@ function render(){
   $('sndck').checked=S.snd;$('dancerck').checked=S.dancer;$('ssidle').checked=$('ssidle2').checked=S.ss;
   $('dancer').hidden=!S.dancer;$('vol').value=S.vol;
 }
+
+
+/* ---------- cart skins ---------- */
+const CART_SKINS={vapor:'Vapor (default)',classic:'Classic 510',gold:'Gold (Muha-style)',white:'White AIO (710-style)'};
+function cartSVG(k,mini){
+  const R=(x,y,w,h,c,a)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"${a||''}/>`;
+  const id=n=>mini?'':` id="${n}"`;
+  const core=(o)=>R(4,7,8,18,o.tank)+
+    `<rect${id('oil')} x="4" y="11" width="8" height="14" fill="#ffb000"/><rect${id('oilhi')} x="5" y="11" width="1" height="14" fill="#ffe08a"/>`+
+    (mini?'':`<g id="bubbles" fill="#fff4c0"></g><rect id="coilglow" x="3" y="15" width="10" height="9" fill="#ff3b6f" opacity="0"/>`)+
+    o.post+`<g${id('coil')} fill="#6b5a4a">${(o.coilY||[17,19,21]).map(y=>`<rect x="5" y="${y}" width="6" height="1"/>`).join('')}</g>`+
+    R(3,7,1,18,o.gl)+R(12,7,1,18,o.gr)+R(4,8,1,2,'#fff',' opacity=".8"');
+  const led=(x,y,w,h)=>`<rect${id('ledhalo')} x="${x-1}" y="${y-1}" width="${w+2}" height="${h+2}" fill="#26f0e0" opacity="0"/><rect${id('led')} x="${x}" y="${y}" width="${w}" height="${h}" fill="#140c24"/>`;
+  const pen=R(3,29,10,21,'#1a1a1c')+R(4,30,1,19,'#3a3a40')+R(11,30,1,20,'#0b0b0c')+led(7,33,2,2)+R(6,41,4,1,'#0b0b0c')+R(6,43,4,1,'#0b0b0c');
+  if(k==='classic')return R(5,0,6,1,'#0d0d0f')+R(4,1,8,4,'#141417')+R(6,1,4,4,'#2c2c31')+R(5,1,1,4,'#4a4a52')+R(6,1,1,1,'#5a5a64')+
+    R(3,5,10,2,'#d6dade')+R(3,6,10,1,'#8f979e')+
+    core({tank:'#2a2620',post:R(6,9,4,16,'#d4a73a')+R(6,9,1,16,'#f0c95a')+R(6,22,1,1,'#7a5410')+R(9,22,1,1,'#7a5410'),gl:'#e6f6ff',gr:'#a9c6dd'})+
+    R(3,25,10,3,'#cfd3d6')+R(3,25,1,3,'#f2f4f5')+R(11,25,2,3,'#8f979e')+R(5,28,6,1,'#8f979e')+pen;
+  if(k==='gold')return R(4,0,8,7,'#d9b13b')+R(4,0,8,1,'#b38b26')+R(5,1,1,6,'#ffe38a')+R(10,1,2,6,'#a07a1f')+
+    core({tank:'#2a2010',post:R(7,9,2,16,'#c99b2e'),gl:'#fff2c4',gr:'#d9b13b'})+
+    R(3,25,10,4,'#c99b2e')+[3,5,7,9,11].map(x=>R(x,26,1,1,'#7a5a14')+R(x+1,27,1,1,'#7a5a14')).join('')+R(5,29,6,0.01,'#000')+pen;
+  if(k==='white')return core({tank:'#e9eef4',post:'',gl:'#e9eef4',gr:'#e9eef4',coilY:[30,32,34]})+
+    R(5,0,6,1,'#dfe7ef')+R(4,1,8,16,'#e9eef4')+R(5,1,1,11,'#ffffff')+R(10,1,2,16,'#c9d3de')+R(4,12,8,1,'#b9c4d0')+
+    R(4,17,1,8,'#e9eef4')+R(11,17,1,8,'#c9d3de')+R(5,16,6,1,'#b38b26')+R(5,25,6,1,'#b38b26')+
+    R(4,26,8,21,'#e9eef4')+R(5,26,1,20,'#ffffff')+R(10,26,2,21,'#c9d3de')+R(5,47,6,1,'#cfd8e2')+led(4,43,8,1);
+  /* vapor (the original) */
+  return R(5,0,6,1,'#000')+R(4,1,8,4,'#26302b')+R(5,1,1,4,'#4a5a52')+R(4,1,1,4,'#000')+R(11,1,1,4,'#000')+R(3,5,10,2,'#e0d6f0')+R(3,6,10,1,'#9a8fb3')+
+    core({tank:'#2a1840',post:R(7,7,2,18,'#b9b0cc'),gl:'#e6f6ff',gr:'#a9c6dd'})+
+    R(3,25,10,2,'#e0d6f0')+R(3,26,10,1,'#9a8fb3')+R(5,27,6,1,'#5e5475')+R(2,28,12,22,'#000')+R(3,28,10,21,'#3a2a5e')+R(4,29,1,19,'#6b55a0')+R(11,29,2,20,'#24183d')+
+    led(7,32,2,2)+R(6,40,4,1,'#24183d')+R(6,42,4,1,'#24183d')+R(6,44,4,1,'#24183d');
+}
+let cartKey='';
+function applyCartSkin(){
+  if(!CART_SKINS[S.cartSkin])S.cartSkin='vapor';
+  if(cartKey!==S.cartSkin){cartKey=S.cartSkin;$('cart').innerHTML=cartSVG(S.cartSkin)}
+  $('cskins').innerHTML=Object.keys(CART_SKINS).map(k=>`<button data-cskin="${k}" class="${k===S.cartSkin?'on':''}"><svg viewBox="0 0 16 50" aria-hidden="true">${cartSVG(k,1)}</svg><b>${CART_SKINS[k]}</b></button>`).join('');
+}
+applyCartSkin();
+$('cskins').addEventListener('click',e=>{const b=e.target.closest('[data-cskin]');if(!b)return;if(R&&R.dev==='cart')return;S.cartSkin=b.dataset.cskin;save();render();jingle()});
 
 /* ---------- rip engine ---------- */
 const DEV={
@@ -1202,6 +1297,7 @@ $('dlgok').addEventListener('click',()=>showDlg(false));$('dlgx').addEventListen
 
 /* ---------- pages, taskbar, start menu ---------- */
 const IC={
+  home:'<rect x="7" y="1" width="2" height="1" fill="#c00"/><rect x="5" y="2" width="6" height="2" fill="#c00"/><rect x="3" y="4" width="10" height="2" fill="#c00"/><rect x="4" y="6" width="8" height="9" fill="#ffd800"/><rect x="7" y="10" width="2" height="5" fill="#8a5a3a"/><rect x="5" y="8" width="2" height="2" fill="#26a0f0"/><rect x="9" y="8" width="2" height="2" fill="#26a0f0"/>',
   concepts:'<rect x="5" y="1" width="6" height="1" fill="#000"/><rect x="4" y="2" width="8" height="7" fill="#ffe259"/><rect x="3" y="3" width="1" height="5" fill="#ffe259"/><rect x="12" y="3" width="1" height="5" fill="#ffe259"/><rect x="5" y="9" width="6" height="2" fill="#ffb000"/><rect x="6" y="11" width="4" height="3" fill="#808080"/><rect x="6" y="4" width="2" height="2" fill="#fff"/>',
   puffco:'<rect x="5" y="0" width="4" height="3" fill="#2a2a2e"/><rect x="3" y="3" width="10" height="6" fill="#9fd6f0"/><rect x="2" y="9" width="12" height="7" fill="#2c2c31"/><rect x="2" y="13" width="12" height="1" fill="#2f7bff"/>',
   rip:'<rect x="6" y="0" width="4" height="3" fill="#333"/><rect x="5" y="3" width="6" height="7" fill="#ffb000"/><rect x="4" y="10" width="8" height="6" fill="#3a2a5e"/>',
@@ -1215,13 +1311,13 @@ const IC={
   off:'<rect x="3" y="3" width="10" height="10" fill="#c00"/><rect x="7" y="1" width="2" height="7" fill="#fff"/>'
 };
 const ic=k=>`<svg class="ic" viewBox="0 0 16 16" aria-hidden="true">${IC[k]}</svg>`;
-const PAGES=[['rip','Rip'],['stats','Stats'],['shelf','Shelf'],['geek','Geek Bar'],['puffco','Puffco'],['extras','Extras'],['concepts','Concepts'],['config','Settings']];
+const PAGES=[['home','Home'],['rip','Rip'],['stats','Stats'],['shelf','Shelf'],['geek','Geek Bar'],['puffco','Puffco'],['extras','Extras'],['concepts','Concepts'],['config','Settings']];
 $('tabs').innerHTML=PAGES.map(([k,n])=>`<button data-go="${k}" aria-label="${n}">${ic(k)}<span>${n}</span></button>`).join('');
 $('snav').innerHTML=PAGES.map(([k,n])=>`<button role="menuitem" data-go="${k}">${ic(k)}${n}</button>`).join('')+
   `<hr><button role="menuitem" id="smmusic" class="mtoggle">${ic('extras')}<span>Music: On</span></button><button role="menuitem" id="smss">${ic('ss')}Screensaver</button><button role="menuitem" class="fsbtn">${ic('fs')}Fullscreen</button><hr><button role="menuitem" id="smoff">${ic('off')}Shut Down…</button>`;
 document.querySelectorAll('#snav .fsbtn').forEach(b=>{b.addEventListener('click',()=>{closeStart();fsToggle()})});
 function show(p){
-  if(!PAGES.some(x=>x[0]===p))p='rip';
+  if(!PAGES.some(x=>x[0]===p))p='home';
   stop();setMax(false);setWinMax(null);
   document.querySelectorAll('.view .cloud,.view .pop,.view .ring,.view .tier').forEach(x=>x.remove());
   document.querySelectorAll('.page').forEach(s=>s.classList.toggle('on',s.id==='p-'+p));
@@ -1357,7 +1453,21 @@ setInterval(()=>{if(S.ss&&!ssOn&&!R&&Date.now()-lastAct>120000)startSS()},5000);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ssOn){setMax(false);setWinMax(null);showDlg(false);closeStart();$('off').classList.remove('on')}});
 
 ampUI();viz();musicUI();setHeat(0);setGeek(0);render();
-let h0='';try{h0=location.hash.slice(1)}catch(e){}show(h0||'rip');
+
+/* ---------- home ---------- */
+const HOME_DESC={rip:'Hold the cart, auto rip, skins',stats:'Charts, rip log, totals',shelf:'Finished carts and Geek Bars',geek:'Geek Bar puff counter',
+  puffco:'Peak Pro and Core simulator',extras:'VaporAmp music, screensaver',concepts:'Ideas being built next',config:'Sounds, sizes, reset'};
+function renderHome(){
+  const d=day();
+  $('hname').textContent=cName();$('htoday').textContent=S.days[d]||0;$('hpuffs').textContent=S.g.days[d]||0;$('hdabs').textContent=S.pf.days[d]||0;
+  const live={rip:`${S.days[d]||0} blinkers today`,stats:`${S.total} blinkers all-time`,shelf:`${S.carts} carts finished`,geek:`${(S.g.juice/S.g.cap*100).toFixed(0)}% juice left`,
+    puffco:`${Math.round(S.pf.batt)}% battery`,extras:mPlay?'Now playing':`${TRACKS.length} songs`,concepts:`${CONCEPTS.length} concepts`,config:'Settings'};
+  $('launch').innerHTML=PAGES.filter(p=>p[0]!=='home').map(([k,n])=>`<button data-go="${k}">${ic(k)}<b>${n}</b><small>${HOME_DESC[k]||''}</small><span class="live">${esc(live[k]||'')}</span></button>`).join('');
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-concept]');if(b){curConcept=b.dataset.concept;renderConcepts()}});
+
+renderHome();
+let h0='';try{h0=location.hash.slice(1)}catch(e){}show(h0||'home');
 }
 </script>
 </body>
