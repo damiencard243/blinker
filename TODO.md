@@ -26,7 +26,6 @@
 - [x] Race vs AI: 3 bots, 3 laps, countdown, positions, bumping; 10 wide Race tracks (win to unlock the next) + random tracks
 - [x] Online race: 4-letter room codes, up to 8 players, host picks the track (levels, random, or their own), live ghost cars, results (Supabase Realtime, no tables)
 - [x] Track editor: place/drag corners, road width, corner size, snow, live checks, autopilot test drive, save (30), share codes, play in any mode
-- [ ] Ask: what else for backgrounds? (themes are done)
 
 ## Added Dec 13 (round 2) — code done, run online.sql
 - [x] Public profiles: click a name in chat or on the leaderboard (avatar, bio, blinker stats if they opted in)
