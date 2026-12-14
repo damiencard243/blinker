@@ -22,6 +22,17 @@
 - [ ] Bug: crates are $5k in every zone; scale with zone risk, MAX RISK crates = $250k
 - [ ] Feature: teleporter in your base to travel to cities
 - [ ] Feature: small cars + motorcycles work inside the base
+- [ ] Bug: NPCs and items in your base still look like blocks in game and don't move around, harvest, deal or guard while you're there. Make Rosa/dealers/guards walk around, do their jobs and defend
+- [ ] Bug/feature: players must NOT share bases; every player in a session loads their own base
+- [ ] Feature: COKA, an auto-harvester for coke (does what Rosa does, but for coca → bricks → coke dealer)
+- [ ] Editor: hold-and-drag to place precisely, collision with walls and other furniture, copy + paste
+- [ ] Test raid: watch a practice raid on your own base with bots, keep sending more bots, end it whenever you want
+- [ ] Animations: carrying crates, Rosa/COKA harvesting, dealers doing deals
+- [ ] Lawyer NPC in your base
+- [ ] Hireable mercenaries: follow you, get in your vehicle, their gear + stats save, they level up and can be upgraded
+- [ ] Casino character: passive bonus for slot machines
+- [ ] Crypto character: passive bonus for crypto miners
+- [ ] **Gunrunning (planned update)**: make guns and sell them to special NPCs (big money) or other players; gunrunning menu, NPC and station; military base guards + military-style guards for player bases; gunrunning-only cargo; gunrunning-only vehicles kept in the base with your regular vehicles
 
 ## robbery.exe big list (Dec 14, 2:50 AM) — night build
 - [x] In-game blinker counter dropdown in the game menu (quick blinkers mid-session) + a blinker lite mode (Dec 13, 11:57 PM)
