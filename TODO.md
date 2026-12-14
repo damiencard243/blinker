@@ -132,6 +132,10 @@ Recommended order: 3 → 2 → 5.
 - [ ] 10. **Accessibility + performance**: keyboard/screen reader support, Lighthouse score.
 - Write a README for every portfolio piece (what, why, how).
 
+- [x] **robbery.exe** (Dec 13 night): free-roam robbing mode in Vapor City (see CHANGELOG). Online leaderboard needs rob.sql run in Supabase.
+  - [ ] Ideas: heists with friends (bank vault needs 2 players), cop dispatch radio, more interiors, a garage to store vehicles, visiting other players' bases
+- [x] Drift / handbrake (Space) for cars in every shooter.exe mode
+
 ## At the end (after everything else)
 - [ ] **My own game server** for online play, so big battles aren't limited to 10 real players. Right now online games run through Supabase Realtime (free plan: about 100 messages a second and 200 connections for the whole site), which is why 50 v 50 / 100 v 100 are capped at 10 real players. Plan: a small Node.js + WebSocket server (Fly.io / Railway / a VPS) that runs the match itself (server-authoritative), sends each player only what's near them, and packs updates into binary; keep Supabase for accounts, saves and leaderboards. Then raise the cap to 100 / 200.
 

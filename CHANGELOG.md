@@ -37,6 +37,21 @@ Live: https://damiencard243.github.io/blinker/ · Repo: damiencard243/blinker ·
 - Vapor Frenzy menu: **⚡ Quick match** (random matchmaking) for every online mode and a live "N playing now" counter (Supabase presence). Time played in each game type is saved (for unlocks).
 - Performance: 200-player matches went from ~25 to ~47 fps (rules lookup no longer copies an object, reused pathfinding buffers, culling, batched shots, packed bot updates).
 
+## robbery.exe (new special shooter.exe mode, Dec 13 night)
+- Its own highlighted **💰 ROBBERY.EXE · NEW SPECIAL MODE** tab in the Vapor Frenzy menu (and a button on the loadout screen).
+- Free-roam **Vapor City**: roads, parks, parking lots, a residential area (houses), downtown (Bank, Art Gallery, Jewelry Store, Nightclub, Electronics Mall, Vape Shop, Gas Station, Pawn Shop), the Police Station, the Criminal Hideout, the Your Base garage and a fenced **Military Base** (soldiers, tanks, a helicopter, the Military Armory). Minimap.
+- Small maps: Hideout, Police Station and Your Base lead into the city when you walk off the edge; every building door (E) loads its own small map with loot, guards, safes, the bank vault, the gallery's laser alarm and the armory crates. Loot restocks after 3 minutes.
+- **Criminal** and **Cop** classes with 10 guns each, unlocked with money + levels (the Military Minigun is stolen from the armory).
+- Money + XP + levels per side, separate from the other shooter.exe modes. Criminals fill a bag and cash in at the Hideout or a base Vault; wanted stars bring NPC police. Cops get NPC robbers to chase.
+- **Arrests**: when the law shoots a criminal they go DOWN for 7 s; a cop (or NPC police) cuffs them: 15 s in jail, bag lost, stars reset; the cop gets $150 + $100 per star + half the loot. Tasers stun.
+- Upgrades: Health, Armor, Bag size / Cuff speed, Sneakers, Lockpick / Taser time.
+- Vehicles: Street Car, Sports Car, Vespa, Getaway Van, Police Car, SWAT Truck, Tank (cannon), Helicopter (flies over buildings, minigun). Buy your own and press C to have it delivered.
+- **Home base editor**: buy + place walls, crates, sofas, plants, rugs, neon signs, arcade machines, beds, TVs, a hot tub, a gold statue, a Vault (cash in at home) and a Gun rack (refill + heal).
+- The robbery.exe menu shows your character, money, level / XP bar, equipped loadout (gun, tool, special, vehicle) and upgrade levels.
+- Online: free-roam rooms (up to 10 players, quick match); real players see each other in the same area; cuffs, arrests, loot and called vehicles are shared. Police, guards, soldiers, civilians and NPC robbers are local to each player.
+- Leaderboard: your totals per side, the people in your room, and an online board (needs rob.sql).
+- **Drift / handbrake for every shooter.exe car: hold Space while driving** (tighter turns, the car slides, tire marks + smoke). Phone: DRIFT button.
+
 ## Vapor Hell (Games page)
 - Touhou-style bullet hell: 5 stages (Mall Rats, Neon Highway, Geek Bar Garden, Puffco Peak, Vapor Void), fairy waves, bosses with 3-4 named spell cards each, focus mode (Shift) with a 2 px hitbox, vape bombs, power-ups, grazing, stage unlocks + best score saved. Phone: drag to move.
 - Lava Rise Endless: double jump, no vape cooldown, jump pads, rare Lava Bosses (6+ HP, +60 points).
