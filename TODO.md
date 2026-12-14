@@ -11,6 +11,18 @@
 - [x] Word filter in the `chat_guard` trigger
 - [x] Report button for everyone; reports show in the mod panel
 
+## Wednesday (Dec 16): re-check these (all patched Dec 14, 4 AM, part 35; verify on the live site)
+- [ ] Bug: Hideout button on the robbery.exe menu goes to shooter.exe. Fully separate shooter.exe from robbery.exe
+- [ ] Bug: City map button does the same
+- [ ] Bug: Go to my base button does the same
+- [ ] Base caps: defenses max 1,000 units (each defense = 1 unit); furniture + money makers a separate cap of 100,000 units (each item = 1 unit); dealers + auto-harvesters don't count; dealers help defend the base
+- [ ] Show whether each vehicle works in a base
+- [ ] Vehicle storage room in the base: pick which vehicle to leave with or use inside the base
+- [ ] Bug: HUD says HIT CART even when the joint is selected
+- [ ] Bug: crates are $5k in every zone; scale with zone risk, MAX RISK crates = $250k
+- [ ] Feature: teleporter in your base to travel to cities
+- [ ] Feature: small cars + motorcycles work inside the base
+
 ## robbery.exe big list (Dec 14, 2:50 AM) — night build
 - [x] In-game blinker counter dropdown in the game menu (quick blinkers mid-session) + a blinker lite mode (Dec 13, 11:57 PM)
 - [x] Inventory on I: switch weapon, repair armor, see bag loot, carts + cargo, health status; Resident Evil style grid inventories
