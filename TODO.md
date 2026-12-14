@@ -19,7 +19,7 @@
 - [ ] Special rooms in houses/apartments with better loot (alarmed or locked, needs a lockpick)
 - [ ] Crafting: special carts (buffs) and special weapons (lost if dropped)
 - [x] No gun while you're a civilian
-- [ ] Base guards don't see you unless you're in front of them; smoke bomb makes them forget you
+- [x] Base guards don't see you unless you're in front of them; smoke bomb makes them forget you
 - [ ] More base defenses, more base items, more ways to make money, more cargo types
 - [x] Motorcycles
 - [x] Clans/gangs and gang warfare
