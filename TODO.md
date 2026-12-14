@@ -58,7 +58,7 @@
 - [x] 50+ new land vehicles, 20 air, 10 sea (sea hidden from everyone until sea maps exist)
 - [x] Armored truck ($10M): immune to damage, huge trunk
 - [x] Police-only cars, guns and tools
-- [ ] Seamless city-to-city transitions
+- [x] Seamless city-to-city transitions
 - [x] Weed grows while offline; carts in packs of 5/10/20 worth $5k/$10k/$20k; raw weed sells for 10% more; growing costs 5% of the price
 - [x] $1M vaults: Cart Factory, bank, art gallery (all three become map-like)
 - [ ] Map-like buildings: apartments, big grocery stores, police station (smaller), art gallery, player homes via upgrades
