@@ -18,7 +18,7 @@
 - [ ] More loot types with rarities (common to legendary, worth more)
 - [ ] Special rooms in houses/apartments with better loot (alarmed or locked, needs a lockpick)
 - [ ] Crafting: special carts (buffs) and special weapons (lost if dropped)
-- [ ] No gun while you're a civilian
+- [x] No gun while you're a civilian
 - [ ] Base guards don't see you unless you're in front of them; smoke bomb makes them forget you
 - [ ] More base defenses, more base items, more ways to make money, more cargo types
 - [ ] Motorcycles
@@ -37,7 +37,7 @@
 - [ ] Update the capstone PDF
 - [ ] Placeable cover with HP (buy in shop, use indoors)
 - [ ] Every building bigger inside than outside (own map), keeping the building idea
-- [ ] Security guards never arrest; they kick you out of the house/raid
+- [x] Security guards never arrest; they kick you out of the house/raid
 - [ ] Police always spawn inside the police station
 - [ ] Cargo yards level 20+, own buildings; cargo is a physical item you carry to your trunk; rare cargo in houses; house cargo storage upgrade ($20k); pry cargo open for loot
 - [ ] House expansions into raidable map-size homes ($10k/20k/30k/40k/50k)
@@ -225,14 +225,14 @@ Recommended order: 3 → 2 → 5.
 - [ ] **robbery.exe: special items + base storage**: rare, high-value items (special op guns, special loot, armor, health upgrades, etc.) that you store in a base storage locker. Carried ones drop when you die, so others can pick them up; stored ones are safe unless your base gets raided
 - [ ] **robbery.exe: ways to lose your wanted level** (Dec 13, 11:46 PM): e.g. hide in your base / the hideout, change outfit, a paint shop for your car, lie low out of sight until stars fade, or pay a fee on the phone
 - [ ] **robbery.exe: in-game phone (press Z)**: a popup phone menu with apps to buy things, sell things, lose your wanted level for a small fee, message other players, and open a full-screen map
-- [ ] **robbery.exe: sprint on Q** (Dec 13, 11:47 PM): hold Q to sprint (faster run, stamina bar); Q's current special needs a new key
-- [ ] **robbery.exe: arrest penalty by wanted level** (Dec 13, 11:50 PM): when arrested, a criminal loses a share of their bag based on stars. 1 star loses little to nothing, 5 stars loses the whole bag at once, and higher stars also bring bigger extra penalties (longer jail, a fine from saved cash, losing XP)
+- [x] **robbery.exe: sprint on Q** (Dec 13, 11:47 PM): hold Q to sprint (faster run, stamina bar); Q's current special needs a new key
+- [x] **robbery.exe: arrest penalty by wanted level** (Dec 13, 11:50 PM): when arrested, a criminal loses a share of their bag based on stars. 1 star loses little to nothing, 5 stars loses the whole bag at once, and higher stars also bring bigger extra penalties (longer jail, a fine from saved cash, losing XP)
 - [ ] **robbery.exe: Most Wanted player**: the player who has killed the most civilians is marked Most Wanted, and every player sees them (on the map + a banner). While Most Wanted they can't go back to being a civilian, and safe zones don't protect them
 - [ ] **Clans**: basic clan system (create/join/leave, clan name + tag, members list, roles)
 - [ ] **Clans: shared clan base**: one base the whole clan can build, store items in and defend
 - [ ] **Clans: clan vehicles**: vehicles bought for the clan that any member can call
 - [ ] **robbery.exe: owner test panel** (Dec 13, 11:55 PM): owner-only (Damien's account, same owner check as chat moderation) dev menu with aim assist / aimbot toggles and a picker to give yourself any special item, gun, vehicle or cash for testing. Hidden and disabled for everyone else, and test-spawned items/cash don't count toward leaderboards
-- [ ] **robbery.exe: raid lives** (Dec 13, 11:56 PM): in raids, base guards and turrets don't arrest you; you just die and respawn at the raid entrance, with 3 lives to finish the raid (show lives on the HUD; lose all 3 and the raid fails, back to the city, no jail)
+- [x] **robbery.exe: raid lives** (Dec 13, 11:56 PM): in raids, base guards and turrets don't arrest you; you just die and respawn at the raid entrance, with 3 lives to finish the raid (show lives on the HUD; lose all 3 and the raid fails, back to the city, no jail)
 - [x] **Auto-updating changelog popup** (done Dec 13): new entries go in rob/clog.json with a game tag; popup only shows games you've opened; first visit to a game stays quiet
 
 ## At the end (after everything else)
