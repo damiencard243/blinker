@@ -27,15 +27,15 @@
 - [x] Feature: COKA, an auto-harvester for coke (does what Rosa does, but for coca → bricks → coke dealer)
 - [x] Editor: hold-and-drag to place precisely, collision with walls and other furniture, copy + paste
 - [x] Test raid: watch a practice raid on your own base with bots, keep sending more bots, end it whenever you want
-- [ ] Animations: carrying crates, Rosa/COKA harvesting, dealers doing deals
-- [ ] Lawyer NPC in your base
-- [ ] Hireable mercenaries: follow you, get in your vehicle, their gear + stats save, they level up and can be upgraded
-- [ ] Casino character: passive bonus for slot machines
-- [ ] Crypto character: passive bonus for crypto miners
+- [x] Animations: carrying crates, Rosa/COKA harvesting, dealers doing deals
+- [x] Lawyer NPC in your base
+- [x] Hireable mercenaries: follow you, get in your vehicle, their gear + stats save, they level up and can be upgraded
+- [x] Casino character: passive bonus for slot machines
+- [x] Crypto character: passive bonus for crypto miners
 - [x] Bug: Cargo Port map has no cargo and no buildings. Add port buildings (warehouses, cranes, offices, customs, fuel depot…) and lots of cargo zones
 - [x] Bug: the minimap in Mega City takes up too much of the screen. Make it smaller, show where you are, and follow you
-- [ ] Feature: "Cargo dealer" NPC: goes out to find cargo, stores it, pries crates open, stores weapons/items it finds, sells low-value stuff, keeps crates in storage to sell later
-- [ ] **Gunrunning (planned update)**: make guns and sell them to special NPCs (big money) or other players; gunrunning menu, NPC and station; military base guards + military-style guards for player bases; gunrunning-only cargo; gunrunning-only vehicles kept in the base with your regular vehicles
+- [x] Feature: "Cargo dealer" NPC: goes out to find cargo, stores it, pries crates open, stores weapons/items it finds, sells low-value stuff, keeps crates in storage to sell later
+- [x] **Gunrunning (planned update)**: make guns and sell them to special NPCs (big money) or other players; gunrunning menu, NPC and station; military base guards + military-style guards for player bases; gunrunning-only cargo; gunrunning-only vehicles kept in the base with your regular vehicles
 
 ## robbery.exe big list (Dec 14, 2:50 AM) — night build
 - [x] In-game blinker counter dropdown in the game menu (quick blinkers mid-session) + a blinker lite mode (Dec 13, 11:57 PM)
