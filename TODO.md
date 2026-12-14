@@ -11,6 +11,71 @@
 - [x] Word filter in the `chat_guard` trigger
 - [x] Report button for everyone; reports show in the mod panel
 
+## robbery.exe big list (Dec 14, 2:50 AM) — night build
+- [ ] In-game blinker counter dropdown in the game menu (quick blinkers mid-session) + a blinker lite mode (Dec 13, 11:57 PM)
+- [ ] Inventory on I: switch weapon, repair armor, see bag loot, carts + cargo, health status; Resident Evil style grid inventories
+- [ ] Car trunk inventory: stand by your car, press a key to open its cargo grid
+- [ ] More loot types with rarities (common to legendary, worth more)
+- [ ] Special rooms in houses/apartments with better loot (alarmed or locked, needs a lockpick)
+- [ ] Crafting: special carts (buffs) and special weapons (lost if dropped)
+- [ ] No gun while you're a civilian
+- [ ] Base guards don't see you unless you're in front of them; smoke bomb makes them forget you
+- [ ] More base defenses, more base items, more ways to make money, more cargo types
+- [ ] Motorcycles
+- [ ] Clans/gangs and gang warfare
+- [ ] More stores on the map
+- [ ] Multiple cities (different maps) + one giant map; leaving the map edge opens an interactive map selector (big city in the middle); cops get a 1-minute-cooldown button that blocks people from leaving
+- [ ] Hideout shop for special gear and raid items
+- [ ] Gun stats by gun/rarity/type/level: range + accuracy; gun levels 1-30 with fast XP for guns you can lose
+- [ ] Vehicle special abilities for escaping (speed boost, invisibility, stop other cars, oil slick…), better car = better ability
+- [ ] Safe cracking/house robbing only raises wanted level if a civilian sees you; civilians spawn in houses; killing a civilian in a house with the alarm off = cash bonus, alarm on = cops called
+- [ ] Cops can enter alarmed houses and the military base freely
+- [ ] Killing cops pays cash but raises wanted level
+- [ ] $10,000 upgrade: bag weight no longer slows you
+- [ ] Furniture in generated buildings by type + loot; more detailed 8-bit textures for all furniture and loot
+- [ ] Prestige after level 100: reset for a prestige tag + prestige skin; start with special upgrades/base items
+- [ ] Update the capstone PDF
+- [ ] Placeable cover with HP (buy in shop, use indoors)
+- [ ] Every building bigger inside than outside (own map), keeping the building idea
+- [ ] Security guards never arrest; they kick you out of the house/raid
+- [ ] Police always spawn inside the police station
+- [ ] Cargo yards level 20+, own buildings; cargo is a physical item you carry to your trunk; rare cargo in houses; house cargo storage upgrade ($20k); pry cargo open for loot
+- [ ] House expansions into raidable map-size homes ($10k/20k/30k/40k/50k)
+- [ ] Slower basic cars + walk speed; cars faster by rarity
+- [ ] Endgame content past $100k: high-level raids, guns, skins
+- [ ] Grenades and throwables
+- [ ] Menu: jump straight to the interactive map; go straight home; leaving home lets you pick a map or raid (or back to the map you came from)
+- [ ] Vape Jet: add missiles, much more HP, 75% less damage from non-rocket guns (nothing else changed); cart / Geek Bar / regular jet skins
+- [ ] All aircraft expensive, 75% less damage from normal guns, faster than land vehicles, more cargo, can fly over the military base
+- [ ] Big cargo area map (enter from city) with 40+ crates worth $60-100k; regular cargo yards 15-20 crates at $5k each
+- [ ] Police station armory you can raid for good loot
+- [ ] Vehicle skins
+- [ ] A-10 (owner has it by default, $10M): untouchable up high, can go invisible, off radar
+- [ ] Lambo: fast, aircraft-level damage reduction incl. rockets, more trunk
+- [ ] Small houses stay small (no vehicles inside); big map-like houses allow small slow vehicles (Vespa, clown car)
+- [ ] Clown car (mini-Cooper-like, a bit faster than the Vespa, bigger trunk)
+- [ ] Balance every vehicle by rarity (common/uncommon/rare/epic/legendary/mythic/SUPER): trunk, speed, damage resistance
+- [ ] 50+ new land vehicles, 20 air, 10 sea (sea hidden from everyone until sea maps exist)
+- [ ] Armored truck ($10M): immune to damage, huge trunk
+- [ ] Police-only cars, guns and tools
+- [ ] Seamless city-to-city transitions
+- [ ] Weed grows while offline; carts in packs of 5/10/20 worth $5k/$10k/$20k; raw weed sells for 10% more; growing costs 5% of the price
+- [ ] $1M vaults: Cart Factory, bank, art gallery (all three become map-like)
+- [ ] Map-like buildings: apartments, big grocery stores, police station (smaller), art gallery, player homes via upgrades
+- [ ] Better base editor: exact grid placement, real textures on the grid, arrow keys to move/rotate; removing items refunds 100%
+- [ ] Updated textures for base defenses, building contents and map to match the new style
+- [ ] Base guards always active (not just in raids), never shoot the owner, defend against cops (cops can enter player homes if you're criminal)
+- [ ] NPC raids on online players with raids on; menu indicator for raided / being raided now
+- [ ] Raiders can steal carts/weed (stations stay); random loot + low-to-high crates in raids
+- [ ] Dealers earn while offline; can be killed for an hour in raids; dealers walk the maps selling, can wear legendary gear they never lose, hardest bots; can't attack your own dealers; dealers travel to riskier maps for more money
+- [ ] Map risk levels: 4 main maps + the cargo area + a MAX RISK zone next to it (low any level / medium 10+ / high 20+ / max 50+), loot and buildings generated by risk; max risk can pay millions, mostly legendary, lots of hostile NPCs
+- [ ] Auto-harvester NPC (a woman character): harvests weed, packs carts, hands them to your home dealer; invulnerable, ignores raids; harvester + dealer upgrades
+- [ ] Cocaine dealing: pricier, much higher returns, its own dealers and harvesters
+- [ ] Dealer menu (pick which cart brand to sell) + harvester menu (weed strains that make better carts)
+- [ ] Christmas skins + limited-time Christmas map theme through New Year's; switch back Jan 2 (reminder set)
+- [ ] Loadout option: replace the cart with a joint (shorter cooldown, restores 100 HP, 2 s longer slowdown)
+- [ ] Later: mobile app + standalone (Steam) versions of robbery.exe with crossplay + cross-save; game-style menus (start, loadout, editor, settings) with no shooter.exe; log in with website/Steam/Apple/Google accounts; browser version uses the same game + menu
+
 ## Later
 - [x] Leaderboard (weekly + all-time, opt-in)
 - [x] Website accounts (email + password sign up, log in, forgot/change password) as a no-Discord option
