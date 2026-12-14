@@ -1,6 +1,12 @@
 # dclol's blinker counter: to-do
 
 
+## Dec 14, 9:44-9:50 AM requests (parts 41-42)
+- [x] Talk to the staff NPCs (not their placeables) to use + upgrade them
+- [x] In-game inventory (I) with character stats, gun, items + base storage; in-game travel map (J); every robbery.exe menu runs in-game
+- [x] Park owned vehicles in the base via the editor; drive in and out freely
+- [x] Base editor works in-game (menu panel + phone app)
+
 ## Dec 14, 9:37-9:40 AM requests (part 40)
 - [x] Base storage: 64 per crate, more crates = more room; separate weed / coke / gun / cargo / special item / item crates
 - [x] Home fence (half price) + several fences in every city (full price)
