@@ -1,6 +1,5 @@
 # dclol's blinker counter: to-do
 
-> **Next up: shooter.exe round 3 comes first, before every other item** (see Later → shooter.exe round 3).
 
 ## Chat moderation (code done: run online.sql)
 - [x] `moderators` table: `user_id` (Discord account's Supabase user id), `added_by`, `added_at`
@@ -58,23 +57,26 @@
   - Same as the other games: bots, online rooms, custom map editor (incl. advanced options), community maps + official maps, account sync (stats saved to Discord/website accounts), chatroom integration (in-game chat), owner/mod moderation in rooms
   - [x] Loadout update (Dec 13): class / loadout / mode start screen, 2-3 guns + 3 tools per class, specials on Q, 3 unlockable classes (50 kills, 10 wins, 100 blinkers on Rip), 8 gun skins, detailed pixel guns
   - [ ] Idea: more skins, special for bots' cars, ranked mode
-- [ ] **shooter.exe round 3** (requested Dec 13, 5:49 PM) — **DO THIS FIRST, before everything else on this list**
-  - [ ] Big team modes: 50v50 and 100v100 (bigger maps, bots fill; lighter drawing/network for that many players)
-  - [ ] Fill bots for online: when a match can't fill, add bots that look like real players named "unknown" (same name shown for players who aren't logged in)
-  - [ ] Sword class: fast melee, Q = dash that's faster than other dashes
-  - [ ] Hammer class: melee, more health than other classes, Q = shockwave
-  - [ ] Class info screen when you select a class: health, shield, speed, and each gun's damage / fire rate / range / mag / reload
-  - [ ] Rebalance the classes (not Owner Aimbot or the melee classes) so each one plays more differently and is fun
-  - [ ] Juggernaut mode: one giant Juggernaut with a huge health bar across the top of the screen; everyone else gets Vapor Blasters and 5 lives. 100,000 HP is far too much (the team would need thousands of hits), so scale it with the number of hunters (about 1,500 HP per hunter, e.g. 15,000 vs 10)
-  - [ ] Better pixel art for characters + selectable character skins for each class
-  - [ ] Random online matchmaking (Quick match) for every Vapor Frenzy mode, not just room codes
-  - [ ] Zombie mode: players team up against a horde of bot zombies
-  - [ ] Infection mode: players vs zombies (bot zombies, or players who get infected and join the zombie side)
-- [ ] **Lava Rise: Endless round 2**
-  - [ ] Double jump
-  - [ ] No cooldown on the vape (Q smoke)
-  - [ ] Jump pads on the platforms
-  - [ ] Rare boss enemies with a lot more health
+- [x] **shooter.exe round 3** (requested Dec 13, 5:49 PM; done Dec 13 night)
+  - [x] Big team modes: 50v50 and 100v100 (bigger maps, bots fill; lighter drawing/network for that many players)
+  - [x] Fill bots for online: when a match can't fill, add bots that look like real players named "unknown" (same name shown for players who aren't logged in)
+  - [x] Sword class: fast melee, Q = dash that's faster than other dashes
+  - [x] Hammer class: melee, more health than other classes, Q = shockwave
+  - [x] Class info screen when you select a class: health, shield, speed, and each gun's damage / fire rate / range / mag / reload
+  - [x] Rebalance the classes (not Owner Aimbot or the melee classes) so each one plays more differently and is fun
+  - [x] Juggernaut mode: one giant Juggernaut with a huge health bar across the top of the screen; everyone else gets Vapor Blasters and 5 lives. 100,000 HP is far too much (the team would need thousands of hits), so scale it with the number of hunters (about 1,500 HP per hunter, e.g. 15,000 vs 10)
+  - [x] Better pixel art for characters + selectable character skins for each class
+  - [x] Random online matchmaking (Quick match) for every Vapor Frenzy mode, not just room codes
+  - [x] Zombie mode: players team up against a horde of bot zombies
+  - [x] Infection mode: players vs zombies (bot zombies, or players who get infected and join the zombie side)
+- [x] **Lava Rise: Endless round 2** (done)
+  - [x] Double jump
+  - [x] No cooldown on the vape (Q smoke)
+  - [x] Jump pads on the platforms
+  - [x] Rare boss enemies with a lot more health
+- [x] **Also done Dec 13 night**: online player count (everyone actively playing, logged in or not), run-over damage + SPLAT effect, car skins, owner-only Cart Car, cart smoke shows for other players, smoke bombs hide players, 2 classes unlocked by playing other games (Speed Demon, Neon Viper)
+- [x] **Vapor Hell** bullet hell (Touhou-style) on the Games page: 5 stages, bosses with spell cards
+- [x] PDFs: docs/Capstone guide - Dec 13 update.pdf, docs/shooter.exe class guide.pdf
 - [x] Done already (Dec 13, 5:28 PM list): Pixel Duel punch when your sword is gone + Q vape smoke that slows enemies (shows you hitting the vape, moving or not); King of the Hill moving hill + easier knock-outs; Lava Rise Endless (gun vs endless sword enemies, healing, shield and other power-ups)
 - [ ] **Blinker Showdown** (idea only): party mini-game, everyone holds a button for exactly 10.0 s without seeing the timer; closest wins
 - [ ] **Webcam rip detector**: a camera pop-up that spots when you take a hit and logs it (start/stop timing, then count it like a normal rip). All processing stays in the browser; video is never uploaded. Plan: MediaPipe face + hand tracking (device near lips = rip timer runs) + a vapor-cloud check, or a Teachable Machine model trained on your own clips. Ask before saving anything.
