@@ -32,7 +32,7 @@
 - [x] Cops can enter alarmed houses and the military base freely
 - [x] Killing cops pays cash but raises wanted level
 - [x] $10,000 upgrade: bag weight no longer slows you
-- [ ] Furniture in generated buildings by type + loot; more detailed 8-bit textures for all furniture and loot
+- [x] Furniture in generated buildings by type + loot; more detailed 8-bit textures for all furniture and loot
 - [x] Prestige after level 100: reset for a prestige tag + prestige skin; start with special upgrades/base items
 - [ ] Update the capstone PDF
 - [x] Placeable cover with HP (buy in shop, use indoors)
@@ -63,7 +63,7 @@
 - [x] $1M vaults: Cart Factory, bank, art gallery (all three become map-like)
 - [x] Map-like buildings: apartments, big grocery stores, police station (smaller), art gallery, player homes via upgrades
 - [x] Better base editor: exact grid placement, real textures on the grid, arrow keys to move/rotate (removing items refunds 100%: done)
-- [ ] Updated textures for base defenses, building contents and map to match the new style
+- [x] Updated textures for base defenses, building contents and map to match the new style
 - [x] Base guards always active (not just in raids), never shoot the owner, defend against cops (cops can enter player homes if you're criminal)
 - [x] NPC raids on online players with raids on; menu indicator for raided / being raided now
 - [x] Raiders can steal carts/weed (stations stay); random loot + low-to-high crates in raids
