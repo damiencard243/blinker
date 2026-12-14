@@ -23,7 +23,7 @@
 - [ ] More base defenses, more base items, more ways to make money, more cargo types
 - [x] Motorcycles
 - [x] Clans/gangs and gang warfare
-- [ ] More stores on the map
+- [x] More stores on the map
 - [x] Multiple cities (different maps) + one giant map; leaving the map edge opens an interactive map selector (big city in the middle); cops get a 1-minute-cooldown button that blocks people from leaving
 - [x] Hideout shop for special gear and raid items
 - [x] Gun stats by gun/rarity/type/level: range + accuracy; gun levels 1-30 with fast XP for guns you can lose
@@ -36,7 +36,7 @@
 - [x] Prestige after level 100: reset for a prestige tag + prestige skin; start with special upgrades/base items
 - [ ] Update the capstone PDF
 - [x] Placeable cover with HP (buy in shop, use indoors)
-- [ ] Every building bigger inside than outside (own map), keeping the building idea
+- [x] Every building bigger inside than outside (own map), keeping the building idea
 - [x] Security guards never arrest; they kick you out of the house/raid
 - [ ] Police always spawn inside the police station
 - [ ] Cargo yards level 20+, own buildings; cargo is a physical item you carry to your trunk; rare cargo in houses; house cargo storage upgrade ($20k); pry cargo open for loot
@@ -61,7 +61,7 @@
 - [x] Seamless city-to-city transitions
 - [x] Weed grows while offline; carts in packs of 5/10/20 worth $5k/$10k/$20k; raw weed sells for 10% more; growing costs 5% of the price
 - [x] $1M vaults: Cart Factory, bank, art gallery (all three become map-like)
-- [ ] Map-like buildings: apartments, big grocery stores, police station (smaller), art gallery, player homes via upgrades
+- [x] Map-like buildings: apartments, big grocery stores, police station (smaller), art gallery, player homes via upgrades
 - [x] Better base editor: exact grid placement, real textures on the grid, arrow keys to move/rotate (removing items refunds 100%: done)
 - [ ] Updated textures for base defenses, building contents and map to match the new style
 - [x] Base guards always active (not just in raids), never shoot the owner, defend against cops (cops can enter player homes if you're criminal)
