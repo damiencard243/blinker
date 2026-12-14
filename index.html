@@ -4483,7 +4483,7 @@ $('tr-ctl').hidden=EDIT;
   let last=0;
   function loop(now){const dt=Math.min(.05,(now-last)/1000||0);last=now;if(!$('sxwin').hidden&&pageId()==='p-vf'){if(!(window.vfPaused||lobbyOn)||mode==='online')step(dt);draw()}requestAnimationFrame(loop)}
   /* ---- online ---- */
-  const ROOMMAX=200;
+  const ROOMMAX=12,BIGHUM=10,BIGWHY='Big battles (50 v 50 and 100 v 100) allow up to 10 real players. The site runs online games on a free real-time service that only allows about 100 messages a second for the whole site, and every player sends several updates a second, so more than 10 people in one battle would get everyone disconnected. Bots fill all the other spots. A dedicated game server for bigger battles is planned.';
   const net={room:null,ch:null,players:[],sendT:0,get myId(){return myId},
     host(){return this.room&&this.players.length&&this.players[0].id===myId},
     who(){let id='';try{id=sessionStorage.getItem('sx-id')}catch(e){}if(!id){id='s'+Math.random().toString(36).slice(2,9);try{sessionStorage.setItem('sx-id',id)}catch(e){}}
@@ -4494,18 +4494,20 @@ $('tr-ctl').hidden=EDIT;
         $('sn-new').onclick=()=>this.join(Array.from({length:4},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.random()*24|0]).join(''));
         $('sn-join').onclick=()=>{const v=$('sn-code').value.trim().toUpperCase();if(/^[A-Z]{4}$/.test(v))this.join(v);else $('sn-msg').textContent='Codes are 4 letters.'};return}
       box.innerHTML=`<div class="row"><b>Room ${this.room}</b><button id="sn-copy">Copy code</button><button id="sn-leave">Leave</button></div><div><b>${this.players.length} player${this.players.length===1?'':'s'}</b>${this.players.length>24?' (first 24 shown)':''}<br>${this.players.slice(0,24).map((p,i)=>`<span style="display:inline-block;margin:2px 8px 2px 0"><b style="color:${COLORS16[i%16]};text-shadow:1px 1px 0 #000">■</b> ${esc(p.name)}${i===0?' (host)':''}${p.id===myId?' (you)':''}${vfModBtns(p.id,myId)}</span>`).join('')}</div>
-        <p class="note">${this.host()?'You\'re the host: pick the map, mode, bots and rules, then press START.':'Waiting for the host to start.'} Up to 12 players in normal modes; 50 v 50 holds 100 real players and 100 v 100 holds 200, with bots filling every empty spot. More than 12 in the room switches the match to 50 v 50 (or 100 v 100 past 100).</p>`;
+        <p class="note">${this.host()?'You\'re the host: pick the map, mode, bots and rules, then press START.':'Waiting for the host to start.'} Up to 12 players in normal modes.</p><p class="note"><b>Why only 10 real players in 50 v 50 / 100 v 100?</b> ${BIGWHY}</p>`;
       $('sn-leave').onclick=()=>{this.leave();phase='idle';P=[];ui()};$('sn-copy').onclick=()=>{try{navigator.clipboard.writeText(this.room)}catch(e){}}},
     join(code){if(window.vfJoinBlocked&&vfJoinBlocked(code))return;this.leave();const me0=this.who();this.room=code;this.t=Date.now();
       const ch=sb.channel('sx-'+code,{config:{broadcast:{self:false},presence:{key:me0.id}}});this.ch=ch;window.vfNet=this;
       ch.on('broadcast',{event:'chat'},({payload:q})=>window.vfChatIn&&vfChatIn(q,this));ch.on('broadcast',{event:'kick'},({payload:q})=>window.vfKickIn&&vfKickIn(q,this));
       ch.on('presence',{event:'sync'},()=>{const all=Object.values(ch.presenceState()).map(a=>a[0]).filter(Boolean).sort((a,b)=>a.t-b.t||(a.id<b.id?-1:1));
           if(all.findIndex(p=>p.id===myId)>=ROOMMAX){this.leave();$('sx-net').innerHTML='<p class="note">That room is full ('+ROOMMAX+' players).</p>';return}this.players=all.slice(0,ROOMMAX);
-          P.forEach(p=>{if(p.remote&&!p.npc&&!this.players.some(q=>q.id===p.id))p.dead=true,p.rsp=1e9,p.gone=1});ui()})
+          P.forEach(p=>{if(p.remote&&!p.npc&&!this.players.some(q=>q.id===p.id))p.dead=true,p.rsp=1e9,p.gone=1});ui();
+          if(this.host()&&(phase==='go'||phase==='count')&&BIGN(rules.mode)&&this.players.length>P.filter(p=>!p.npc&&!p.bot&&!p.gone).length)this.send('bigfull',{n:this.players.length,late:1})})
         .on('broadcast',{event:'start'},({payload:q})=>{if(this.host()||!q)return;this.apply(q)})
         .on('broadcast',{event:'st'},({payload:q})=>this.st(q))
         .on('broadcast',{event:'bots'},({payload:q})=>{if(!this.host()&&q&&Array.isArray(q.b))q.b.slice(0,220).forEach(b=>this.bst(b))})
         .on('broadcast',{event:'shs'},({payload:q})=>{if(q&&Array.isArray(q.a))q.a.slice(0,200).forEach(o=>{if(!o||!P.some(p=>p.id===o.by&&p.remote))return;const cl=clsOk(o.cl|0,o.by)?o.cl|0:0;fireBullets({by:String(o.by),x:+o.x,y:+o.y,a:+o.a,cl,g:okG(cl,o.g|0),s:o.s|0,tm:o.tm|0,r:o.r?1:0})})})
+        .on('broadcast',{event:'bigfull'},({payload:q})=>{if(!q)return;if(q.late){if(me())return;this.leave();phase='idle';P=[];ui();$('sx-net').insertAdjacentHTML('afterbegin','<p class="note"><b>That big battle already started with '+BIGHUM+' real players (the max).</b> '+esc(BIGWHY)+' Try Quick match again for another room.</p>');msg='BATTLE FULL (MAX '+BIGHUM+' PLAYERS)';msgT=3;return}this.bigFull(Math.min(99,q.n|0))})
         .on('broadcast',{event:'tl'},({payload:q})=>{if(q&&P.some(p=>p.id===String(q.by)&&(p.remote||p.bot&&!this.host())))ability(q,true)})
         .on('broadcast',{event:'mx'},({payload:q})=>{const m=MN.find(x=>x.id===String(q&&q.id));if(m)mineBoom(m,true)})
         .on('broadcast',{event:'die'},({payload:q})=>{const p=P.find(x=>x.id===String(q&&q.v));if(!p||!p.remote&&!(p.bot&&!this.host()))return;die(p,String(q.by||''),q.cl,true)})
@@ -4518,8 +4520,8 @@ $('tr-ctl').hidden=EDIT;
         .subscribe(s=>{if(s==='SUBSCRIBED')ch.track(Object.assign(me0,{t:this.t}));else if(s==='CHANNEL_ERROR'||s==='TIMED_OUT'){this.room=null;$('sx-net').innerHTML='<p class="note">Couldn\'t connect. Try again.</p>'}});ui()},
     leave(){if(this.ch){try{this.ch.untrack();sb.removeChannel(this.ch)}catch(e){}}this.ch=null;this.room=null;this.players=[]},
     send(ev,p){if(this.ch)this.ch.send({type:'broadcast',event:ev,payload:p})},
-    start(){if(!this.host())return;const n0=this.players.length;let md=$('sx-mode').value;if(n0>100&&md!=='big100')md='big100';else if(n0>12&&!BIGN(md))md='big50';if(md!==$('sx-mode').value){$('sx-mode').value=md;rules.mode=md;msg=n0+' PLAYERS: SWITCHED TO '+MODES[md].toUpperCase();msgT=2.5}
-      const rl=Object.assign(rulesFromMap(),{mode:md}),roster=this.players.map((p,i)=>{const cl=clsOk(p.cls|0,p.id)?p.cls|0:0;return {id:p.id,name:p.name,cls:cl,gun:okG(cl,p.gun|0),tool:okT(cl,p.tool|0),skin:okSk(p.skin|0),team:i%2}});
+    start(){if(!this.host())return;const n0=this.players.length,md=$('sx-mode').value;if(BIGN(md)&&n0>BIGHUM){msg='BIG BATTLE: FIRST '+BIGHUM+' PLAYERS PLAY ('+n0+' HERE)';msgT=3}
+      const rl=Object.assign(rulesFromMap(),{mode:md}),roster=this.players.slice(0,BIGN(md)?BIGHUM:12).map((p,i)=>{const cl=clsOk(p.cls|0,p.id)?p.cls|0:0;return {id:p.id,name:p.name,cls:cl,gun:okG(cl,p.gun|0),tool:okT(cl,p.tool|0),skin:okSk(p.skin|0),team:i%2}});
       if($('sx-fill').checked&&!BIGN(rl.mode))for(let i=0;roster.length<Math.min(12,this.players.length+botN);i++){const al=allowed();const ci=CLS.findIndex(x=>x.k===al[i%al.length]);roster.push({id:'sb'+i,name:'unknown',bot:1,cls:ci,gun:i%CLS[ci].guns.length,tool:i%CLS[ci].tools.length,skin:i%4,o:i%3,team:roster.length%2})}
       rl.jme=$('sxr-jme')&&$('sxr-jme').checked?1:0;modeRoster(roster,rl,()=>'unknown');roster.forEach(p=>{if(p.bot&&/^b\d/.test(p.id))p.id='s'+p.id});
       const big=BIGN(rl.mode),d=mlist()[mapI],def=big||d.gen!=null&&!d.walls?null:mapAt(mapI);const q={m:mapI,gen:d.gen,big,def:def?{n:def.n,w:def.w,h:def.h,floor:def.floor,wall:def.wall,walls:def.walls,spawns:def.spawns,cars:def.cars,zone:def.zone,adv:def.adv}:null,rules:rl,roster};
@@ -4527,12 +4529,14 @@ $('tr-ctl').hidden=EDIT;
     apply(q,self){if(q.big===50||q.big===100)M=genBig(q.big);else if(q.def){if(!okSX(q.def))return;M=finishMap(JSON.parse(JSON.stringify(q.def)))}else if(Number.isInteger(q.gen)&&RECIPES[q.gen])M=genMap(q.gen);else return;navBuild();
       const rl=Object.assign({},DEF_RULES,q.rules||{});rl.mode=MODES[rl.mode]?rl.mode:'ffa';['score','time','hp','spd'].forEach(k=>rl[k]=Math.max(0,Math.min(k==='time'?1800:k==='score'?500:k==='hp'?300:2,+rl[k]||0)));rl.jhp=Math.max(3000,Math.min(400000,+rl.jhp||6000));rules=rl;
       const roster=(Array.isArray(q.roster)?q.roster:[]).slice(0,220).map(p=>({id:String(p.id).slice(0,64),name:String(p.name).slice(0,12),cls:clsOk(p.cls|0,p.id)?p.cls|0:0,gun:p.gun|0,tool:p.tool|0,skin:okSk(p.skin|0),o:okO(p.o|0),cs:okC(p.cs|0,p.id),team:p.team?1:0,zed:p.zed?1:0,npc:p.bot?1:0,bot:!!p.bot&&self,remote:String(p.id)!==myId&&!(p.bot&&self)}));
+      if(BIGN(rl.mode)&&!roster.some(p=>p.id===myId)){this.leave();phase='idle';P=[];ui();$('sx-net').insertAdjacentHTML('afterbegin','<p class="note"><b>That big battle is full: '+BIGHUM+' real players max.</b> '+esc(BIGWHY)+' Try Quick match again for another room.</p>');msg='BATTLE FULL (MAX '+BIGHUM+' PLAYERS)';msgT=3;return}
       roster.forEach(p=>{p.gun=okG(p.cls,p.gun);p.tool=okT(p.cls,p.tool)});begin(roster,rl);$('sx-mode').value=rl.mode},
     st(q){if(!q)return;const p=P.find(x=>x.id===String(q.i));if(!p||!p.remote)return;const now=performance.now(),dt=(now-(p.lt||now))/1000;if(dt>0&&dt<.5){p.vx=(+q.x-p.tx)/dt;p.vy=(+q.y-p.ty)/dt}p.lt=now;
       p.tx=+q.x||0;p.ty=+q.y||0;p.ta=+q.a||0;if(p.tx&&!p.seen){p.x=p.tx;p.y=p.ty;p.seen=1}p.hp=+q.hp||0;p.cls=clsOk(q.c|0,p.id)?q.c|0:p.cls;p.gun=okG(p.cls,q.gn|0);p.tool=okT(p.cls,q.tl|0);p.skin=okSk(q.sk|0);p.o=okO(q.o|0);p.cs=okC(q.cs|0,p.id);p.ghost=q.gh?1:0;p.storm=q.so?1:0;p.rush=q.ru?1:0;p.cloaked=q.ck?1:0;p.trail=q.tr?1:0;p.turbo=q.tb?1:0;if(q.tm===0||q.tm===1){p.team=q.tm;if(p.cls===ZI)p.col='#6fae3a'}if(q.mh>0)p.mhp=Math.min(400000,+q.mh);if(q.v&&!p.v){p.v=1;p.vT=1.4;p.puffed=0}if(!q.v&&p.vT<=0)p.v=0;
       if(p.dead&&!q.d&&!p.gone){p.dead=false;p.x=p.tx;p.y=p.ty}p.car=q.car>=0&&cars[q.car]?q.car|0:-1;if(p.car>=0){const cr=cars[p.car];cr.x=+q.cx||cr.x;cr.y=+q.cy||cr.y;cr.a=+q.ca||0;cr.dr=p.id;if(Number.isFinite(+q.ch))cr.hp=+q.ch;cr.rv=+q.cv||0}p.spdT=q.g?1:0;p.kills=q.k|0;p.deaths=q.de|0;p.sh=Math.max(0,Math.min(100,q.sh|0))},
     pk(p){const cr=p.car>=0?cars[p.car]:null;return {i:p.id,x:Math.round(p.x),y:Math.round(p.y),a:+p.a.toFixed(2),hp:Math.round(p.hp),c:p.cls,v:p.v?1:0,d:p.dead?1:0,car:p.car,cx:cr?Math.round(cr.x):0,cy:cr?Math.round(cr.y):0,ca:cr?+cr.a.toFixed(2):0,ch:cr?Math.round(cr.hp):0,g:p.spdT>0?1:0,k:p.kills,de:p.deaths,sh:Math.round(p.sh||0),gn:p.gun|0,tl:p.tool|0,sk:p.skin|0,gh:p.ghost>0?1:0,so:p.storm>0?1:0,ru:p.rush>0?1:0,o:p.o|0,cs:p.cs|0,ck:p.cloaked?1:0,tr:p.trail>0?1:0,tb:p.turbo>0?1:0,tm:p.team,mh:p.mhp||0,cv:cr?Math.round(cr.v):0}},
     /* bots go out packed small (there can be 200 of them) */
+    bigFull(n0){msg='BIG BATTLES: MAX '+BIGHUM+' REAL PLAYERS ('+n0+' HERE)';msgT=3;const nb=$('sx-net').querySelector('.note');if(nb)nb.innerHTML='<b>Too many players for a big battle ('+n0+'/'+BIGHUM+').</b> '+esc(BIGWHY)+' The host can pick another mode, or '+(n0-BIGHUM)+' player'+(n0-BIGHUM>1?'s':'')+' can leave.'},
     bpk(p){return [p.id,Math.round(p.x),Math.round(p.y),Math.round(p.a*100),Math.round(p.hp),p.cls,p.gun|0,p.dead?1:0,p.team,p.v?1:0,p.kills,p.deaths,p.mhp|0,p.o|0,p.car,p.car>=0&&cars[p.car]?Math.round(cars[p.car].a*100):0,p.car>=0&&cars[p.car]?Math.round(cars[p.car].v):0]},
     bst(b){if(!Array.isArray(b))return;const p=P.find(x=>x.id===String(b[0]));if(!p||!p.remote)return;const cr=b[14]>=0?cars[b[14]]:null;this.st({i:b[0],x:b[1],y:b[2],a:b[3]/100,hp:b[4],c:b[5],gn:b[6],d:b[7],tm:b[8],v:b[9],k:b[10],de:b[11],mh:b[12],o:b[13],car:b[14],cx:b[1],cy:b[2],ca:b[15]/100,cv:b[16],ch:cr?cr.hp:220,sk:0,tl:0})},
     shot(o){(this.sq=this.sq||[]).push(o);if(this.sq.length>60)this.flush()},flush(){if(this.sq&&this.sq.length){this.send('shs',{a:this.sq});this.sq=[]}},
@@ -4598,7 +4602,7 @@ $('tr-ctl').hidden=EDIT;
     SKINS.forEach(x=>{if(x.req&&met(x.req)&&!MOD.owner&&!s.unl.includes('skin:'+x.n)){s.unl.push('skin:'+x.n);got.push(x.n+' skin')}});
     if(got.length){msg='UNLOCKED: '+got.join(', ').toUpperCase();msgT=3;jingle();save()}}
   const prog=r=>r.t==='k'?(SXS().k|0)+'/'+r.n+' kills':r.t==='w'?(SXS().w|0)+'/'+r.n+' wins':Math.min(S.total|0,r.n)+'/'+r.n+' blinkers';
-  const MINFO={jugg:'One giant Juggernaut (health grows with the number of hunters: 1,500 each) vs everyone else with Vapor Blasters and 5 lives.',zomb:'You and your team vs waves of bot zombies. Down players come back next wave. How many waves can you last?',inf:'A few start as zombies. Anyone a zombie kills turns into one. Survive 3:00!',big50:'50 vs 50 on a huge battlefield (bots fill every spot).',big100:'100 vs 100 on a giant battlefield (bots fill every spot).'};
+  const MINFO={jugg:'One giant Juggernaut (health grows with the number of hunters: 1,500 each) vs everyone else with Vapor Blasters and 5 lives.',zomb:'You and your team vs waves of bot zombies. Down players come back next wave. How many waves can you last?',inf:'A few start as zombies. Anyone a zombie kills turns into one. Survive 3:00!',big50:'50 vs 50 on a huge battlefield. Online: up to 10 real players, bots fill the rest (the free real-time service only allows about 100 messages a second for the whole site; a dedicated server is planned).',big100:'100 vs 100 on a giant battlefield. Online: up to 10 real players, bots fill the rest (the free real-time service only allows about 100 messages a second for the whole site; a dedicated server is planned).'};
   function charPreview(cv,cl,o,g,sk){const x=cv.getContext('2d');x.imageSmoothingEnabled=false;x.setTransform(1,0,0,1,0,0);x.fillStyle='#1a0a2e';x.fillRect(0,0,cv.width,cv.height);
     x.fillStyle='#ffffff10';for(let i=0;i<cv.width;i+=12)x.fillRect(i,0,1,cv.height);
     const fake={pv:1,x:0,y:0,a:0,cls:cl,gun:g,skin:sk,o,name:cName(),col:CLS[cl].col,hp:100,walk:0,sw:0,id:'__pv',team:0};
@@ -4652,7 +4656,7 @@ $('tr-ctl').hidden=EDIT;
     play(i){if(window.vfGo)vfGo('sx','sx');setMap(RECIPES.length+i);opts()},playOff(i){if(window.vfGo)vfGo('sx','sx');setMap(RECIPES.length+MYM().length+i);opts()}};
   addEventListener('pagehide',()=>net.leave());
   let mmT=-1;setInterval(()=>{if(!window.sxMM||mode!=='online'){mmT=-1;return}if(!net.room)return;if(!net.host()){window.sxMM=false;return}if(phase!=='idle'&&phase!=='done'){window.sxMM=false;return}
-    const bm=window.sxMMmode||'',cap=bm==='big100'?200:bm==='big50'?100:12;if(mmT<0)mmT=bm?45:20;if(bm){$('sx-mode').value=bm;rules.mode=bm}
+    const bm=window.sxMMmode||'',cap=bm?BIGHUM:12;if(mmT<0)mmT=bm?45:20;if(bm){$('sx-mode').value=bm;rules.mode=bm}
     mmT--;msg='QUICK MATCH: STARTING IN '+mmT+'s ('+net.players.length+'/'+cap+')';msgT=1.2;if(mmT<=0||net.players.length>=cap){window.sxMM=false;mmT=-1;$('sx-fill').checked=true;net.start()}},1000);
   window.sxModeNow=()=>mode==='online'&&BIGN(rules.mode)?rules.mode:'';
   let wasOwner=false;setInterval(()=>{if(MOD.owner!==wasOwner){wasOwner=MOD.owner;clsUI();lobbyUI()}},1500);
@@ -4931,8 +4935,8 @@ $('tr-ctl').hidden=EDIT;
   window.vfMusicNow=()=>{if(S.gameMusic===false){vfMusicOff();return}vfMusic(started?MKEY[tab]||'menu':'menu')};
   window.vfShow=()=>{GAME=MODES[tab].p;if(!started)menu(true);setTimeout(vfMusicNow,0)};
   /* ---- live player count + random matchmaking (one presence channel for the whole Vapor Frenzy tab) ---- */
-  const QMAX={'sx/sxon':12,'sx/sxon/big50':100,'sx/sxon/big100':200,'race/online':8,'bump/bumpon':8,'bump/royaleon':16,'duel/online':2,'brawl/brawlon':4,'lava/lavaon':4,'ctf/ctfon':4,'soccer/socceron':8,'tag/tagon':8,'koth/kothon':8,'pizza/pizzaon':8,'tanks/tankson':8,'tron/tronon':16,'snake/snakeon':16};
-  const QLBL={'sx/sxon/big50':'shooter.exe 50 v 50 (100 players)','sx/sxon/big100':'shooter.exe 100 v 100 (200 players)'};
+  const QMAX={'sx/sxon':12,'sx/sxon/big50':10,'sx/sxon/big100':10,'race/online':8,'bump/bumpon':8,'bump/royaleon':16,'duel/online':2,'brawl/brawlon':4,'lava/lavaon':4,'ctf/ctfon':4,'soccer/socceron':8,'tag/tagon':8,'koth/kothon':8,'pizza/pizzaon':8,'tanks/tankson':8,'tron/tronon':16,'snake/snakeon':16};
+  const QLBL={'sx/sxon/big50':'shooter.exe 50 v 50 (10 players + bots)','sx/sxon/big100':'shooter.exe 100 v 100 (10 players + bots)'};
   const PRE={tr:'tn',fe:'fn',gd:'gn',sx:'sn'};let live=null,liveKey='',liveAll=[];
   const sid=(()=>{let v='';try{v=sessionStorage.getItem('vf-sid')}catch(e){}if(!v){v='v'+Math.random().toString(36).slice(2,10);try{sessionStorage.setItem('vf-sid',v)}catch(e){}}return v})();
   function liveState(){const n=window.vfNet,bm=tab==='sx'&&window.sxModeNow&&sxModeNow(),k=tab+'/'+cur[tab]+(bm?'/'+bm:''),on=pageId()==='p-vf'&&started&&document.visibilityState==='visible';
