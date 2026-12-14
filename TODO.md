@@ -1,6 +1,13 @@
 # dclol's blinker counter: to-do
 
 
+## Dec 14, 9:37-9:40 AM requests (part 40)
+- [x] Base storage: 64 per crate, more crates = more room; separate weed / coke / gun / cargo / special item / item crates
+- [x] Home fence (half price) + several fences in every city (full price)
+- [x] More levels on all upgrades + more character upgrades
+- [x] Editor dropdowns (money makers, defense, furniture, utilities), more placeables, Security team upgrade for more guards
+- [x] Arms dealer in the base editor
+
 ## Dec 14, 9:22-9:30 AM requests (part 39)
 - [x] All NPCs look like players and keep doing their jobs, in the base and outside
 - [x] Test raid text showing during non-test raids at the base
