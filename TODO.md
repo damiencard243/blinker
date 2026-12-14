@@ -149,6 +149,9 @@ Recommended order: 3 → 2 → 5.
   - [x] More upgrades for characters (more levels for health / armor / speed / lockpick, plus new ones: e.g. stamina sprint, faster reload, more trunk space, cheaper seeds, faster grow time, better dealer prices, shorter jail time, cop: longer siren / bigger arrest bonus)
   - [x] Many more character skins for both criminals and cops (outfits, hats, masks, police uniforms), unlocked by level and money
 
+- [ ] **robbery.exe: robbable special guns** (Dec 13, 11:43 PM): 50 special guns with their own tiers (separate from the 100 shop guns), found in display cases / safes / the armory / rival bases; rarer tiers in more secure places; once stolen they're yours to equip
+- [ ] **robbery.exe: exotic car dealership**: a dealership building with exotic cars (supercars, hypercars, limited editions) you can steal off the showroom floor or lot; alarm + tracker, sell to a chop shop or keep them in your garage
+- [ ] **robbery.exe: security panels**: a hackable panel on the side of alarmed buildings (bank, gallery, jewelry, club, mall, mansion, casino, Cart Factory); hacking minigame (hold E / quick puzzle) disables that building's alarm zones + lasers for a while; failing trips the alarm; Hacker upgrade makes it faster
 - [x] **Auto-updating changelog popup** (done Dec 13): new entries go in rob/clog.json with a game tag; popup only shows games you've opened; first visit to a game stays quiet
 
 ## At the end (after everything else)
