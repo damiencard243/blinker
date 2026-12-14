@@ -29,7 +29,7 @@
 - [x] Gun stats by gun/rarity/type/level: range + accuracy; gun levels 1-30 with fast XP for guns you can lose
 - [x] Vehicle special abilities for escaping (speed boost, invisibility, stop other cars, oil slick…), better car = better ability
 - [x] Safe cracking/house robbing only raises wanted level if a civilian sees you; civilians spawn in houses; killing a civilian in a house with the alarm off = cash bonus, alarm on = cops called
-- [ ] Cops can enter alarmed houses and the military base freely
+- [x] Cops can enter alarmed houses and the military base freely
 - [x] Killing cops pays cash but raises wanted level
 - [x] $10,000 upgrade: bag weight no longer slows you
 - [ ] Furniture in generated buildings by type + loot; more detailed 8-bit textures for all furniture and loot
@@ -62,7 +62,7 @@
 - [x] Weed grows while offline; carts in packs of 5/10/20 worth $5k/$10k/$20k; raw weed sells for 10% more; growing costs 5% of the price
 - [x] $1M vaults: Cart Factory, bank, art gallery (all three become map-like)
 - [ ] Map-like buildings: apartments, big grocery stores, police station (smaller), art gallery, player homes via upgrades
-- [ ] Better base editor: exact grid placement, real textures on the grid, arrow keys to move/rotate (removing items refunds 100%: done)
+- [x] Better base editor: exact grid placement, real textures on the grid, arrow keys to move/rotate (removing items refunds 100%: done)
 - [ ] Updated textures for base defenses, building contents and map to match the new style
 - [x] Base guards always active (not just in raids), never shoot the owner, defend against cops (cops can enter player homes if you're criminal)
 - [x] NPC raids on online players with raids on; menu indicator for raided / being raided now
