@@ -216,14 +216,14 @@ Recommended order: 3 → 2 → 5.
 
 - [ ] **robbery.exe: robbable special guns** (Dec 13, 11:43 PM): 50 special guns with their own tiers (separate from the 100 shop guns), found in display cases / safes / the armory / rival bases; rarer tiers in more secure places; once stolen they're yours to equip
 - [ ] **robbery.exe: exotic car dealership**: a dealership building with exotic cars (supercars, hypercars, limited editions) you can steal off the showroom floor or lot; alarm + tracker, sell to a chop shop or keep them in your garage
-- [ ] **robbery.exe: security panels**: a hackable panel on the side of alarmed buildings (bank, gallery, jewelry, club, mall, mansion, casino, Cart Factory); hacking minigame (hold E / quick puzzle) disables that building's alarm zones + lasers for a while; failing trips the alarm; Hacker upgrade makes it faster
+- [x] **robbery.exe: security panels**: a hackable panel on the side of alarmed buildings (bank, gallery, jewelry, club, mall, mansion, casino, Cart Factory); hacking minigame (hold E / quick puzzle) disables that building's alarm zones + lasers for a while; failing trips the alarm; Hacker upgrade makes it faster
 - [ ] **robbery.exe: expandable base** (Dec 13, 11:45 PM): buy base expansions for more room (bigger map + more item slots, extra rooms/floors)
 - [ ] **robbery.exe: more base defense upgrades**: higher-tier turrets, laser grids, shock floors, steel doors that need breaching, more guard posts, a defense level for the whole base
 - [ ] **robbery.exe: more player health upgrades**: more max HP tiers, regen, armor plates, a revive kit
 - [ ] **robbery.exe: raiding tools**: breaching charges, lockpick/drill for steel doors, EMP to knock out turrets and cameras, a decoy, a hacking tool for base security
 - [ ] **robbery.exe: trading between players**: send money and items to another player (trade window where both sides confirm); needs server-side checks so nobody can fake items or cash (new SQL, run past Damien first)
 - [ ] **robbery.exe: special items + base storage**: rare, high-value items (special op guns, special loot, armor, health upgrades, etc.) that you store in a base storage locker. Carried ones drop when you die, so others can pick them up; stored ones are safe unless your base gets raided
-- [ ] **robbery.exe: ways to lose your wanted level** (Dec 13, 11:46 PM): e.g. hide in your base / the hideout, change outfit, a paint shop for your car, lie low out of sight until stars fade, or pay a fee on the phone
+- [x] **robbery.exe: ways to lose your wanted level** (Dec 13, 11:46 PM): e.g. hide in your base / the hideout, change outfit, a paint shop for your car, lie low out of sight until stars fade, or pay a fee on the phone
 - [x] **robbery.exe: in-game phone (press Z)**: a popup phone menu with apps to buy things, sell things, lose your wanted level for a small fee, message other players, and open a full-screen map
 - [x] **robbery.exe: sprint on Q** (Dec 13, 11:47 PM): hold Q to sprint (faster run, stamina bar); Q's current special needs a new key
 - [x] **robbery.exe: arrest penalty by wanted level** (Dec 13, 11:50 PM): when arrested, a criminal loses a share of their bag based on stars. 1 star loses little to nothing, 5 stars loses the whole bag at once, and higher stars also bring bigger extra penalties (longer jail, a fine from saved cash, losing XP)
