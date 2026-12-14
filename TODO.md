@@ -1,6 +1,9 @@
 # dclol's blinker counter: to-do
 
 
+## Dec 14, 10:18 AM (part 47)
+- [x] Separate maps inside houses, player bases and buildings (not the city map)
+
 ## Dec 14, 10:12 AM (part 46)
 - [x] Mechs
 
