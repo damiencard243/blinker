@@ -137,10 +137,10 @@ Recommended order: 3 → 2 → 5.
 - [x] Drift / handbrake (Space) for cars in every shooter.exe mode
 
 - [ ] **robbery.exe raidable bases** (requested Dec 13, 11:25 PM)
-  - [x] Raid toggle on your base (Raids tab: allow / block); [ ] real players raiding it needs bases saved online + the game server
+  - [x] Raid toggle on your base (Raids tab: allow / block); [x] real players can raid it (rob_bases table, Dec 13)
   - [x] Base defenses you buy + place: Defense turret, Camera alarm, Reinforced wall, Guard post (they fight once online raids exist)
   - [x] Bigger inside than outside: the base is now 1280×960 with rooms behind a small garage door
-  - [x] Raid board in the Hideout: 3 random rival gang bases (change every 10 min) with turrets + guards + an alarmed stash room; [ ] add real players' raid-enabled bases once bases are saved online
+  - [x] Raid board in the Hideout: 3 random rival gang bases (change every 10 min) with turrets + guards + an alarmed stash room; [x] real players' raid-enabled bases show on the board (Dec 13)
   - [ ] Rewards + protection rules: raiders steal part of the stash (cash, weed, carts), owner gets a warning, cooldown between raids on the same base
 
 - [x] **robbery.exe character progression** (requested Dec 13, 11:27 PM; done 11:30 PM)

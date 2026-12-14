@@ -2,6 +2,7 @@
 Live: https://damiencard243.github.io/blinker/ · Repo: damiencard243/blinker · Single file: index.html (HTML + CSS + JS)
 
 ## Core
+- **Online raids live** (Dec 13, 11:40 PM): `rob_bases.sql` run in Supabase (table rob_bases with RLS + rob_mark_raided, 30-min cooldown). Logged-in players' bases upload automatically; turn on raids and your base shows up on other players' Raid boards (👤 cards) with your turrets + guard posts defending it. **Apartments** now have a door into every flat. New **Cart Factory** (bottom row, by the docks): 5-star alarm, laser tripwires, 3 alarm zones, 8 guards, 6 cart pallets ($2.6k each), a payroll safe and a $15k factory vault.
 - **robbery.exe own menu** (Dec 13, 11:37 PM): clicking robbery.exe opens its own title menu, not shooter.exe, with its own matchmaking: Play solo, Quick match (shows public rooms + players), Host a private room, Join with a code. × goes back to the Vapor Frenzy menu. Civilians no longer shoot at you.
 - **In-game changelog**: robbery.exe has a 📰 News tab (and the latest 3 updates on its menu); Vapor Frenzy's shooter.exe panel has a 📰 What's new button.
 - **What's new popup** (Dec 13): after an update, a Win95 popup lists only the changes for the games you actually play (Vapor Frenzy, robbery.exe, Games, Lite) plus site-wide news. It tracks what you've seen in your browser, so each update shows once.
