@@ -53,7 +53,7 @@
 - [x] A-10 (owner has it by default, $10M): untouchable up high, can go invisible, off radar
 - [x] Lambo: fast, aircraft-level damage reduction incl. rockets, more trunk
 - [x] Small houses stay small (no vehicles inside); big map-like houses allow small slow vehicles (Vespa, clown car)
-- [ ] Clown car (mini-Cooper-like, a bit faster than the Vespa, bigger trunk)
+- [x] Clown car (mini-Cooper-like, a bit faster than the Vespa, bigger trunk)
 - [x] Balance every vehicle by rarity (common/uncommon/rare/epic/legendary/mythic/SUPER): trunk, speed, damage resistance
 - [x] 50+ new land vehicles, 20 air, 10 sea (sea hidden from everyone until sea maps exist)
 - [x] Armored truck ($10M): immune to damage, huge trunk
