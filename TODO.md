@@ -143,6 +143,12 @@ Recommended order: 3 → 2 → 5.
   - [ ] A raid menu / area where people can find a random raid-enabled base to attack (needs bases saved online so others can load them)
   - [ ] Rewards + protection rules: raiders steal part of the stash (cash, weed, carts), owner gets a warning, cooldown between raids on the same base
 
+- [ ] **robbery.exe character progression** (requested Dec 13, 11:27 PM)
+  - [ ] Level cap of 100 (rebalance the XP curve so 100 is reachable with cargo / grow-op money)
+  - [ ] Bag limit starts at $20,000 and upgrades in steps up to $1,000,000
+  - [ ] More upgrades for characters (more levels for health / armor / speed / lockpick, plus new ones: e.g. stamina sprint, faster reload, more trunk space, cheaper seeds, faster grow time, better dealer prices, shorter jail time, cop: longer siren / bigger arrest bonus)
+  - [ ] Many more character skins for both criminals and cops (outfits, hats, masks, police uniforms), unlocked by level and money
+
 ## At the end (after everything else)
 - [ ] **My own game server** for online play, so big battles aren't limited to 10 real players. Right now online games run through Supabase Realtime (free plan: about 100 messages a second and 200 connections for the whole site), which is why 50 v 50 / 100 v 100 are capped at 10 real players. Plan: a small Node.js + WebSocket server (Fly.io / Railway / a VPS) that runs the match itself (server-authoritative), sends each player only what's near them, and packs updates into binary; keep Supabase for accounts, saves and leaderboards. Then raise the cap to 100 / 200.
 
