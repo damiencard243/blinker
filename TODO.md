@@ -12,7 +12,7 @@
 - [x] Report button for everyone; reports show in the mod panel
 
 ## robbery.exe big list (Dec 14, 2:50 AM) — night build
-- [ ] In-game blinker counter dropdown in the game menu (quick blinkers mid-session) + a blinker lite mode (Dec 13, 11:57 PM)
+- [x] In-game blinker counter dropdown in the game menu (quick blinkers mid-session) + a blinker lite mode (Dec 13, 11:57 PM)
 - [x] Inventory on I: switch weapon, repair armor, see bag loot, carts + cargo, health status; Resident Evil style grid inventories
 - [ ] Car trunk inventory: stand by your car, press a key to open its cargo grid
 - [ ] More loot types with rarities (common to legendary, worth more)
