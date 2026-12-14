@@ -30,7 +30,7 @@
 - [ ] Vehicle special abilities for escaping (speed boost, invisibility, stop other cars, oil slick…), better car = better ability
 - [ ] Safe cracking/house robbing only raises wanted level if a civilian sees you; civilians spawn in houses; killing a civilian in a house with the alarm off = cash bonus, alarm on = cops called
 - [ ] Cops can enter alarmed houses and the military base freely
-- [ ] Killing cops pays cash but raises wanted level
+- [x] Killing cops pays cash but raises wanted level
 - [x] $10,000 upgrade: bag weight no longer slows you
 - [ ] Furniture in generated buildings by type + loot; more detailed 8-bit textures for all furniture and loot
 - [ ] Prestige after level 100: reset for a prestige tag + prestige skin; start with special upgrades/base items
@@ -227,11 +227,11 @@ Recommended order: 3 → 2 → 5.
 - [x] **robbery.exe: in-game phone (press Z)**: a popup phone menu with apps to buy things, sell things, lose your wanted level for a small fee, message other players, and open a full-screen map
 - [x] **robbery.exe: sprint on Q** (Dec 13, 11:47 PM): hold Q to sprint (faster run, stamina bar); Q's current special needs a new key
 - [x] **robbery.exe: arrest penalty by wanted level** (Dec 13, 11:50 PM): when arrested, a criminal loses a share of their bag based on stars. 1 star loses little to nothing, 5 stars loses the whole bag at once, and higher stars also bring bigger extra penalties (longer jail, a fine from saved cash, losing XP)
-- [ ] **robbery.exe: Most Wanted player**: the player who has killed the most civilians is marked Most Wanted, and every player sees them (on the map + a banner). While Most Wanted they can't go back to being a civilian, and safe zones don't protect them
+- [x] **robbery.exe: Most Wanted player**: the player who has killed the most civilians is marked Most Wanted, and every player sees them (on the map + a banner). While Most Wanted they can't go back to being a civilian, and safe zones don't protect them
 - [ ] **Clans**: basic clan system (create/join/leave, clan name + tag, members list, roles)
 - [ ] **Clans: shared clan base**: one base the whole clan can build, store items in and defend
 - [ ] **Clans: clan vehicles**: vehicles bought for the clan that any member can call
-- [ ] **robbery.exe: owner test panel** (Dec 13, 11:55 PM): owner-only (Damien's account, same owner check as chat moderation) dev menu with aim assist / aimbot toggles and a picker to give yourself any special item, gun, vehicle or cash for testing. Hidden and disabled for everyone else, and test-spawned items/cash don't count toward leaderboards
+- [x] **robbery.exe: owner test panel** (Dec 13, 11:55 PM): owner-only (Damien's account, same owner check as chat moderation) dev menu with aim assist / aimbot toggles and a picker to give yourself any special item, gun, vehicle or cash for testing. Hidden and disabled for everyone else, and test-spawned items/cash don't count toward leaderboards
 - [x] **robbery.exe: raid lives** (Dec 13, 11:56 PM): in raids, base guards and turrets don't arrest you; you just die and respawn at the raid entrance, with 3 lives to finish the raid (show lives on the HUD; lose all 3 and the raid fails, back to the city, no jail)
 - [x] **Auto-updating changelog popup** (done Dec 13): new entries go in rob/clog.json with a game tag; popup only shows games you've opened; first visit to a game stays quiet
 
