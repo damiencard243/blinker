@@ -25,8 +25,8 @@
 - [x] Bug: NPCs and items in your base still look like blocks in game and don't move around, harvest, deal or guard while you're there. Make Rosa/dealers/guards walk around, do their jobs and defend
 - [x] Bug/feature: players must NOT share bases; every player in a session loads their own base
 - [x] Feature: COKA, an auto-harvester for coke (does what Rosa does, but for coca → bricks → coke dealer)
-- [ ] Editor: hold-and-drag to place precisely, collision with walls and other furniture, copy + paste
-- [ ] Test raid: watch a practice raid on your own base with bots, keep sending more bots, end it whenever you want
+- [x] Editor: hold-and-drag to place precisely, collision with walls and other furniture, copy + paste
+- [x] Test raid: watch a practice raid on your own base with bots, keep sending more bots, end it whenever you want
 - [ ] Animations: carrying crates, Rosa/COKA harvesting, dealers doing deals
 - [ ] Lawyer NPC in your base
 - [ ] Hireable mercenaries: follow you, get in your vehicle, their gear + stats save, they level up and can be upgraded
