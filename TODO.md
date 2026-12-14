@@ -26,7 +26,7 @@
 - [ ] More stores on the map
 - [ ] Multiple cities (different maps) + one giant map; leaving the map edge opens an interactive map selector (big city in the middle); cops get a 1-minute-cooldown button that blocks people from leaving
 - [x] Hideout shop for special gear and raid items
-- [ ] Gun stats by gun/rarity/type/level: range + accuracy; gun levels 1-30 with fast XP for guns you can lose
+- [x] Gun stats by gun/rarity/type/level: range + accuracy; gun levels 1-30 with fast XP for guns you can lose
 - [x] Vehicle special abilities for escaping (speed boost, invisibility, stop other cars, oil slick…), better car = better ability
 - [ ] Safe cracking/house robbing only raises wanted level if a civilian sees you; civilians spawn in houses; killing a civilian in a house with the alarm off = cash bonus, alarm on = cops called
 - [ ] Cops can enter alarmed houses and the military base freely
