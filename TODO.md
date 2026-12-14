@@ -22,7 +22,7 @@
 - [ ] Base guards don't see you unless you're in front of them; smoke bomb makes them forget you
 - [ ] More base defenses, more base items, more ways to make money, more cargo types
 - [x] Motorcycles
-- [ ] Clans/gangs and gang warfare
+- [x] Clans/gangs and gang warfare
 - [ ] More stores on the map
 - [ ] Multiple cities (different maps) + one giant map; leaving the map edge opens an interactive map selector (big city in the middle); cops get a 1-minute-cooldown button that blocks people from leaving
 - [x] Hideout shop for special gear and raid items
