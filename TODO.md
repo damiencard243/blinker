@@ -1,6 +1,12 @@
 # dclol's blinker counter: to-do
 
 
+## Dec 14, 9:22-9:30 AM requests (part 39)
+- [x] All NPCs look like players and keep doing their jobs, in the base and outside
+- [x] Test raid text showing during non-test raids at the base
+- [x] Gunrunning dealer: sells crates + gunrunning gear, pries crates open for loot worth more
+- [x] Base NPCs work constantly; guards guard outside raids too
+
 ## Chat moderation (code done: run online.sql)
 - [x] `moderators` table: `user_id` (Discord account's Supabase user id), `added_by`, `added_at`
 - [x] Only dclol's account can add/remove mods (RLS: owner id hard-coded in the policy)
@@ -12,13 +18,13 @@
 - [x] Report button for everyone; reports show in the mod panel
 
 ## Wednesday (Dec 16): re-check these (all patched Dec 14, 4 AM, part 35; verify on the live site)
-- [ ] Bug: Hideout button on the robbery.exe menu goes to shooter.exe. Fully separate shooter.exe from robbery.exe
+- [x] Bug: Hideout button on the robbery.exe menu goes to shooter.exe. Fully separate shooter.exe from robbery.exe (part 39: Esc/☰ Menu → robbery menu, Leave button)
 - [ ] Bug: City map button does the same
 - [ ] Bug: Go to my base button does the same
 - [ ] Base caps: defenses max 1,000 units (each defense = 1 unit); furniture + money makers a separate cap of 100,000 units (each item = 1 unit); dealers + auto-harvesters don't count; dealers help defend the base
 - [ ] Show whether each vehicle works in a base
 - [ ] Vehicle storage room in the base: pick which vehicle to leave with or use inside the base
-- [ ] Bug: HUD says HIT CART even when the joint is selected
+- [x] Bug: HUD says HIT CART even when the joint is selected (part 39: joint drawn in hand too)
 - [ ] Bug: crates are $5k in every zone; scale with zone risk, MAX RISK crates = $250k
 - [ ] Feature: teleporter in your base to travel to cities
 - [ ] Feature: small cars + motorcycles work inside the base
