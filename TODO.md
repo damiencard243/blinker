@@ -16,8 +16,8 @@
 - [x] Inventory on I: switch weapon, repair armor, see bag loot, carts + cargo, health status; Resident Evil style grid inventories
 - [x] Car trunk inventory: stand by your car, press a key to open its cargo grid
 - [x] More loot types with rarities (common to legendary, worth more)
-- [ ] Special rooms in houses/apartments with better loot (alarmed or locked, needs a lockpick)
-- [ ] Crafting: special carts (buffs) and special weapons (lost if dropped)
+- [x] Special rooms in houses/apartments with better loot (alarmed or locked, needs a lockpick)
+- [x] Crafting: special carts (buffs) and special weapons (lost if dropped)
 - [x] No gun while you're a civilian
 - [x] Base guards don't see you unless you're in front of them; smoke bomb makes them forget you
 - [ ] More base defenses, more base items, more ways to make money, more cargo types
