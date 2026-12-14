@@ -2,6 +2,7 @@
 Live: https://damiencard243.github.io/blinker/ · Repo: damiencard243/blinker · Single file: index.html (HTML + CSS + JS)
 
 ## Core
+- **Night build part 23**: residents (0-2 unarmed civilians) spawn inside houses and apartments; taking loot in a house/apartment only raises stars and alarms when a living resident is within 220 px of you (tested: robbing an empty house kept 0★). Killing a resident with the alarm hacked off pays $500 and adds no stars; with it on, the alarm goes off (from part 9).
 - **Night build part 22**: gun levels in robbery.exe: each gun keeps its own XP (20 per NPC kill, 50 per player kill, ×2.5 for special ⭐ guns), level = 1 + √(xp/12) capped at 30 (about 40 NPC kills to level 9), each level adds 1% damage, 1% range and 1% tighter spread; the Guns tab shows 'Lv N' on owned guns.
 - **Night build part 21**: stealth: calm (not yet alarmed) building guards only pick you as a target inside a ~120° cone in front of them and within 170 px (tested: standing right behind a guard = no damage; once alerted they shoot normally). Smoke bomb in robbery.exe: guards/cops within 400 px reset (alert off unless they're raid/base guards, route cleared) and for 6 s guards/cops can't target you beyond 60 px.
 - **Night build part 20**: gang warfare in online robbery.exe rooms: each player broadcasts their clan tag every 8 s ('ctag' room event), tags show as [TAG] before names, damage between members of the same clan is blocked, and killing a member of a different clan pays $2,000 + a ⚔ feed line.

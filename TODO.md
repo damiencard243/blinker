@@ -28,7 +28,7 @@
 - [x] Hideout shop for special gear and raid items
 - [x] Gun stats by gun/rarity/type/level: range + accuracy; gun levels 1-30 with fast XP for guns you can lose
 - [x] Vehicle special abilities for escaping (speed boost, invisibility, stop other cars, oil slick…), better car = better ability
-- [ ] Safe cracking/house robbing only raises wanted level if a civilian sees you; civilians spawn in houses; killing a civilian in a house with the alarm off = cash bonus, alarm on = cops called
+- [x] Safe cracking/house robbing only raises wanted level if a civilian sees you; civilians spawn in houses; killing a civilian in a house with the alarm off = cash bonus, alarm on = cops called
 - [ ] Cops can enter alarmed houses and the military base freely
 - [x] Killing cops pays cash but raises wanted level
 - [x] $10,000 upgrade: bag weight no longer slows you
