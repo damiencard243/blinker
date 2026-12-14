@@ -59,8 +59,8 @@
 - [ ] Armored truck ($10M): immune to damage, huge trunk
 - [ ] Police-only cars, guns and tools
 - [ ] Seamless city-to-city transitions
-- [ ] Weed grows while offline; carts in packs of 5/10/20 worth $5k/$10k/$20k; raw weed sells for 10% more; growing costs 5% of the price
-- [ ] $1M vaults: Cart Factory, bank, art gallery (all three become map-like)
+- [x] Weed grows while offline; carts in packs of 5/10/20 worth $5k/$10k/$20k; raw weed sells for 10% more; growing costs 5% of the price
+- [x] $1M vaults: Cart Factory, bank, art gallery (all three become map-like)
 - [ ] Map-like buildings: apartments, big grocery stores, police station (smaller), art gallery, player homes via upgrades
 - [ ] Better base editor: exact grid placement, real textures on the grid, arrow keys to move/rotate (removing items refunds 100%: done)
 - [ ] Updated textures for base defenses, building contents and map to match the new style
