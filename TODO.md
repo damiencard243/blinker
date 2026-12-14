@@ -136,6 +136,13 @@ Recommended order: 3 → 2 → 5.
   - [ ] Ideas: heists with friends (bank vault needs 2 players), cop dispatch radio, more interiors, a garage to store vehicles, visiting other players' bases
 - [x] Drift / handbrake (Space) for cars in every shooter.exe mode
 
+- [ ] **robbery.exe raidable bases** (requested Dec 13, 11:25 PM)
+  - [ ] Bases can be raided by other players, but only if the base owner switches raiding on
+  - [ ] Base defenses (turrets, cameras / alarms, reinforced doors, guard bots, traps) the owner buys and places
+  - [ ] Bigger base on the inside than the outside (a small garage door in the city leads into a big multi-room base)
+  - [ ] A raid menu / area where people can find a random raid-enabled base to attack (needs bases saved online so others can load them)
+  - [ ] Rewards + protection rules: raiders steal part of the stash (cash, weed, carts), owner gets a warning, cooldown between raids on the same base
+
 ## At the end (after everything else)
 - [ ] **My own game server** for online play, so big battles aren't limited to 10 real players. Right now online games run through Supabase Realtime (free plan: about 100 messages a second and 200 connections for the whole site), which is why 50 v 50 / 100 v 100 are capped at 10 real players. Plan: a small Node.js + WebSocket server (Fly.io / Railway / a VPS) that runs the match itself (server-authoritative), sends each player only what's near them, and packs updates into binary; keep Supabase for accounts, saves and leaderboards. Then raise the cap to 100 / 200.
 
