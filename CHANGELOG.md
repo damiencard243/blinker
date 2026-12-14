@@ -2,6 +2,8 @@
 Live: https://damiencard243.github.io/blinker/ · Repo: damiencard243/blinker · Single file: index.html (HTML + CSS + JS)
 
 ## Core
+- **robbery.exe own menu** (Dec 13, 11:37 PM): clicking robbery.exe opens its own title menu, not shooter.exe, with its own matchmaking: Play solo, Quick match (shows public rooms + players), Host a private room, Join with a code. × goes back to the Vapor Frenzy menu. Civilians no longer shoot at you.
+- **In-game changelog**: robbery.exe has a 📰 News tab (and the latest 3 updates on its menu); Vapor Frenzy's shooter.exe panel has a 📰 What's new button.
 - **What's new popup** (Dec 13): after an update, a Win95 popup lists only the changes for the games you actually play (Vapor Frenzy, robbery.exe, Games, Lite) plus site-wide news. It tracks what you've seen in your browser, so each update shows once.
 - Win95 / vaporwave look, taskbar pages (Home, Rip, Stats, Shelf, Geek Bar, Puffco, Extras, Settings, Concepts, Games), maximize/fullscreen windows.
 - Cart counter: heating cart, hold-to-rip, 2s/5s presets, auto-rip timer, smoke tiers at 5/10/15/20s, Ultra Haze full-screen pixel smoke, 500-hit oil level.
