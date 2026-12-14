@@ -1,6 +1,9 @@
 # dclol's blinker counter: to-do
 
 
+## Dec 14, 10:21 AM (part 48)
+- [x] Base NPCs walk too far from their spawns when not working
+
 ## Dec 14, 10:18 AM (part 47)
 - [x] Separate maps inside houses, player bases and buildings (not the city map)
 
