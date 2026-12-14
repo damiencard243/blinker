@@ -2,6 +2,7 @@
 Live: https://damiencard243.github.io/blinker/ · Repo: damiencard243/blinker · Single file: index.html (HTML + CSS + JS)
 
 ## Core
+- **Part 53**: owner test panel 💵 Money row: +$100k / +$1M / +$10M / +$100M / +$1B / +$10B, -$1B, exact amount box (Set cash / Add, commas OK, cap $1 quadrillion), Cash to $0, Fill / Empty my bag, +64 weed + 32 coca leaves + 32 bricks + 64 gun crates, +1,000 carts, Collect 8 h of base income now. Owner-only like the rest of the panel; using it still marks the save as a test save (no leaderboard posts).
 > **robbery.exe Update 0.1** (Dec 13-14, 2026): everything built for robbery.exe on Dec 13 and 14 (the night build parts 1-38 and parts 39-52 below) is the 0.1 update. The in-game Changelog groups it under "Update 0.1"; entries added after Dec 14 go under 0.2 unless they set their own version (`v` in the changelog entry).
 
 - **Part 52**: in-game changelog: robbery.exe's 📰 News tab is now 📰 Changelog, listing every robbery.exe entry (161 so far) grouped by day, newest first, NEW badges for entries added since your last look, and a live search box; Vapor Frenzy updates sit in a collapsible section below. Phone → News shows the latest 8 plus a Full changelog button. Works in the in-game panel while you play.
