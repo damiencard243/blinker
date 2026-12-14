@@ -4483,6 +4483,7 @@ $('tr-ctl').hidden=EDIT;
   let last=0;
   function loop(now){const dt=Math.min(.05,(now-last)/1000||0);last=now;if(!$('sxwin').hidden&&pageId()==='p-vf'){if(!(window.vfPaused||lobbyOn)||mode==='online')step(dt);draw()}requestAnimationFrame(loop)}
   /* ---- online ---- */
+  const ROOMMAX=200;
   const net={room:null,ch:null,players:[],sendT:0,get myId(){return myId},
     host(){return this.room&&this.players.length&&this.players[0].id===myId},
     who(){let id='';try{id=sessionStorage.getItem('sx-id')}catch(e){}if(!id){id='s'+Math.random().toString(36).slice(2,9);try{sessionStorage.setItem('sx-id',id)}catch(e){}}
@@ -4492,14 +4493,14 @@ $('tr-ctl').hidden=EDIT;
       if(!this.room){box.innerHTML=`<div class="row"><button id="sn-new">Make room</button><input id="sn-code" maxlength="4" placeholder="CODE" aria-label="Room code" style="width:7em;text-transform:uppercase"><button id="sn-join">Join</button></div><p class="note" id="sn-msg">Up to 12 players. The host picks the map, mode and rules; bots can fill the room.</p>`;
         $('sn-new').onclick=()=>this.join(Array.from({length:4},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.random()*24|0]).join(''));
         $('sn-join').onclick=()=>{const v=$('sn-code').value.trim().toUpperCase();if(/^[A-Z]{4}$/.test(v))this.join(v);else $('sn-msg').textContent='Codes are 4 letters.'};return}
-      box.innerHTML=`<div class="row"><b>Room ${this.room}</b><button id="sn-copy">Copy code</button><button id="sn-leave">Leave</button></div><div>${this.players.map((p,i)=>`<span style="display:inline-block;margin:2px 8px 2px 0"><b style="color:${COLORS16[i%16]};text-shadow:1px 1px 0 #000">■</b> ${esc(p.name)}${i===0?' (host)':''}${p.id===myId?' (you)':''}${vfModBtns(p.id,myId)}</span>`).join('')}</div>
-        <p class="note">${this.host()?'You\'re the host: pick the map, mode, bots and rules, then press START.':'Waiting for the host to start.'}</p>`;
+      box.innerHTML=`<div class="row"><b>Room ${this.room}</b><button id="sn-copy">Copy code</button><button id="sn-leave">Leave</button></div><div><b>${this.players.length} player${this.players.length===1?'':'s'}</b>${this.players.length>24?' (first 24 shown)':''}<br>${this.players.slice(0,24).map((p,i)=>`<span style="display:inline-block;margin:2px 8px 2px 0"><b style="color:${COLORS16[i%16]};text-shadow:1px 1px 0 #000">■</b> ${esc(p.name)}${i===0?' (host)':''}${p.id===myId?' (you)':''}${vfModBtns(p.id,myId)}</span>`).join('')}</div>
+        <p class="note">${this.host()?'You\'re the host: pick the map, mode, bots and rules, then press START.':'Waiting for the host to start.'} Up to 12 players in normal modes; 50 v 50 holds 100 real players and 100 v 100 holds 200, with bots filling every empty spot. More than 12 in the room switches the match to 50 v 50 (or 100 v 100 past 100).</p>`;
       $('sn-leave').onclick=()=>{this.leave();phase='idle';P=[];ui()};$('sn-copy').onclick=()=>{try{navigator.clipboard.writeText(this.room)}catch(e){}}},
     join(code){if(window.vfJoinBlocked&&vfJoinBlocked(code))return;this.leave();const me0=this.who();this.room=code;this.t=Date.now();
       const ch=sb.channel('sx-'+code,{config:{broadcast:{self:false},presence:{key:me0.id}}});this.ch=ch;window.vfNet=this;
       ch.on('broadcast',{event:'chat'},({payload:q})=>window.vfChatIn&&vfChatIn(q,this));ch.on('broadcast',{event:'kick'},({payload:q})=>window.vfKickIn&&vfKickIn(q,this));
       ch.on('presence',{event:'sync'},()=>{const all=Object.values(ch.presenceState()).map(a=>a[0]).filter(Boolean).sort((a,b)=>a.t-b.t||(a.id<b.id?-1:1));
-          if(all.findIndex(p=>p.id===myId)>=12){this.leave();$('sx-net').innerHTML='<p class="note">That room is full (12 players).</p>';return}this.players=all.slice(0,12);
+          if(all.findIndex(p=>p.id===myId)>=ROOMMAX){this.leave();$('sx-net').innerHTML='<p class="note">That room is full ('+ROOMMAX+' players).</p>';return}this.players=all.slice(0,ROOMMAX);
           P.forEach(p=>{if(p.remote&&!p.npc&&!this.players.some(q=>q.id===p.id))p.dead=true,p.rsp=1e9,p.gone=1});ui()})
         .on('broadcast',{event:'start'},({payload:q})=>{if(this.host()||!q)return;this.apply(q)})
         .on('broadcast',{event:'st'},({payload:q})=>this.st(q))
@@ -4517,7 +4518,8 @@ $('tr-ctl').hidden=EDIT;
         .subscribe(s=>{if(s==='SUBSCRIBED')ch.track(Object.assign(me0,{t:this.t}));else if(s==='CHANNEL_ERROR'||s==='TIMED_OUT'){this.room=null;$('sx-net').innerHTML='<p class="note">Couldn\'t connect. Try again.</p>'}});ui()},
     leave(){if(this.ch){try{this.ch.untrack();sb.removeChannel(this.ch)}catch(e){}}this.ch=null;this.room=null;this.players=[]},
     send(ev,p){if(this.ch)this.ch.send({type:'broadcast',event:ev,payload:p})},
-    start(){if(!this.host())return;const rl=Object.assign(rulesFromMap(),{mode:$('sx-mode').value}),roster=this.players.map((p,i)=>{const cl=clsOk(p.cls|0,p.id)?p.cls|0:0;return {id:p.id,name:p.name,cls:cl,gun:okG(cl,p.gun|0),tool:okT(cl,p.tool|0),skin:okSk(p.skin|0),team:i%2}});
+    start(){if(!this.host())return;const n0=this.players.length;let md=$('sx-mode').value;if(n0>100&&md!=='big100')md='big100';else if(n0>12&&!BIGN(md))md='big50';if(md!==$('sx-mode').value){$('sx-mode').value=md;rules.mode=md;msg=n0+' PLAYERS: SWITCHED TO '+MODES[md].toUpperCase();msgT=2.5}
+      const rl=Object.assign(rulesFromMap(),{mode:md}),roster=this.players.map((p,i)=>{const cl=clsOk(p.cls|0,p.id)?p.cls|0:0;return {id:p.id,name:p.name,cls:cl,gun:okG(cl,p.gun|0),tool:okT(cl,p.tool|0),skin:okSk(p.skin|0),team:i%2}});
       if($('sx-fill').checked&&!BIGN(rl.mode))for(let i=0;roster.length<Math.min(12,this.players.length+botN);i++){const al=allowed();const ci=CLS.findIndex(x=>x.k===al[i%al.length]);roster.push({id:'sb'+i,name:'unknown',bot:1,cls:ci,gun:i%CLS[ci].guns.length,tool:i%CLS[ci].tools.length,skin:i%4,o:i%3,team:roster.length%2})}
       rl.jme=$('sxr-jme')&&$('sxr-jme').checked?1:0;modeRoster(roster,rl,()=>'unknown');roster.forEach(p=>{if(p.bot&&/^b\d/.test(p.id))p.id='s'+p.id});
       const big=BIGN(rl.mode),d=mlist()[mapI],def=big||d.gen!=null&&!d.walls?null:mapAt(mapI);const q={m:mapI,gen:d.gen,big,def:def?{n:def.n,w:def.w,h:def.h,floor:def.floor,wall:def.wall,walls:def.walls,spawns:def.spawns,cars:def.cars,zone:def.zone,adv:def.adv}:null,rules:rl,roster};
@@ -4534,7 +4536,7 @@ $('tr-ctl').hidden=EDIT;
     bpk(p){return [p.id,Math.round(p.x),Math.round(p.y),Math.round(p.a*100),Math.round(p.hp),p.cls,p.gun|0,p.dead?1:0,p.team,p.v?1:0,p.kills,p.deaths,p.mhp|0,p.o|0,p.car,p.car>=0&&cars[p.car]?Math.round(cars[p.car].a*100):0,p.car>=0&&cars[p.car]?Math.round(cars[p.car].v):0]},
     bst(b){if(!Array.isArray(b))return;const p=P.find(x=>x.id===String(b[0]));if(!p||!p.remote)return;const cr=b[14]>=0?cars[b[14]]:null;this.st({i:b[0],x:b[1],y:b[2],a:b[3]/100,hp:b[4],c:b[5],gn:b[6],d:b[7],tm:b[8],v:b[9],k:b[10],de:b[11],mh:b[12],o:b[13],car:b[14],cx:b[1],cy:b[2],ca:b[15]/100,cv:b[16],ch:cr?cr.hp:220,sk:0,tl:0})},
     shot(o){(this.sq=this.sq||[]).push(o);if(this.sq.length>60)this.flush()},flush(){if(this.sq&&this.sq.length){this.send('shs',{a:this.sq});this.sq=[]}},
-    tick(dt){this.fT=(this.fT||0)-dt;if(this.fT<=0){this.fT=.04;this.flush()}this.sendT-=dt;if(this.sendT>0)return;this.sendT=.08;const m=me();if(m)this.send('st',this.pk(m));
+    tick(dt){const H=this.players.length;this.fT=(this.fT||0)-dt;if(this.fT<=0){this.fT=H>40?.2:H>12?.12:.04;this.flush()}this.sendT-=dt;if(this.sendT>0)return;this.sendT=H>60?.33:H>24?.2:H>12?.14:.08;const m=me();if(m)this.send('st',this.pk(m));
       this.bT=(this.bT||0)-.08;if(this.host()&&this.bT<=0){const bots=P.filter(p=>p.bot&&!p.remote);this.bT=bots.length>40?.24:0;if(bots.length)this.send('bots',{b:bots.map(p=>this.bpk(p))});this.scT=(this.scT||0)-.08;if(this.scT<=0){this.scT=1;this.send('sc',{s:score,t:+T.toFixed(1)})}}}};
   /* ---- map editor ---- */
   const ed={d:null,tool:'wall',drag:null,
@@ -4649,8 +4651,10 @@ $('tr-ctl').hidden=EDIT;
   VFMAPS.shooter={label:'shooter.exe maps',max:20,mine:MYM,ok:okSX,official:L=>{OFFS.length=0;L.forEach(d=>OFFS.push(d));opts()},
     play(i){if(window.vfGo)vfGo('sx','sx');setMap(RECIPES.length+i);opts()},playOff(i){if(window.vfGo)vfGo('sx','sx');setMap(RECIPES.length+MYM().length+i);opts()}};
   addEventListener('pagehide',()=>net.leave());
-  let mmT=20;setInterval(()=>{if(!window.sxMM||mode!=='online'){mmT=20;return}if(!net.room)return;if(!net.host()){window.sxMM=false;return}if(phase!=='idle'&&phase!=='done'){window.sxMM=false;return}
-    mmT--;msg='QUICK MATCH: STARTING IN '+mmT+'s ('+net.players.length+'/12)';msgT=1.2;if(mmT<=0||net.players.length>=12){window.sxMM=false;mmT=20;$('sx-fill').checked=true;net.start()}},1000);
+  let mmT=-1;setInterval(()=>{if(!window.sxMM||mode!=='online'){mmT=-1;return}if(!net.room)return;if(!net.host()){window.sxMM=false;return}if(phase!=='idle'&&phase!=='done'){window.sxMM=false;return}
+    const bm=window.sxMMmode||'',cap=bm==='big100'?200:bm==='big50'?100:12;if(mmT<0)mmT=bm?45:20;if(bm){$('sx-mode').value=bm;rules.mode=bm}
+    mmT--;msg='QUICK MATCH: STARTING IN '+mmT+'s ('+net.players.length+'/'+cap+')';msgT=1.2;if(mmT<=0||net.players.length>=cap){window.sxMM=false;mmT=-1;$('sx-fill').checked=true;net.start()}},1000);
+  window.sxModeNow=()=>mode==='online'&&BIGN(rules.mode)?rules.mode:'';
   let wasOwner=false;setInterval(()=>{if(MOD.owner!==wasOwner){wasOwner=MOD.owner;clsUI();lobbyUI()}},1500);
   window.sxQuick=m=>{$('sx-mode').value=m;rules.mode=m;if(mode!=='bots'){$('sx-vmode').value='sx';$('sx-vmode').dispatchEvent(new Event('change'))}startBots()};
   opts();setMap(0);ui();requestAnimationFrame(loop);
@@ -4897,10 +4901,11 @@ $('tr-ctl').hidden=EDIT;
     if(mtab==='community'){window.commUI&&commUI();return}
     if(mtab==='sx'){const st=(S.games.sx)||{k:0,d:0,w:0,best:0};$('vfm-list').innerHTML=`<div class="sx-hero"><h3>SHOOTER.EXE</h3><p>The main Vapor Frenzy game. Top-down arena shooter: 9 classes (3 to unlock) with several guns, tools (F) and specials (Q) each, gun skins, drivable cars you can shoot out of, 20 maps, Geek Bar + cart power-ups, and <b>V to hit your cart</b> (even while running).</p>
       <div class="row"><button data-sxl="sx" class="sx-big">▶ PLAY: CLASS, LOADOUT + MODES</button><button data-sxl="sxon">Online room (up to 12)</button><button data-qm="sx/sxon" class="sx-qm">⚡ Quick match online</button></div>
+      <div class="row"><small>Big online battles:</small><button data-qm="sx/sxon/big50">⚡ 50 v 50 quick match</button><button data-qm="sx/sxon/big100">⚡ 100 v 100 quick match</button></div>
       <div class="row"><small>Quick play:</small><button data-sxq="ffa">Free-for-All</button><button data-sxq="tdm">Team Deathmatch</button><button data-sxq="zone">Zone</button><button data-g="sx" data-s="sxedit">Map editor</button></div>
       <p>Your stats: ${st.k|0} kills · ${st.d|0} deaths · ${st.w|0} wins · best streak ${st.best|0}</p><div id="sx-board" class="cm-card"><b>SHOOTER.EXE · most kills in one match</b><small>Loading…</small></div></div>`;setTimeout(()=>window.sxBoard&&sxBoard($('sx-board')),0);return}
     if(mtab==='boards'){setTimeout(()=>window.sxBoard&&sxBoard($('sx-board')),0);$('vfm-list').innerHTML=`<h3>Leaderboards</h3><div id="sx-board" class="cm-card" style="grid-column:1/-1"><b>SHOOTER.EXE · most kills in one match</b><small>Loading…</small></div><button class="vfm-i" data-board="1"><b>Racing best laps</b><small>Online best laps per track and speed</small></button><button class="vfm-i" data-board="1"><b>Bumper cars</b><small>Points, bumps and survival time</small></button><button class="vfm-i" data-lap="1"><b>This track's laps</b><small>Opens the lap list for the track you're on (Options)</small></button>`;return}
-    const QM=mtab==='multi'?`<h3>⚡ Random matchmaking</h3><div class="vfm-qm">${Object.keys(QMAX).map(k=>`<button data-qm="${k}">⚡ ${NAMES[k]||k}</button>`).join('')}</div><p class="note" style="grid-column:1/-1">Puts you in an open room for that mode with other players, or opens a new one that others can find. Logged out players show as "unknown".</p>`:'';
+    const QM=mtab==='multi'?`<h3>⚡ Random matchmaking</h3><div class="vfm-qm">${Object.keys(QMAX).map(k=>`<button data-qm="${k}">⚡ ${QLBL[k]||NAMES[k]||k}</button>`).join('')}</div><p class="note" style="grid-column:1/-1">Puts you in an open room for that mode with other players, or opens a new one that others can find. Logged out players show as "unknown".</p>`:'';
     $('vfm-list').innerHTML=QM+ITEMS[mtab].map(([h,l])=>`<h3>${h}</h3>`+l.map(([g,sb,n,d,o])=>`<button class="vfm-i ${g===tab&&sb===cur[g]&&started&&!o?'cur':''}" data-g="${g}" data-s="${sb}" ${o?'data-o="1"':''}><b>${n}</b><small>${d}</small></button>`).join('')).join('')}
   function menu(on){window.vfMenuOpen=on;$('vf-menu').hidden=!on;window.vfPaused=on&&!isOnline();
     $('vfm-resume').hidden=!started;if(on){list();setTimeout(()=>{const b=$('vf-menu').querySelector('.vfm-i.cur')||$('vf-menu').querySelector('.vfm-tabs .on');b&&b.focus()},0)}}
@@ -4926,19 +4931,20 @@ $('tr-ctl').hidden=EDIT;
   window.vfMusicNow=()=>{if(S.gameMusic===false){vfMusicOff();return}vfMusic(started?MKEY[tab]||'menu':'menu')};
   window.vfShow=()=>{GAME=MODES[tab].p;if(!started)menu(true);setTimeout(vfMusicNow,0)};
   /* ---- live player count + random matchmaking (one presence channel for the whole Vapor Frenzy tab) ---- */
-  const QMAX={'sx/sxon':12,'race/online':8,'bump/bumpon':8,'bump/royaleon':16,'duel/online':2,'brawl/brawlon':4,'lava/lavaon':4,'ctf/ctfon':4,'soccer/socceron':8,'tag/tagon':8,'koth/kothon':8,'pizza/pizzaon':8,'tanks/tankson':8,'tron/tronon':16,'snake/snakeon':16};
+  const QMAX={'sx/sxon':12,'sx/sxon/big50':100,'sx/sxon/big100':200,'race/online':8,'bump/bumpon':8,'bump/royaleon':16,'duel/online':2,'brawl/brawlon':4,'lava/lavaon':4,'ctf/ctfon':4,'soccer/socceron':8,'tag/tagon':8,'koth/kothon':8,'pizza/pizzaon':8,'tanks/tankson':8,'tron/tronon':16,'snake/snakeon':16};
+  const QLBL={'sx/sxon/big50':'shooter.exe 50 v 50 (100 players)','sx/sxon/big100':'shooter.exe 100 v 100 (200 players)'};
   const PRE={tr:'tn',fe:'fn',gd:'gn',sx:'sn'};let live=null,liveKey='',liveAll=[];
   const sid=(()=>{let v='';try{v=sessionStorage.getItem('vf-sid')}catch(e){}if(!v){v='v'+Math.random().toString(36).slice(2,10);try{sessionStorage.setItem('vf-sid',v)}catch(e){}}return v})();
-  function liveState(){const n=window.vfNet,k=tab+'/'+cur[tab],on=pageId()==='p-vf'&&started&&document.visibilityState==='visible';
+  function liveState(){const n=window.vfNet,bm=tab==='sx'&&window.sxModeNow&&sxModeNow(),k=tab+'/'+cur[tab]+(bm?'/'+bm:''),on=pageId()==='p-vf'&&started&&document.visibilityState==='visible';
     return {t:Date.now(),on:on?1:0,q:on&&n&&n.room&&QMAX[k]?k:'',room:on&&n&&n.room||'',n:on&&n&&n.players?n.players.length:0,h:on&&n&&n.room&&n.host&&n.host()?1:0}}
   function liveUI(){const L=liveAll.filter(s=>s.on),rooms=L.filter(s=>s.room).length;const el=$('vfm-live');if(el)el.textContent=typeof sb==='undefined'||!sb?'':`● ${L.length} playing now${rooms?` · ${rooms} in online rooms`:''}`}
   function liveTick(){if(typeof sb==='undefined'||!sb)return;if(!live){live=sb.channel('vf-live',{config:{presence:{key:sid}}});
       live.on('presence',{event:'sync'},()=>{liveAll=Object.values(live.presenceState()).map(a=>a[0]).filter(Boolean);liveUI()}).subscribe(s=>{if(s==='SUBSCRIBED'){live.ok=1;liveKey=''}})}
     if(!live.ok)return;const st=liveState(),k=JSON.stringify(Object.assign({},st,{t:0}));if(k!==liveKey){liveKey=k;try{live.track(st)}catch(e){}}}
   setInterval(liveTick,3000);setTimeout(liveTick,500);
-  function quick(key){const [g,sb2]=key.split('/'),m=MODES[g];if(!m)return;pick(g,sb2);started=true;hud();menu(false);setOpts(true);vfMusicNow();
+  function quick(key){const [g,sb2,bm]=key.split('/'),m=MODES[g];if(!m)return;if(g==='sx')window.sxMMmode=bm||'';pick(g,sb2);started=true;hud();menu(false);setOpts(true);vfMusicNow();
     const open=liveAll.filter(s=>s.on&&s.q===key&&s.room&&s.h&&s.n<(QMAX[key]||8)&&s.room!==(window.vfNet&&window.vfNet.room)).sort((a,b)=>b.n-a.n)[0],pre=PRE[m.p];
-    if(m.p==='sx')window.sxMM=!open;
+    if(m.p==='sx'){window.sxMM=!open;if(open&&bm){}}
     setTimeout(()=>{if(open){const c0=$(pre+'-code'),j=$(pre+'-join');if(c0&&j){c0.value=open.room;j.click()}}else{const nb=$(pre+'-new');if(nb)nb.click()}
       $('vf-now').textContent=open?`Quick match: joined room ${open.room}`:'Quick match: opened a room, waiting for players…'},350)}
   /* time played in each kind of game (unlocks shooter.exe classes) */
