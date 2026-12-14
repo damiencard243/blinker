@@ -2,6 +2,7 @@
 Live: https://damiencard243.github.io/blinker/ · Repo: damiencard243/blinker · Single file: index.html (HTML + CSS + JS)
 
 ## Core
+- **What's new popup** (Dec 13): after an update, a Win95 popup lists only the changes for the games you actually play (Vapor Frenzy, robbery.exe, Games, Lite) plus site-wide news. It tracks what you've seen in your browser, so each update shows once.
 - Win95 / vaporwave look, taskbar pages (Home, Rip, Stats, Shelf, Geek Bar, Puffco, Extras, Settings, Concepts, Games), maximize/fullscreen windows.
 - Cart counter: heating cart, hold-to-rip, 2s/5s presets, auto-rip timer, smoke tiers at 5/10/15/20s, Ultra Haze full-screen pixel smoke, 500-hit oil level.
 - Cart skins: Vapor, Classic 510, Gold, White AIO. Geek Bar page. Puffco page: profiles, temps, session timer, boost, stealth, lantern; Peak Pro skins (Onyx, Plasma, Glacier, Daybreak) and Core (Black, Pine).

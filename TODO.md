@@ -149,7 +149,8 @@ Recommended order: 3 → 2 → 5.
   - [x] More upgrades for characters (more levels for health / armor / speed / lockpick, plus new ones: e.g. stamina sprint, faster reload, more trunk space, cheaper seeds, faster grow time, better dealer prices, shorter jail time, cop: longer siren / bigger arrest bonus)
   - [x] Many more character skins for both criminals and cops (outfits, hats, masks, police uniforms), unlocked by level and money
 
-- [ ] **Auto-updating changelog popup** (requested Dec 13, 11:32 PM): when you open the site (or a game), a popup lists what's new since your last visit, filtered to the games you actually play (track play time per game + a 'last seen version' in the save; each CHANGELOG entry tagged with its game + date)
+- [x] **Auto-updating changelog popup** (done Dec 13): new entries go in rob/clog.json with a game tag; popup only shows games you've opened; first visit to a game stays quiet
+- [ ] ~~old note~~ **Auto-updating changelog popup** (requested Dec 13, 11:32 PM): when you open the site (or a game), a popup lists what's new since your last visit, filtered to the games you actually play (track play time per game + a 'last seen version' in the save; each CHANGELOG entry tagged with its game + date)
 
 ## At the end (after everything else)
 - [ ] **My own game server** for online play, so big battles aren't limited to 10 real players. Right now online games run through Supabase Realtime (free plan: about 100 messages a second and 200 connections for the whole site), which is why 50 v 50 / 100 v 100 are capped at 10 real players. Plan: a small Node.js + WebSocket server (Fly.io / Railway / a VPS) that runs the match itself (server-authoritative), sends each player only what's near them, and packs updates into binary; keep Supabase for accounts, saves and leaderboards. Then raise the cap to 100 / 200.

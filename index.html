@@ -1730,6 +1730,7 @@ $('snav').innerHTML=PAGES.map(([k,n])=>`<button role="menuitem" data-go="${k}">$
   `<hr><button role="menuitem" id="smmusic" class="mtoggle">${ic('extras')}<span>Music: On</span></button><button role="menuitem" id="smss">${ic('ss')}Screensaver</button><button role="menuitem" class="fsbtn">${ic('fs')}Fullscreen</button><hr><button role="menuitem" id="smoff">${ic('off')}Shut Down…</button>`;
 document.querySelectorAll('#snav .fsbtn').forEach(b=>{b.addEventListener('click',()=>{closeStart();fsToggle()})});
 function show(p){
+  window.blkPlay&&setTimeout(()=>blkPlay(p),0);
   if(!PAGES.some(x=>x[0]===p))p='home';
   if(window.LITE&&p!=='rip'&&p!=='geek')p='rip';
   stop();setMax(false);setWinMax(null);
@@ -4859,7 +4860,7 @@ $('tr-ctl').hidden=EDIT;
       for(let k=0;k<4;k++){const s=m.spawns[(k*7+3)%m.spawns.length];npc({x:s[0],y:s[1],name:'Dealer',cls:CRI,gun:0,team:2,civ:1,dealer:1,col:'#3cff9a'})}
       const [mx,my]=m.mil;for(let k=0;k<6;k++)npc({x:mx+100+k*90,y:my+60+(k%2)*900,name:'Soldier',cls:COPI,gun:6,team:1,col:'#4a5a3a',guard:1,mhp:160,mil:1})}}
   /* ---- start / stop ---- */
-  function robStart(){const s=RS(),side=s.side,d=RSd();rules=Object.assign({},DEF_RULES,{mode:'rob',score:0,time:0,vape:1,cars:1});runMode='rob';AREAS={};AR='';stars=0;bag=0;heavy=0;jailT=0;sessStart=d.earned|0;robOn=true;
+  function robStart(){const s=RS(),side=s.side,d=RSd();rules=Object.assign({},DEF_RULES,{mode:'rob',score:0,time:0,vape:1,cars:1});runMode='rob';AREAS={};AR='';stars=0;bag=0;heavy=0;jailT=0;sessStart=d.earned|0;robOn=true;window.blkPlay&&blkPlay('rob');
     const ci=side?COPI:CRI,g=d.own.includes(d.g)?d.g:d.own[0];M=areaGet('w').M;
     const r=[{id:mode==='online'?myId:'me',name:mode==='online'?net.who().name:cName().slice(0,12),cls:ci,gun:g,tool:0,skin:mySkin(),o:myOut(ci),cs:myCar(),team:side}];if(mode!=='online')myId='me';
     begin(r,rules);phase='go';cd=0;const m=me();m.ar='w';homeSpot();m.inv=2;robUp(m)}
@@ -5522,5 +5523,18 @@ renderHome();
 let h0='';try{h0=location.hash.slice(1)}catch(e){}show(h0||'home');
 }
 </script>
-</body>
+<style>#clog{position:fixed;right:14px;bottom:54px;z-index:99999;width:min(360px,92vw);background:#c0c0c0;border:2px outset #fff;font:12px "MS Sans Serif",Tahoma,sans-serif;color:#000;box-shadow:4px 4px 0 #0006}#clog .t{background:linear-gradient(90deg,#ff6ad5,#8c1eff);color:#fff;font-weight:bold;padding:3px 6px;display:flex;justify-content:space-between}#clog .t button{font:inherit;padding:0 6px}#clog ul{margin:6px;padding:6px 6px 6px 22px;background:#fff;border:2px inset #fff;max-height:240px;overflow:auto}#clog li{margin:3px 0}#clog button{font:inherit;padding:1px 10px;min-width:0;width:auto;height:auto;box-shadow:none}#clog .t button{padding:0 5px;line-height:14px}#clog small{color:#555}#clog .g{display:inline-block;background:#000080;color:#fff;padding:0 4px;margin-right:4px;font-size:10px}#clog .b{text-align:right;padding:0 6px 6px}</style>
+<script>(()=>{const CLOG=[{"id": 1, "g": "vf", "d": "2026-12-13", "t": "shooter.exe: loadouts, classes and 50 v 50 / 100 v 100 quick match"}, {"id": 2, "g": "vf", "d": "2026-12-13", "t": "Drift / handbrake: hold Space in any shooter.exe car"}, {"id": 3, "g": "rob", "d": "2026-12-13", "t": "robbery.exe is here: free-roam robbing, cops vs criminals, online"}, {"id": 4, "g": "rob", "d": "2026-12-13", "t": "100 guns per side, more vehicles, cargo crates, grow + pack, dealers, casino roulette"}, {"id": 5, "g": "rob", "d": "2026-12-13", "t": "Level cap 100, bag upgrades up to $1M, 11 upgrades, 15 new skins"}, {"id": 6, "g": "rob", "d": "2026-12-13", "t": "Raids: Raid board in the Hideout, rival bases with turrets + guards, bigger-inside base, base defenses"}, {"id": 7, "g": "site", "d": "2026-12-13", "t": "New: this What's new popup only shows updates for the games you play"}],GN={site:'Site',vf:'Vapor Frenzy',rob:'robbery.exe',games:'Games',rip:'Lite'};
+const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},S=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+function pop(list,title){if(!list.length)return;let w=document.getElementById('clog');if(!w){w=document.createElement('div');w.id='clog';document.body.appendChild(w)}
+ w.innerHTML='<div class="t"><span>📰 '+esc(title)+'</span><button aria-label="Close">×</button></div><ul>'+list.slice().reverse().map(e=>'<li><span class="g">'+esc(GN[e.g]||e.g)+'</span>'+esc(e.t)+' <small>'+esc(e.d)+'</small></li>').join('')+'</ul><div class="b"><button>OK</button></div>';
+ w.querySelectorAll('button').forEach(b=>b.onclick=()=>w.remove())}
+function check(g,force){const seen=J('blk-seen',{}),mine=CLOG.filter(e=>e.g===g),max=mine.reduce((a,e)=>Math.max(a,e.id),0);
+ if(seen[g]==null&&!force){seen[g]=max;S('blk-seen',seen);return}const nw=mine.filter(e=>e.id>(seen[g]||0));seen[g]=max;S('blk-seen',seen);if(nw.length)pop(nw,"What's new in "+(GN[g]||g))}
+window.blkPlay=g=>{if(g==='home'||!g)return;if(g==='vf'||g==='rob'||g==='rip'||g==='games'){const p=J('blk-played',{});p[g]=1;S('blk-played',p);check(g)}};
+window.blkNews=()=>{const p=J('blk-played',{});pop(CLOG.filter(e=>e.g==='site'||p[e.g]).slice(-12),"What's new for you")};
+setTimeout(()=>{const p=J('blk-played',{}),seen=J('blk-seen',{}),nw=[];
+ ['site'].concat(Object.keys(p)).forEach(g=>{const mine=CLOG.filter(e=>e.g===g);if(seen[g]==null&&g!=='site'){return}mine.forEach(e=>{if(e.id>(seen[g]||0))nw.push(e)});seen[g]=mine.reduce((a,e)=>Math.max(a,e.id),seen[g]||0)});
+ S('blk-seen',seen);pop(nw.sort((a,b)=>a.id-b.id),"What's new since your last visit")},1500)})();</script></body>
 </html>
