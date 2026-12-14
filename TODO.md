@@ -14,7 +14,7 @@
 ## robbery.exe big list (Dec 14, 2:50 AM) — night build
 - [x] In-game blinker counter dropdown in the game menu (quick blinkers mid-session) + a blinker lite mode (Dec 13, 11:57 PM)
 - [x] Inventory on I: switch weapon, repair armor, see bag loot, carts + cargo, health status; Resident Evil style grid inventories
-- [ ] Car trunk inventory: stand by your car, press a key to open its cargo grid
+- [x] Car trunk inventory: stand by your car, press a key to open its cargo grid
 - [x] More loot types with rarities (common to legendary, worth more)
 - [ ] Special rooms in houses/apartments with better loot (alarmed or locked, needs a lockpick)
 - [ ] Crafting: special carts (buffs) and special weapons (lost if dropped)
@@ -35,7 +35,7 @@
 - [ ] Furniture in generated buildings by type + loot; more detailed 8-bit textures for all furniture and loot
 - [x] Prestige after level 100: reset for a prestige tag + prestige skin; start with special upgrades/base items
 - [ ] Update the capstone PDF
-- [ ] Placeable cover with HP (buy in shop, use indoors)
+- [x] Placeable cover with HP (buy in shop, use indoors)
 - [ ] Every building bigger inside than outside (own map), keeping the building idea
 - [x] Security guards never arrest; they kick you out of the house/raid
 - [ ] Police always spawn inside the police station
