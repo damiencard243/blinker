@@ -32,6 +32,9 @@
 - [ ] Hireable mercenaries: follow you, get in your vehicle, their gear + stats save, they level up and can be upgraded
 - [ ] Casino character: passive bonus for slot machines
 - [ ] Crypto character: passive bonus for crypto miners
+- [ ] Bug: Cargo Port map has no cargo and no buildings. Add port buildings (warehouses, cranes, offices, customs, fuel depot…) and lots of cargo zones
+- [ ] Bug: the minimap in Mega City takes up too much of the screen. Make it smaller, show where you are, and follow you
+- [ ] Feature: "Cargo dealer" NPC: goes out to find cargo, stores it, pries crates open, stores weapons/items it finds, sells low-value stuff, keeps crates in storage to sell later
 - [ ] **Gunrunning (planned update)**: make guns and sell them to special NPCs (big money) or other players; gunrunning menu, NPC and station; military base guards + military-style guards for player bases; gunrunning-only cargo; gunrunning-only vehicles kept in the base with your regular vehicles
 
 ## robbery.exe big list (Dec 14, 2:50 AM) — night build
