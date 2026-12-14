@@ -21,13 +21,13 @@
 - [x] No gun while you're a civilian
 - [ ] Base guards don't see you unless you're in front of them; smoke bomb makes them forget you
 - [ ] More base defenses, more base items, more ways to make money, more cargo types
-- [ ] Motorcycles
+- [x] Motorcycles
 - [ ] Clans/gangs and gang warfare
 - [ ] More stores on the map
 - [ ] Multiple cities (different maps) + one giant map; leaving the map edge opens an interactive map selector (big city in the middle); cops get a 1-minute-cooldown button that blocks people from leaving
 - [ ] Hideout shop for special gear and raid items
 - [ ] Gun stats by gun/rarity/type/level: range + accuracy; gun levels 1-30 with fast XP for guns you can lose
-- [ ] Vehicle special abilities for escaping (speed boost, invisibility, stop other cars, oil slick…), better car = better ability
+- [x] Vehicle special abilities for escaping (speed boost, invisibility, stop other cars, oil slick…), better car = better ability
 - [ ] Safe cracking/house robbing only raises wanted level if a civilian sees you; civilians spawn in houses; killing a civilian in a house with the alarm off = cash bonus, alarm on = cops called
 - [ ] Cops can enter alarmed houses and the military base freely
 - [x] Killing cops pays cash but raises wanted level
@@ -41,22 +41,22 @@
 - [ ] Police always spawn inside the police station
 - [ ] Cargo yards level 20+, own buildings; cargo is a physical item you carry to your trunk; rare cargo in houses; house cargo storage upgrade ($20k); pry cargo open for loot
 - [x] House expansions into raidable map-size homes ($10k/20k/30k/40k/50k)
-- [ ] Slower basic cars + walk speed; cars faster by rarity
+- [x] Slower basic cars + walk speed; cars faster by rarity
 - [ ] Endgame content past $100k: high-level raids, guns, skins
 - [x] Grenades and throwables
 - [ ] Menu: jump straight to the interactive map; go straight home; leaving home lets you pick a map or raid (or back to the map you came from)
-- [ ] Vape Jet: add missiles, much more HP, 75% less damage from non-rocket guns (nothing else changed); cart / Geek Bar / regular jet skins
-- [ ] All aircraft expensive, 75% less damage from normal guns, faster than land vehicles, more cargo, can fly over the military base
+- [x] Vape Jet: add missiles, much more HP, 75% less damage from non-rocket guns (nothing else changed); cart / Geek Bar / regular jet skins
+- [x] All aircraft expensive, 75% less damage from normal guns, faster than land vehicles, more cargo, can fly over the military base
 - [ ] Big cargo area map (enter from city) with 40+ crates worth $60-100k; regular cargo yards 15-20 crates at $5k each
 - [ ] Police station armory you can raid for good loot
 - [ ] Vehicle skins
-- [ ] A-10 (owner has it by default, $10M): untouchable up high, can go invisible, off radar
+- [x] A-10 (owner has it by default, $10M): untouchable up high, can go invisible, off radar
 - [x] Lambo: fast, aircraft-level damage reduction incl. rockets, more trunk
-- [ ] Small houses stay small (no vehicles inside); big map-like houses allow small slow vehicles (Vespa, clown car)
+- [x] Small houses stay small (no vehicles inside); big map-like houses allow small slow vehicles (Vespa, clown car)
 - [ ] Clown car (mini-Cooper-like, a bit faster than the Vespa, bigger trunk)
-- [ ] Balance every vehicle by rarity (common/uncommon/rare/epic/legendary/mythic/SUPER): trunk, speed, damage resistance
-- [ ] 50+ new land vehicles, 20 air, 10 sea (sea hidden from everyone until sea maps exist)
-- [ ] Armored truck ($10M): immune to damage, huge trunk
+- [x] Balance every vehicle by rarity (common/uncommon/rare/epic/legendary/mythic/SUPER): trunk, speed, damage resistance
+- [x] 50+ new land vehicles, 20 air, 10 sea (sea hidden from everyone until sea maps exist)
+- [x] Armored truck ($10M): immune to damage, huge trunk
 - [ ] Police-only cars, guns and tools
 - [ ] Seamless city-to-city transitions
 - [x] Weed grows while offline; carts in packs of 5/10/20 worth $5k/$10k/$20k; raw weed sells for 10% more; growing costs 5% of the price
