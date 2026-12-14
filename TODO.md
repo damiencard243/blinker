@@ -221,7 +221,7 @@ Recommended order: 3 → 2 → 5.
 - [x] **robbery.exe: more base defense upgrades**: higher-tier turrets, laser grids, shock floors, steel doors that need breaching, more guard posts, a defense level for the whole base
 - [x] **robbery.exe: more player health upgrades**: more max HP tiers, regen, armor plates, a revive kit
 - [x] **robbery.exe: raiding tools**: breaching charges, lockpick/drill for steel doors, EMP to knock out turrets and cameras, a decoy, a hacking tool for base security
-- [ ] **robbery.exe: trading between players**: send money and items to another player (trade window where both sides confirm); needs server-side checks so nobody can fake items or cash (new SQL, run past Damien first)
+- [x] **robbery.exe: trading between players**: send money and items to another player (trade window where both sides confirm); needs server-side checks so nobody can fake items or cash (new SQL, run past Damien first)
 - [x] **robbery.exe: special items + base storage**: rare, high-value items (special op guns, special loot, armor, health upgrades, etc.) that you store in a base storage locker. Carried ones drop when you die, so others can pick them up; stored ones are safe unless your base gets raided
 - [x] **robbery.exe: ways to lose your wanted level** (Dec 13, 11:46 PM): e.g. hide in your base / the hideout, change outfit, a paint shop for your car, lie low out of sight until stars fade, or pay a fee on the phone
 - [x] **robbery.exe: in-game phone (press Z)**: a popup phone menu with apps to buy things, sell things, lose your wanted level for a small fee, message other players, and open a full-screen map
