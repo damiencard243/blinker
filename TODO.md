@@ -1,6 +1,9 @@
 # dclol's blinker counter: to-do
 
 
+## Dec 14, 9:59 AM (part 44)
+- [x] Attack drones that fly around the base and kill enemies ($100k)
+
 ## Dec 14, 9:52 AM (part 43)
 - [x] Base spawn point placeable: always spawn on the spot you choose
 
