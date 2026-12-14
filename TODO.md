@@ -1,6 +1,10 @@
 # dclol's blinker counter: to-do
 
 
+## Dec 14, 10:37-10:48 AM (parts 50-51)
+- [x] Gun given to one dealer goes to all dealers
+- [x] Only leave houses/buildings through the entrance
+
 ## Dec 14, 10:23-10:25 AM (part 49)
 - [x] More dealer + NPC upgrades
 - [x] NPC craft + equip station (armory): all NPCs, low → high level gear, guns, vehicles for combat NPCs and dealers
