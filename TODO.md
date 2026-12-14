@@ -13,7 +13,7 @@
 
 ## robbery.exe big list (Dec 14, 2:50 AM) — night build
 - [ ] In-game blinker counter dropdown in the game menu (quick blinkers mid-session) + a blinker lite mode (Dec 13, 11:57 PM)
-- [ ] Inventory on I: switch weapon, repair armor, see bag loot, carts + cargo, health status; Resident Evil style grid inventories
+- [x] Inventory on I: switch weapon, repair armor, see bag loot, carts + cargo, health status; Resident Evil style grid inventories
 - [ ] Car trunk inventory: stand by your car, press a key to open its cargo grid
 - [ ] More loot types with rarities (common to legendary, worth more)
 - [ ] Special rooms in houses/apartments with better loot (alarmed or locked, needs a lockpick)
@@ -62,7 +62,7 @@
 - [ ] Weed grows while offline; carts in packs of 5/10/20 worth $5k/$10k/$20k; raw weed sells for 10% more; growing costs 5% of the price
 - [ ] $1M vaults: Cart Factory, bank, art gallery (all three become map-like)
 - [ ] Map-like buildings: apartments, big grocery stores, police station (smaller), art gallery, player homes via upgrades
-- [x] Better base editor: exact grid placement, real textures on the grid, arrow keys to move/rotate; removing items refunds 100%
+- [ ] Better base editor: exact grid placement, real textures on the grid, arrow keys to move/rotate (removing items refunds 100%: done)
 - [ ] Updated textures for base defenses, building contents and map to match the new style
 - [ ] Base guards always active (not just in raids), never shoot the owner, defend against cops (cops can enter player homes if you're criminal)
 - [ ] NPC raids on online players with raids on; menu indicator for raided / being raided now
@@ -222,7 +222,7 @@ Recommended order: 3 → 2 → 5.
 - [x] **robbery.exe: more player health upgrades**: more max HP tiers, regen, armor plates, a revive kit
 - [x] **robbery.exe: raiding tools**: breaching charges, lockpick/drill for steel doors, EMP to knock out turrets and cameras, a decoy, a hacking tool for base security
 - [ ] **robbery.exe: trading between players**: send money and items to another player (trade window where both sides confirm); needs server-side checks so nobody can fake items or cash (new SQL, run past Damien first)
-- [ ] **robbery.exe: special items + base storage**: rare, high-value items (special op guns, special loot, armor, health upgrades, etc.) that you store in a base storage locker. Carried ones drop when you die, so others can pick them up; stored ones are safe unless your base gets raided
+- [x] **robbery.exe: special items + base storage**: rare, high-value items (special op guns, special loot, armor, health upgrades, etc.) that you store in a base storage locker. Carried ones drop when you die, so others can pick them up; stored ones are safe unless your base gets raided
 - [x] **robbery.exe: ways to lose your wanted level** (Dec 13, 11:46 PM): e.g. hide in your base / the hideout, change outfit, a paint shop for your car, lie low out of sight until stars fade, or pay a fee on the phone
 - [x] **robbery.exe: in-game phone (press Z)**: a popup phone menu with apps to buy things, sell things, lose your wanted level for a small fee, message other players, and open a full-screen map
 - [x] **robbery.exe: sprint on Q** (Dec 13, 11:47 PM): hold Q to sprint (faster run, stamina bar); Q's current special needs a new key
