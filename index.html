@@ -3359,7 +3359,7 @@ $('tr-ctl').hidden=EDIT;
   mapOpts();
 
   let vapes=[],vT=6,vid=0;
-  let endl=false,eScore=0,eKills=0,eSpawn=3,eTop=0,regenT=0;
+  let bossMsg='',bossT=0,endl=false,eScore=0,eKills=0,eSpawn=3,eTop=0,regenT=0;
   let dm='duel',fsize='',lavaY=0,camY=0,lvT=0,lrow=0,flags=null,ctfW=320,fsendT=0;
   const DCOL=['#ff2fa0','#26f0e0','#ffe259','#7cff4f'],DNAME={duel:'PIXEL DUEL',brawl:'PIXEL BRAWL',lava:'LAVA RISE',ctf:'CAPTURE THE FLAG'};
   const winN=()=>advV(map,'win','duel')||(dm==='duel'?WIN:3),maxP=()=>dm==='duel'?2:4;
@@ -3380,7 +3380,8 @@ $('tr-ctl').hidden=EDIT;
     return b}
   function drawTerrain(){const r=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(x,y,w,h)},L=camX-10,R=camX+W+10;
     map.solid.forEach(([x,y,w,h])=>{if(x>R||x+w<L)return;r(x,y,w,h,map.floor);r(x,y,w,2,'#ffffff88');r(x,y+h-2,w,2,'#00000055')});
-    map.plat.forEach(([x,y,w])=>{if(x>R||x+w<L)return;r(x,y,w,4,map.floor);r(x,y,w,1,'#ffffffaa');r(x+2,y+4,2,4,'#0006');r(x+w-4,y+4,2,4,'#0006')})}
+    map.plat.forEach(([x,y,w])=>{if(x>R||x+w<L)return;r(x,y,w,4,map.floor);r(x,y,w,1,'#ffffffaa');r(x+2,y+4,2,4,'#0006');r(x+w-4,y+4,2,4,'#0006')});
+    if(map.pads)map.pads.forEach(([x,y])=>{const b=(performance.now()/120|0)%2;r(x-6,y-3,12,3,'#000');r(x-5,y-3,10,2,b?'#7cff4f':'#3cff9a');r(x-3,y-5,6,2,'#000');r(x-2,y-5,4,1,'#ffffff');r(x-1,y-8,2,2,b?'#7cff4f':'#00000000')})}
   /* load a map (built-in, yours, or the host's) as a fresh copy, since endless mode adds ground to it */
   function loadMap(d){base=d;map={adv:d.adv,n:d.n,deco:d.deco,sky:d.sky.slice(),wall:d.wall,floor:d.floor,sp:d.sp.slice(),solid:d.solid.map(b=>b.slice()),plat:d.plat.map(q=>q.slice())};bg=drawBG();camX=0;genTo=W;scrollT=0}
   /* endless: keep building ground to the right (same seed = same ground for both online players) */
@@ -3402,7 +3403,7 @@ $('tr-ctl').hidden=EDIT;
   function fighter(i,wpn,col,name,team){const x=spawnX(i,team);return {i,team:team==null?i:team,x,y:groundY(x,0),vx:0,vy:0,ground:true,face:x<(dm==='ctf'?ctfW:W)/2?1:-1,st:1,du:0,wpn,col,name,dead:0,cool:0,stun:0,walk:0,
     hp:HP,inv:0,armed:1,sh:0,shT:0,shCd:0,fireCd:0,lastFire:0}}
   const bodyH=f=>f.du?9:14;
-  const hit=f=>({x0:f.x-3,x1:f.x+3,y0:f.y-bodyH(f),y1:f.y});
+  const hit=f=>f.boss?{x0:f.x-5,x1:f.x+5,y0:f.y-bodyH(f)*1.6,y1:f.y}:{x0:f.x-3,x1:f.x+3,y0:f.y-bodyH(f),y1:f.y};
   const fist=f=>!f.armed&&f.wpn==='sword';                      // sword thrown away: you can still punch (shorter reach)
   function blade(f){const hy=f.du?[f.y-7,f.y-5,f.y-2][f.st]:[f.y-11,f.y-8,f.y-4][f.st],hx=f.x+f.face*3;return {hx,hy,tx:hx+f.face*(fist(f)?6:WPN[f.wpn].reach),ty:hy}}
   const isBlade=f=>f.armed&&f.wpn!=='gun'||fist(f);
@@ -3412,7 +3413,7 @@ $('tr-ctl').hidden=EDIT;
     f.cool=Math.max(0,f.cool-dt);f.inv=Math.max(0,f.inv-dt);f.fireCd=Math.max(0,f.fireCd-dt);f.shCd=Math.max(0,f.shCd-dt);
     if(k.fl)f.face=-1;if(k.fr)f.face=1;                                  // ← / → turn you around
     f.vCd=Math.max(0,(f.vCd||0)-dt);if(f.vT>0){f.vT-=dt;if(f.vT<=.4&&!f.puff){f.puff=1;const cl={x:f.x+f.face*16,y:f.y-9,r:24,t:4.5,team:f.team};smoke.push(cl);if(mode==='online'&&f.me)net.send('smk',{x:Math.round(cl.x),y:Math.round(cl.y),t:f.team});if(f.me||mode!=='online')beep(200,0,.25,'triangle')}}
-    if(k.q&&!f.vCd&&!f.dead){f.vT=1.2;f.vCd=7;f.puff=0}
+    if(k.q&&!f.vCd&&!f.dead){const ne=endl&&f.me;f.vT=ne?.8:1.2;f.vCd=ne?.8:7;f.puff=0}
     const smoked=smoke.some(cl=>cl.team!==f.team&&Math.abs(cl.x-f.x)<cl.r&&f.y>cl.y-cl.r&&f.y-10<cl.y+cl.r);f.slow=smoked;
     if(k.e&&!f.shCd){f.sh=1;f.shT+=dt;if(f.shT>1.5){f.sh=0;f.shT=0;f.shCd=1.5}}            // shield: up to 1.5 s, then recharge
     else{if(f.sh)f.shCd=.4;f.sh=0;f.shT=0}
@@ -3420,7 +3421,10 @@ $('tr-ctl').hidden=EDIT;
     f.du=k.d&&f.ground?1:0;
     f.geekT=Math.max(0,(f.geekT||0)-dt);const sp=WPN[f.wpn].speed*(f.du?0:1)*(f.sh?.4:1)*(f.geekT>0?1.45:1)*advV(map,'spd','duel')*(f.slow?.45:1);
     if(f.stun>0){f.stun-=dt;f.vx*=.9}else f.vx=(k.r-k.l)*sp;
+    const jp=k.j&&!f.lastJ;f.lastJ=k.j;if(f.ground)f.dj=0;
     if(k.j&&f.ground&&!f.du&&f.stun<=0){f.vy=(f.geekT>0?-228:-195)*advV(map,'jump','duel')*(f.slow?.75:1);f.ground=false;if(f.me)beep(500,0,.04,'triangle')}
+    else if(endl&&f.me&&jp&&!f.ground&&!f.dj&&f.stun<=0){f.dj=1;f.vy=-185*advV(map,'jump','duel');spark(f.x,f.y,'#9ef6ff',6);beep(760,0,.04,'triangle')}
+    if(endl&&f.ground&&map.pads)for(const pd of map.pads){if(Math.abs(f.x-pd[0])<7&&Math.abs(f.y-pd[1])<1.5){f.vy=-390;f.ground=false;f.dj=0;spark(pd[0],pd[1],'#7cff4f',10);if(f.me)beep(1100,0,.08,'square');break}}
     f.vy=Math.min(f.vy+520*advV(map,'grav','duel')*dt,400);
     const oy=f.y;f.x+=f.vx*dt;
     map.solid.forEach(([bx,by,bw,bh])=>{if(f.y>by+1&&f.y-bodyH(f)<by+bh){if(f.x+3>bx&&f.x-3<bx+bw){f.x=f.x<bx+bw/2?bx-3:bx+bw+3}}});
@@ -3538,7 +3542,7 @@ $('tr-ctl').hidden=EDIT;
     if(dm==='ctf'){f.rsp=2.5;dropFlag(v)}
     if(mode==='online'){if(P[v].me)net.send('die',{v,how});if(!net.host())return}
     afterDeath(v,how)}
-  function afterDeath(v,how){if(endl){const f=P[v];if(f.me){phase='over';const nb=eScore>(S.games.lavaBest||0);S.games.lavaBest=Math.max(S.games.lavaBest||0,eScore);save();banner=(nb?'NEW BEST! ':'GAME OVER · ')+eScore+' PTS';nb?jingle():beep(220,0,.3,'square')}else{eKills++;eScore+=10;f.gone=1}return}
+  function afterDeath(v,how){if(endl){const f=P[v];if(f.me){phase='over';const nb=eScore>(S.games.lavaBest||0);S.games.lavaBest=Math.max(S.games.lavaBest||0,eScore);save();banner=(nb?'NEW BEST! ':'GAME OVER · ')+eScore+' PTS';nb?jingle():beep(220,0,.3,'square')}else{eKills++;eScore+=f.boss?60:10;if(f.boss){bossMsg='BOSS DOWN! +60';bossT=1.6;jingle()}f.gone=1}return}
     if(dm==='duel')return point(1-v,how);if(dm==='ctf')return;
     const alive=[...new Set(P.filter(o=>!o.dead).map(o=>o.team))];if(alive.length<=1)point(alive.length?alive[0]:-1,how)}
   const tName=w=>{const L=P.filter(f=>f.team===w);if(!L.length)return '?';if(L.some(f=>f.me))return 'YOU';return L.length>1?(w?'CYAN TEAM':'PINK TEAM'):L[0].name.toUpperCase()};
@@ -3549,9 +3553,9 @@ $('tr-ctl').hidden=EDIT;
   /* ---- Lava Rise: climb generated platforms, the lava keeps rising, last one alive wins the round ---- */
   function lavaSetup(){camY=0;lavaY=H+24;lvT=0;lrow=0;lgen()}
   function lgen(){while(lrow<400&&120-lrow*28>camY-H*1.6){lrow++;const y=150-lrow*28,rnd=TR.rng(eseed*13+lrow*977+(score.reduce((a,b)=>a+b,0))*31),n=1+(rnd()*3|0);
-      for(let k=0;k<n;k++){const w=34+(rnd()*36|0),x=Math.round((k+.15+rnd()*.7)*W/n-w/2);map.plat.push([Math.max(4,Math.min(W-w-4,x)),y,w])}
+      for(let k=0;k<n;k++){const w=34+(rnd()*36|0),x=Math.max(4,Math.min(W-w-4,Math.round((k+.15+rnd()*.7)*W/n-w/2)));map.plat.push([x,y,w]);if(endl&&rnd()<.14)(map.pads=map.pads||[]).push([x+Math.round(w/2),y])}
       if(lrow%6===0)map.solid.push([Math.round(rnd()*(W-50)),y-2,46,8])}
-    map.plat=map.plat.filter(q=>q[1]<lavaY+30);map.solid=map.solid.filter(b=>b[1]<lavaY+30)}
+    map.plat=map.plat.filter(q=>q[1]<lavaY+30);map.solid=map.solid.filter(b=>b[1]<lavaY+30);if(map.pads)map.pads=map.pads.filter(q=>q[1]<lavaY+30)}
   function endlStep(dt,me){if(!me||me.dead)return;
     const h=Math.max(0,Math.round((eTop-me.y)/8));if(h>eScore-eKills*10)eScore=eKills*10+h;
     regenT+=dt;if(me.inv>0)regenT=0;if(regenT>7&&me.hp<me.mh){me.hp++;regenT=0;spark(me.x,me.y-10,'#7cff4f',8)}
@@ -3559,7 +3563,8 @@ $('tr-ctl').hidden=EDIT;
     if(eSpawn<=0&&alive<Math.min(7,1+Math.floor(lvT/20))){eSpawn=Math.max(1.8,4.5-lvT*.025);
       const L=map.plat.concat(map.solid.map(b=>[b[0],b[1],b[2]])).filter(([x,y,w])=>w>14&&y>camY+14&&y<camY+H*.45&&Math.abs(y-me.y)>30);
       if(L.length){const [x,y,w]=L[Math.random()*L.length|0],sx=Math.round(x+6+Math.random()*(w-12));let i=P.findIndex(f=>!f.me&&(f.gone||f.dead&&f.y>lavaY));if(i<0){if(P.length>=8)return;i=P.length;P.push(null)}
-        const e=fighter(i,Math.random()<.75?'sword':'spear','#ff5f5f','LAVA GOON',1);e.x=sx;e.y=y;e.face=sx<me.x?1:-1;e.hp=1+(lvT>60?1:0);P[i]=e;spark(sx,y-8,'#ff5f5f',10)}}}
+        const boss=lvT>25&&!P.some(f=>f&&f.boss&&!f.dead&&!f.gone)&&Math.random()<.13;
+        const e=fighter(i,boss?'spear':Math.random()<.75?'sword':'spear',boss?'#ffb000':'#ff5f5f',boss?'LAVA BOSS':'LAVA GOON',1);e.x=sx;e.y=y;e.face=sx<me.x?1:-1;e.hp=boss?6+Math.floor(lvT/60):1+(lvT>60?1:0);e.mh=e.hp;if(boss){e.boss=1;bossMsg='A LAVA BOSS APPEARS!';bossT=2;beep(80,0,.5,'sawtooth')}P[i]=e;spark(sx,y-8,boss?'#ffb000':'#ff5f5f',boss?30:10)}}}
   function lavaStep(dt,me){lvT+=dt;if(endl)endlStep(dt,me);lavaY-=Math.min(26,6+lvT*.45)*advV(map,'lava','duel')*(endl?.65:1)*dt;
     const live=P.filter(f=>!f.dead),top=me&&!me.dead?me.y:live.length?Math.min(...live.map(f=>f.y)):camY+H/2,want=Math.min(top-H*.58,lavaY-H+16);
     if(want<camY)camY+=(want-camY)*Math.min(1,dt*3);lgen()}
@@ -3605,7 +3610,8 @@ $('tr-ctl').hidden=EDIT;
     if(mode==='online'&&me)net.tick(me,dt)}
 
   /* ---- drawing ---- */
-  function drawGuy(f){if(f.gone)return;
+  function drawGuy(f){if(f.boss&&!f.gone){c.save();c.translate(f.x,f.y);c.scale(1.6,1.6);c.translate(-f.x,-f.y);drawGuy0(f);c.restore();if(!f.dead){const w=24;c.fillStyle='#000';c.fillRect(f.x-w/2-1,f.y-34,w+2,4);c.fillStyle='#ffb000';c.fillRect(f.x-w/2,f.y-33,w*Math.max(0,f.hp)/(f.mh||6),2)}return}drawGuy0(f)}
+  function drawGuy0(f){if(f.gone)return;
     const x=f.x|0,y=f.y|0,F=f.face,r=(dx,dy,w,h,col)=>{c.fillStyle=col;c.fillRect(F>0?x+dx:x-dx-w,y+dy,w,h)};
     if(f.dead){r(-6,-4,12,4,f.col);r(5,-5,4,4,'#f2c79a');r(-7,-2,3,2,'#222');return}
     if(f.inv>0&&(f.inv*20|0)%2)return;                                   // blink after taking a hit
@@ -3642,7 +3648,7 @@ $('tr-ctl').hidden=EDIT;
     c.restore();if(phase==='edit')return;
     c.font='8px "Press Start 2P",monospace';c.textAlign='left';c.fillStyle='#000a';c.fillRect(0,0,W,12);
     if(endless&&phase!=='menu'){c.fillStyle='#ff6ad5';c.textAlign='center';c.fillText('ENDLESS '+Math.round(camX/8)+'m',W/2,22);c.textAlign='left'}
-    if(endl&&P.length){c.fillStyle='#ffe259';c.fillText('SCORE '+eScore,4,9);c.textAlign='center';c.fillStyle='#ff5f5f';c.fillText('KILLS '+eKills,W/2,9);c.textAlign='right';c.fillStyle='#9ef6ff';c.fillText('BEST '+(S.games.lavaBest||0),W-4,9);c.textAlign='left'}
+    if(endl&&P.length){c.fillStyle='#ffe259';c.fillText('SCORE '+eScore,4,9);c.textAlign='center';c.fillStyle='#ff5f5f';c.fillText('KILLS '+eKills,W/2,9);c.textAlign='right';c.fillStyle='#9ef6ff';c.fillText('BEST '+(S.games.lavaBest||0),W-4,9);c.textAlign='left';if(bossT>0){bossT-=1/60;c.textAlign='center';c.fillStyle=(bossT*6|0)%2?'#ffb000':'#ff2f2f';c.fillText(bossMsg,W/2,40);c.textAlign='left'}}
     else if(P.length&&score.length<=2&&P.length===2){c.fillStyle=P[0].col;c.fillText(`${P[0].name.slice(0,9)} ${score[0]}`,4,9);c.textAlign='right';c.fillStyle=P[1].col;c.fillText(`${score[1]} ${P[1].name.slice(0,9)}`,W-4,9);
       c.textAlign='center';c.fillStyle='#fff';c.fillText('FIRST TO '+winN(),W/2,9)}
     else if(P.length){c.font='6px "Press Start 2P",monospace';const T=score.length;for(let t=0;t<T;t++){const L=P.filter(f=>f.team===t),nm=T===2&&L.length>1?(t?'CYAN':'PINK'):(L[0]?L[0].me?'YOU':L[0].name.slice(0,6):'?');c.fillStyle=L[0]?L[0].col:'#fff';c.fillText(nm+' '+(score[t]||0),4+t*(W-60)/T,9)}c.textAlign='right';c.fillStyle='#fff';c.fillText('TO '+winN(),W-4,9);c.font='8px "Press Start 2P",monospace'}
@@ -4721,7 +4727,7 @@ $('tr-ctl').hidden=EDIT;
   const ITEMS={
     play:[['shooter.exe',[['sx','sx','shooter.exe vs bots','The main mode: classes, cars, 20 maps']]],['Racing',[['race','solo','Time trial','Beat par to unlock the next of 20 levels'],['race','ai','Race vs AI','10 tracks against CPU racers']]],
           ['Bumper Cars',[['bump','bump','Bumper cars vs AI','Knock everyone off the arena (W / S / A / D, Space boost)'],['bump','royale','Bump Royale','16 cars, power-ups and traps. Last car standing']]],
-          ['Pixel Duel',[['duel','cpu','Pixel Duel vs CPU','Swords, spears and guns. Keyboard only (PC)'],['brawl','brawl','Pixel Brawl','Up to 4 fighters, free-for-all or 2v2 (PC)'],['lava','lava','Lava Rise','Climb as the lava rises, last alive wins (PC)'],['lava','lavaend','Lava Rise: Endless','You + a gun vs endless sword goons, healing + power-ups (PC)'],['ctf','ctf','Capture the Flag','Wide maps, 1v1 or 2v2 (PC)']]],
+          ['Pixel Duel',[['duel','cpu','Pixel Duel vs CPU','Swords, spears and guns. Keyboard only (PC)'],['brawl','brawl','Pixel Brawl','Up to 4 fighters, free-for-all or 2v2 (PC)'],['lava','lava','Lava Rise','Climb as the lava rises, last alive wins (PC)'],['lava','lavaend','Lava Rise: Endless','Gun vs endless goons + rare bosses, double jump, jump pads, power-ups (PC)'],['ctf','ctf','Capture the Flag','Wide maps, 1v1 or 2v2 (PC)']]],
           ['Party cars',[['soccer','soccer','Car Soccer','Push a giant ball into goals, 1v1 to 4v4'],['tag','tag','Tag','Bump to pass IT. Don\'t be IT when time runs out'],['koth','koth','King of the Hill','Hold the moving hill alone to score'],['pizza','pizza','Pizza Delivery Rush','Deliver pizzas, ram rivals to steal theirs']]],
           ['Neon arcade',[['tron','tron','Vapor Tron','Light-cycles: your trail is a wall. Up to 16'],['snake','snake','Snake Royale','Up to 16 snakes, eat pellets, cut them off'],['tanks','tanks','Pixel Tanks','Top-down tanks with bouncing shells']]]],
     sx:[],
