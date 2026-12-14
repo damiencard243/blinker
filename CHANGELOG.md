@@ -1,7 +1,9 @@
-# dclol's blinker counter: what's built (as of Dec 13, 2026)
+# dclol's blinker counter: what's built (as of Dec 14, 2026 · robbery.exe v0.1)
 Live: https://damiencard243.github.io/blinker/ · Repo: damiencard243/blinker · Single file: index.html (HTML + CSS + JS)
 
 ## Core
+> **robbery.exe Update 0.1** (Dec 13-14, 2026): everything built for robbery.exe on Dec 13 and 14 (the night build parts 1-38 and parts 39-52 below) is the 0.1 update. The in-game Changelog groups it under "Update 0.1"; entries added after Dec 14 go under 0.2 unless they set their own version (`v` in the changelog entry).
+
 - **Part 52**: in-game changelog: robbery.exe's 📰 News tab is now 📰 Changelog, listing every robbery.exe entry (161 so far) grouped by day, newest first, NEW badges for entries added since your last look, and a live search box; Vapor Frenzy updates sit in a collapsible section below. Phone → News shows the latest 8 plus a Full changelog button. Works in the in-game panel while you play.
 - **Part 51**: leave buildings only through the entrance: the Hideout and Police Station no longer exit from any edge (bottom-center EXIT like the base, raids and clan base, now drawn there too), and on foot in every non-city area the player is clamped inside the map except for the exit gap at the bottom center. Tested: Hideout, a house and the base keep you in at the side edges and let you out at the entrance.
 - **Part 50**: dealer gun: the dealer menu's gun picker now saves on change (it used to save only when another button in the menu was pressed) and immediately re-arms every live dealer NPC plus the saved NPC lists of all areas; the sell-route picker saves on change too.
