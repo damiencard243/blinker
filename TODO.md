@@ -49,7 +49,7 @@
 - [x] All aircraft expensive, 75% less damage from normal guns, faster than land vehicles, more cargo, can fly over the military base
 - [ ] Big cargo area map (enter from city) with 40+ crates worth $60-100k; regular cargo yards 15-20 crates at $5k each
 - [x] Police station armory you can raid for good loot
-- [ ] Vehicle skins
+- [x] Vehicle skins
 - [x] A-10 (owner has it by default, $10M): untouchable up high, can go invisible, off radar
 - [x] Lambo: fast, aircraft-level damage reduction incl. rockets, more trunk
 - [x] Small houses stay small (no vehicles inside); big map-like houses allow small slow vehicles (Vespa, clown car)
@@ -57,7 +57,7 @@
 - [x] Balance every vehicle by rarity (common/uncommon/rare/epic/legendary/mythic/SUPER): trunk, speed, damage resistance
 - [x] 50+ new land vehicles, 20 air, 10 sea (sea hidden from everyone until sea maps exist)
 - [x] Armored truck ($10M): immune to damage, huge trunk
-- [ ] Police-only cars, guns and tools
+- [x] Police-only cars, guns and tools
 - [ ] Seamless city-to-city transitions
 - [x] Weed grows while offline; carts in packs of 5/10/20 worth $5k/$10k/$20k; raw weed sells for 10% more; growing costs 5% of the price
 - [x] $1M vaults: Cart Factory, bank, art gallery (all three become map-like)
