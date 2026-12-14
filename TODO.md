@@ -1,6 +1,9 @@
 # dclol's blinker counter: to-do
 
 
+## Dec 14, 9:52 AM (part 43)
+- [x] Base spawn point placeable: always spawn on the spot you choose
+
 ## Dec 14, 9:44-9:50 AM requests (parts 41-42)
 - [x] Talk to the staff NPCs (not their placeables) to use + upgrade them
 - [x] In-game inventory (I) with character stats, gun, items + base storage; in-game travel map (J); every robbery.exe menu runs in-game
