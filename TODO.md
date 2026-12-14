@@ -44,11 +44,11 @@
 - [x] Slower basic cars + walk speed; cars faster by rarity
 - [ ] Endgame content past $100k: high-level raids, guns, skins
 - [x] Grenades and throwables
-- [ ] Menu: jump straight to the interactive map; go straight home; leaving home lets you pick a map or raid (or back to the map you came from)
+- [x] Menu: jump straight to the interactive map; go straight home; leaving home lets you pick a map or raid (or back to the map you came from)
 - [x] Vape Jet: add missiles, much more HP, 75% less damage from non-rocket guns (nothing else changed); cart / Geek Bar / regular jet skins
 - [x] All aircraft expensive, 75% less damage from normal guns, faster than land vehicles, more cargo, can fly over the military base
 - [ ] Big cargo area map (enter from city) with 40+ crates worth $60-100k; regular cargo yards 15-20 crates at $5k each
-- [ ] Police station armory you can raid for good loot
+- [x] Police station armory you can raid for good loot
 - [ ] Vehicle skins
 - [x] A-10 (owner has it by default, $10M): untouchable up high, can go invisible, off radar
 - [x] Lambo: fast, aircraft-level damage reduction incl. rockets, more trunk
