@@ -167,6 +167,7 @@ Recommended order: 3 → 2 → 5.
 - [ ] **Clans: shared clan base**: one base the whole clan can build, store items in and defend
 - [ ] **Clans: clan vehicles**: vehicles bought for the clan that any member can call
 - [ ] **robbery.exe: owner test panel** (Dec 13, 11:55 PM): owner-only (Damien's account, same owner check as chat moderation) dev menu with aim assist / aimbot toggles and a picker to give yourself any special item, gun, vehicle or cash for testing. Hidden and disabled for everyone else, and test-spawned items/cash don't count toward leaderboards
+- [ ] **robbery.exe: raid lives** (Dec 13, 11:56 PM): in raids, base guards and turrets don't arrest you; you just die and respawn at the raid entrance, with 3 lives to finish the raid (show lives on the HUD; lose all 3 and the raid fails, back to the city, no jail)
 - [x] **Auto-updating changelog popup** (done Dec 13): new entries go in rob/clog.json with a game tag; popup only shows games you've opened; first visit to a game stays quiet
 
 ## At the end (after everything else)
