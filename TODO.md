@@ -1,6 +1,13 @@
 # dclol's blinker counter: to-do
 
 
+## Dec 14, 10:23-10:25 AM (part 49)
+- [x] More dealer + NPC upgrades
+- [x] NPC craft + equip station (armory): all NPCs, low → high level gear, guns, vehicles for combat NPCs and dealers
+- [x] Separate crew vehicles you buy for NPCs
+- [x] Combat NPCs, dealers and civilians drive cars in the world
+- [ ] Idea: per-NPC (not per-crew) loadouts; NPC traffic that follows lanes
+
 ## Dec 14, 10:21 AM (part 48)
 - [x] Base NPCs walk too far from their spawns when not working
 
