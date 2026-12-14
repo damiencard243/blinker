@@ -43,7 +43,7 @@
 - [x] House expansions into raidable map-size homes ($10k/20k/30k/40k/50k)
 - [ ] Slower basic cars + walk speed; cars faster by rarity
 - [ ] Endgame content past $100k: high-level raids, guns, skins
-- [ ] Grenades and throwables
+- [x] Grenades and throwables
 - [ ] Menu: jump straight to the interactive map; go straight home; leaving home lets you pick a map or raid (or back to the map you came from)
 - [ ] Vape Jet: add missiles, much more HP, 75% less damage from non-rocket guns (nothing else changed); cart / Geek Bar / regular jet skins
 - [ ] All aircraft expensive, 75% less damage from normal guns, faster than land vehicles, more cargo, can fly over the military base
@@ -72,8 +72,8 @@
 - [ ] Auto-harvester NPC (a woman character): harvests weed, packs carts, hands them to your home dealer; invulnerable, ignores raids; harvester + dealer upgrades
 - [ ] Cocaine dealing: pricier, much higher returns, its own dealers and harvesters
 - [ ] Dealer menu (pick which cart brand to sell) + harvester menu (weed strains that make better carts)
-- [ ] Christmas skins + limited-time Christmas map theme through New Year's; switch back Jan 2 (reminder set)
-- [ ] Loadout option: replace the cart with a joint (shorter cooldown, restores 100 HP, 2 s longer slowdown)
+- [x] Christmas skins + limited-time Christmas map theme through New Year's; switch back Jan 2 (reminder set)
+- [x] Loadout option: replace the cart with a joint (shorter cooldown, restores 100 HP, 2 s longer slowdown)
 - [ ] Later: mobile app + standalone (Steam) versions of robbery.exe with crossplay + cross-save; game-style menus (start, loadout, editor, settings) with no shooter.exe; log in with website/Steam/Apple/Google accounts; browser version uses the same game + menu
 
 ## Later
