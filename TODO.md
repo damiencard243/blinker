@@ -1,6 +1,9 @@
 # dclol's blinker counter: to-do
 
 
+## Dec 14, 10:49 AM (part 52)
+- [x] Changelog in robbery.exe
+
 ## Dec 14, 10:37-10:48 AM (parts 50-51)
 - [x] Gun given to one dealer goes to all dealers
 - [x] Only leave houses/buildings through the entrance
