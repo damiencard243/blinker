@@ -161,6 +161,11 @@ Recommended order: 3 → 2 → 5.
 - [ ] **robbery.exe: ways to lose your wanted level** (Dec 13, 11:46 PM): e.g. hide in your base / the hideout, change outfit, a paint shop for your car, lie low out of sight until stars fade, or pay a fee on the phone
 - [ ] **robbery.exe: in-game phone (press Z)**: a popup phone menu with apps to buy things, sell things, lose your wanted level for a small fee, message other players, and open a full-screen map
 - [ ] **robbery.exe: sprint on Q** (Dec 13, 11:47 PM): hold Q to sprint (faster run, stamina bar); Q's current special needs a new key
+- [ ] **robbery.exe: arrest penalty by wanted level** (Dec 13, 11:50 PM): when arrested, a criminal loses a share of their bag based on stars. 1 star loses little to nothing, 5 stars loses the whole bag at once, and higher stars also bring bigger extra penalties (longer jail, a fine from saved cash, losing XP)
+- [ ] **robbery.exe: Most Wanted player**: the player who has killed the most civilians is marked Most Wanted, and every player sees them (on the map + a banner). While Most Wanted they can't go back to being a civilian, and safe zones don't protect them
+- [ ] **Clans**: basic clan system (create/join/leave, clan name + tag, members list, roles)
+- [ ] **Clans: shared clan base**: one base the whole clan can build, store items in and defend
+- [ ] **Clans: clan vehicles**: vehicles bought for the clan that any member can call
 - [x] **Auto-updating changelog popup** (done Dec 13): new entries go in rob/clog.json with a game tag; popup only shows games you've opened; first visit to a game stays quiet
 
 ## At the end (after everything else)
