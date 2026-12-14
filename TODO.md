@@ -137,10 +137,10 @@ Recommended order: 3 → 2 → 5.
 - [x] Drift / handbrake (Space) for cars in every shooter.exe mode
 
 - [ ] **robbery.exe raidable bases** (requested Dec 13, 11:25 PM)
-  - [ ] Bases can be raided by other players, but only if the base owner switches raiding on
-  - [ ] Base defenses (turrets, cameras / alarms, reinforced doors, guard bots, traps) the owner buys and places
-  - [ ] Bigger base on the inside than the outside (a small garage door in the city leads into a big multi-room base)
-  - [ ] A raid menu / area where people can find a random raid-enabled base to attack (needs bases saved online so others can load them)
+  - [x] Raid toggle on your base (Raids tab: allow / block); [ ] real players raiding it needs bases saved online + the game server
+  - [x] Base defenses you buy + place: Defense turret, Camera alarm, Reinforced wall, Guard post (they fight once online raids exist)
+  - [x] Bigger inside than outside: the base is now 1280×960 with rooms behind a small garage door
+  - [x] Raid board in the Hideout: 3 random rival gang bases (change every 10 min) with turrets + guards + an alarmed stash room; [ ] add real players' raid-enabled bases once bases are saved online
   - [ ] Rewards + protection rules: raiders steal part of the stash (cash, weed, carts), owner gets a warning, cooldown between raids on the same base
 
 - [x] **robbery.exe character progression** (requested Dec 13, 11:27 PM; done 11:30 PM)
@@ -148,6 +148,8 @@ Recommended order: 3 → 2 → 5.
   - [x] Bag limit starts at $20,000 and upgrades in steps up to $1,000,000
   - [x] More upgrades for characters (more levels for health / armor / speed / lockpick, plus new ones: e.g. stamina sprint, faster reload, more trunk space, cheaper seeds, faster grow time, better dealer prices, shorter jail time, cop: longer siren / bigger arrest bonus)
   - [x] Many more character skins for both criminals and cops (outfits, hats, masks, police uniforms), unlocked by level and money
+
+- [ ] **Auto-updating changelog popup** (requested Dec 13, 11:32 PM): when you open the site (or a game), a popup lists what's new since your last visit, filtered to the games you actually play (track play time per game + a 'last seen version' in the save; each CHANGELOG entry tagged with its game + date)
 
 ## At the end (after everything else)
 - [ ] **My own game server** for online play, so big battles aren't limited to 10 real players. Right now online games run through Supabase Realtime (free plan: about 100 messages a second and 200 connections for the whole site), which is why 50 v 50 / 100 v 100 are capped at 10 real players. Plan: a small Node.js + WebSocket server (Fly.io / Railway / a VPS) that runs the match itself (server-authoritative), sends each player only what's near them, and packs updates into binary; keep Supabase for accounts, saves and leaderboards. Then raise the cap to 100 / 200.
