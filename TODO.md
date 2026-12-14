@@ -51,7 +51,7 @@
 - [ ] Police station armory you can raid for good loot
 - [ ] Vehicle skins
 - [ ] A-10 (owner has it by default, $10M): untouchable up high, can go invisible, off radar
-- [ ] Lambo: fast, aircraft-level damage reduction incl. rockets, more trunk
+- [x] Lambo: fast, aircraft-level damage reduction incl. rockets, more trunk
 - [ ] Small houses stay small (no vehicles inside); big map-like houses allow small slow vehicles (Vespa, clown car)
 - [ ] Clown car (mini-Cooper-like, a bit faster than the Vespa, bigger trunk)
 - [ ] Balance every vehicle by rarity (common/uncommon/rare/epic/legendary/mythic/SUPER): trunk, speed, damage resistance
@@ -215,7 +215,7 @@ Recommended order: 3 → 2 → 5.
   - [x] Many more character skins for both criminals and cops (outfits, hats, masks, police uniforms), unlocked by level and money
 
 - [x] **robbery.exe: robbable special guns** (Dec 13, 11:43 PM): 50 special guns with their own tiers (separate from the 100 shop guns), found in display cases / safes / the armory / rival bases; rarer tiers in more secure places; once stolen they're yours to equip
-- [ ] **robbery.exe: exotic car dealership**: a dealership building with exotic cars (supercars, hypercars, limited editions) you can steal off the showroom floor or lot; alarm + tracker, sell to a chop shop or keep them in your garage
+- [x] **robbery.exe: exotic car dealership**: a dealership building with exotic cars (supercars, hypercars, limited editions) you can steal off the showroom floor or lot; alarm + tracker, sell to a chop shop or keep them in your garage
 - [x] **robbery.exe: security panels**: a hackable panel on the side of alarmed buildings (bank, gallery, jewelry, club, mall, mansion, casino, Cart Factory); hacking minigame (hold E / quick puzzle) disables that building's alarm zones + lasers for a while; failing trips the alarm; Hacker upgrade makes it faster
 - [ ] **robbery.exe: expandable base** (Dec 13, 11:45 PM): buy base expansions for more room (bigger map + more item slots, extra rooms/floors)
 - [ ] **robbery.exe: more base defense upgrades**: higher-tier turrets, laser grids, shock floors, steel doors that need breaching, more guard posts, a defense level for the whole base
