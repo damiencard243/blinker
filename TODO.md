@@ -15,7 +15,7 @@
 - [x] In-game blinker counter dropdown in the game menu (quick blinkers mid-session) + a blinker lite mode (Dec 13, 11:57 PM)
 - [x] Inventory on I: switch weapon, repair armor, see bag loot, carts + cargo, health status; Resident Evil style grid inventories
 - [ ] Car trunk inventory: stand by your car, press a key to open its cargo grid
-- [ ] More loot types with rarities (common to legendary, worth more)
+- [x] More loot types with rarities (common to legendary, worth more)
 - [ ] Special rooms in houses/apartments with better loot (alarmed or locked, needs a lockpick)
 - [ ] Crafting: special carts (buffs) and special weapons (lost if dropped)
 - [x] No gun while you're a civilian
