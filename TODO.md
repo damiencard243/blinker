@@ -1,6 +1,12 @@
 # dclol's blinker counter: to-do
 
 
+## Dec 14, 10:02-10:07 AM (part 45)
+- [x] Lots of high-level content (cap $1B): editor money makers, defenses, guard posts, staff, furniture; new stores, NPCs, vehicles; high-level upgrades
+- [x] Cargo plane + truck with 400 cargo space
+- [x] Steal-only high-level cars from special high-level (MEGA) raids
+- [x] Coupe car class
+
 ## Dec 14, 9:59 AM (part 44)
 - [x] Attack drones that fly around the base and kill enemies ($100k)
 
