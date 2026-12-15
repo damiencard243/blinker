@@ -6393,24 +6393,35 @@ setTimeout(()=>{const p=J('blk-played',{}),seen=J('blk-seen',{}),nw=[];
 <div id="tb-gate"><div class="w"><div class="t">ROBBERY.EXE · TESTING BUILD</div><div class="b" id="tb-body"><h2>Loading…</h2></div></div></div>
 <script>
 (function(){
-  var $=function(i){return document.getElementById(i)},ok=false,checked={},esc=function(x){return String(x).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})};
+  var $=function(i){return document.getElementById(i)},ok=false,esc=function(x){return String(x).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})};
   var T=function(){return window.__tb||null};
   function hasSB(){return T()&&T().sb()}
   function who(){return T()&&T().user()||null}
   function mods(){return T()&&T().mod()||null}
-  function isMod(){var m=mods();return !!(m&&m.me)}
+  function isMod(){var m=mods(),u=who();return !!(m&&m.me)||!!(u&&st[u.id]&&st[u.id].mod)}
   function body(h){var b=$('tb-body');if(b.dataset.h!==h){b.dataset.h=h;b.innerHTML=h;wire()}}
-  function wire(){var l=$('tb-login');if(l)l.onclick=function(){if(T())T().login()};var o=$('tb-out');if(o)o.onclick=function(){if(T())T().logout()}}
+  function wire(){var l=$('tb-login');if(l)l.onclick=function(){if(T())T().login()};var o=$('tb-out');if(o)o.onclick=function(){if(T())T().logout()};var r=$('tb-retry');if(r)r.onclick=function(){var u=who();if(u)delete st[u.id];tick()}}
   function open(){ok=true;$('tb-gate').hidden=true;$('tb-bar').hidden=false;$('tb-testers').hidden=!isMod()}
   function lock(h){ok=false;$('tb-gate').hidden=false;$('tb-bar').hidden=true;body(h)}
-  var seen={};function tester(id){if(checked[id]===true||checked[id]===false)return checked[id];if(checked[id]!=='p'){checked[id]='p';seen[id]=Date.now();hasSB().from('testers').select('user_id').eq('user_id',id).maybeSingle().then(function(r){checked[id]=!!(r&&r.data)},function(){checked[id]=false})}return null}
+  /* who may enter: owner and mods (is_mod() on the server) or a row in testers. Times out so it can't hang. */
+  var st={};function check(id){if(st[id])return st[id];var c=st[id]={s:'p'},sb=hasSB(),done=false;
+    var fin=function(v){if(done)return;done=true;st[id]=v};
+    setTimeout(function(){fin({s:'err',msg:'The tester check took too long to answer.'})},10000);
+    var q=function(p){return Promise.resolve(p).then(function(r){return r||{}},function(e){return {error:e||{message:'request failed'}}})};
+    Promise.all([q(sb.rpc('is_mod')),q(sb.from('testers').select('user_id').eq('user_id',id).maybeSingle())]).then(function(a){
+      var m=a[0],t=a[1],mod=!m.error&&m.data===true,tst=!t.error&&!!t.data;
+      if(mod||tst)fin({s:'yes',mod:mod});
+      else if(m.error||t.error)fin({s:'err',msg:(m.error||t.error).message||'unknown error'});
+      else fin({s:'no'})});
+    return c}
   function tick(){
     if(!hasSB()){lock('<h2>Loading…</h2><p>Connecting to accounts. The testing build needs the live site\'s login service.</p>');return}
     var u=who();
     if(!u){lock('<h2>Testers only</h2><p>This is the private testing build of robbery.exe. Log in with Discord to check if you\'re on the list (the owner, mods and approved testers).</p><p><small>Tip: if you\'re already logged in on the live site, this page uses the same login.</small></p><div class="row"><button id="tb-login">Log in with Discord</button><a href="../">Back to the live site</a></div>');return}
-    var t=tester(u.id),modsIn=!!(mods()&&mods().ownerId);
-    if(isMod()||t===true){if(!ok)open();$('tb-testers').hidden=!isMod();return}
-    if(t===null||!modsIn&&Date.now()-(seen[u.id]||0)<8000){lock('<h2>Checking…</h2><p>Looking you up on the tester list.</p>');return}
+    var c=check(u.id);
+    if(isMod()||c.s==='yes'){if(!ok)open();$('tb-testers').hidden=!isMod();return}
+    if(c.s==='p'){lock('<h2>Checking…</h2><p>Looking you up on the tester list.</p>');return}
+    if(c.s==='err'){lock('<h2>Couldn\'t check the tester list</h2><p>'+esc(c.msg)+'</p><div class="row"><button id="tb-retry">Try again</button><button id="tb-out">Log out</button><a href="../">Back to the live site</a></div>');return}
     lock('<h2>Not on the tester list</h2><p>You\'re logged in, but this account isn\'t a tester yet. Ask dclol or a mod to add you.</p><div class="row"><button id="tb-out">Log out</button><a href="../">Back to the live site</a></div>')}
   setInterval(tick,1000);setTimeout(tick,50);
   /* mods: add / remove testers */
@@ -6419,10 +6430,10 @@ setTimeout(()=>{const p=J('blk-played',{}),seen=J('blk-seen',{}),nw=[];
       if(r.error){pwMsg('<p>Run <b>testers.sql</b> in Supabase first ('+esc(r.error.message)+').</p>');return}
       var rows=await Promise.all((r.data||[]).map(async function(t){var p=await sb.rpc('public_profile',{uid:t.user_id});return '<div class="row"><b>'+esc(p&&p.data?p.data.name:'?')+'</b><button data-untest="'+t.user_id+'">Remove</button></div>'}));
       pwMsg('<p class="note">Testers can open the testing build. The owner and mods always can.</p>'+(rows.join('')||'<p>No testers yet.</p>')+'<div class="row"><input id="tb-find" placeholder="Discord name"><button id="tb-search">Find</button></div><div id="tb-res"></div>');
-      document.querySelectorAll('[data-untest]').forEach(function(b){b.onclick=async function(){await sb.from('testers').delete().eq('user_id',b.dataset.untest);checked={};draw()}});
+      document.querySelectorAll('[data-untest]').forEach(function(b){b.onclick=async function(){await sb.from('testers').delete().eq('user_id',b.dataset.untest);st={};draw()}});
       $('tb-search').onclick=async function(){var q=$('tb-find').value.trim();if(!q)return;var f=await sb.rpc('find_profiles',{q:q});
         $('tb-res').innerHTML=f.error?esc(f.error.message):((f.data||[]).map(function(p){return '<div class="row"><b>'+esc(p.name)+'</b><button data-mktest="'+p.id+'">Add tester</button></div>'}).join('')||'Nobody found.');
-        document.querySelectorAll('[data-mktest]').forEach(function(b){b.onclick=async function(){var e=await sb.from('testers').insert({user_id:b.dataset.mktest});if(e.error)$('tb-res').textContent=e.error.message;else{checked={};draw()}}})}};
+        document.querySelectorAll('[data-mktest]').forEach(function(b){b.onclick=async function(){var e=await sb.from('testers').insert({user_id:b.dataset.mktest});if(e.error)$('tb-res').textContent=e.error.message;else{st={};draw()}}})}};
     pwOpen('Testing build: testers','<p class="note">Loading…</p>');draw()};
 })();
 </script>
