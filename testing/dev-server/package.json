@@ -1,0 +1,15 @@
+{
+  "name": "robbery-dev-server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Small Colyseus server for testing robbery.exe online play on your own computer. Not the real game server.",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "@colyseus/schema": "^2.0.0",
+    "@colyseus/ws-transport": "^0.15.0",
+    "colyseus": "^0.15.0",
+    "express": "^4.18.0"
+  }
+}
