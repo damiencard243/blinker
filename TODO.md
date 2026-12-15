@@ -8,7 +8,12 @@
 - [x] Every city map exported to vapor-city-map.json (tools/export-vapor-city-map.mjs)
 - [x] Dedicated-server client: server address, prediction with corrections, smooth remote players, offline fallback to bots (testing/robbery-client.js, PROTOCOL.md, dev-server/)
 - [x] Release name: 1.0 early alpha (testing build labels updated)
-- [ ] UI and graphics overhaul (preview first)
+- [ ] UI and graphics overhaul (preview first): canvas GUI preview approved Dec 15 ("thats nice")
+  - [x] Testing build: robbery.exe menus, phone and inventory restyled to the 1.0 look (title font everywhere, vaporwave Win95 windows, pop-open and press animations, click sounds)
+  - [ ] Move the menus into the canvas GUI (in-game windows, drag-drop inventory, NPC dialogue menu)
+- [x] Real gunshot sounds per gun type, bullet hits, ricochets, explosions (robbery.exe only)
+- [x] Named updates in the changelog (robbery.exe … crews.exe, 1.0 = mechs.exe) plus a Coming next box (drugrunning.exe, clans.exe)
+- [x] Bug list (bugs.txt): every item was already fixed on Dec 14; boxes ticked
 - [ ] Separate robbery.exe from Vapor Frenzy and move it to the robbery-exe repo (made, private, empty); mobile
 - [ ] Real game server on the Ubuntu PC (PM2, cloudflared, ufw)
 - [ ] Rest of todo_list_claude_project.txt and todo_list_robbery.exe.md
@@ -79,15 +84,15 @@
 
 ## Wednesday (Dec 16): re-check these (all patched Dec 14, 4 AM, part 35; verify on the live site)
 - [x] Bug: Hideout button on the robbery.exe menu goes to shooter.exe. Fully separate shooter.exe from robbery.exe (part 39: Esc/☰ Menu → robbery menu, Leave button)
-- [ ] Bug: City map button does the same
-- [ ] Bug: Go to my base button does the same
-- [ ] Base caps: defenses max 1,000 units (each defense = 1 unit); furniture + money makers a separate cap of 100,000 units (each item = 1 unit); dealers + auto-harvesters don't count; dealers help defend the base
-- [ ] Show whether each vehicle works in a base
-- [ ] Vehicle storage room in the base: pick which vehicle to leave with or use inside the base
+- [x] Bug: City map button does the same
+- [x] Bug: Go to my base button does the same
+- [x] Base caps: defenses max 1,000 units (each defense = 1 unit); furniture + money makers a separate cap of 100,000 units (each item = 1 unit); dealers + auto-harvesters don't count; dealers help defend the base
+- [x] Show whether each vehicle works in a base
+- [x] Vehicle storage room in the base: pick which vehicle to leave with or use inside the base
 - [x] Bug: HUD says HIT CART even when the joint is selected (part 39: joint drawn in hand too)
-- [ ] Bug: crates are $5k in every zone; scale with zone risk, MAX RISK crates = $250k
-- [ ] Feature: teleporter in your base to travel to cities
-- [ ] Feature: small cars + motorcycles work inside the base
+- [x] Bug: crates are $5k in every zone; scale with zone risk, MAX RISK crates = $250k
+- [x] Feature: teleporter in your base to travel to cities
+- [x] Feature: small cars + motorcycles work inside the base
 - [x] Bug: NPCs and items in your base still look like blocks in game and don't move around, harvest, deal or guard while you're there. Make Rosa/dealers/guards walk around, do their jobs and defend
 - [x] Bug/feature: players must NOT share bases; every player in a session loads their own base
 - [x] Feature: COKA, an auto-harvester for coke (does what Rosa does, but for coca → bricks → coke dealer)
