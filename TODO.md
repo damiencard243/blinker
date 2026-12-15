@@ -13,6 +13,7 @@
   - [ ] Move the menus into the canvas GUI (in-game windows, drag-drop inventory, NPC dialogue menu)
   - [x] Testing build: inventory (I) is now an in-game window drawn in the game: springs open, drag items to sort, click to use or store, quick gun switch
   - [x] Testing build: Esc / L open MENU.EXE, an in-game menu with a tile for every robbery.exe screen
+  - [x] Testing build: the page opens as the game (DCLOL boot, ROBBERY.EXE main menu, full-screen play) instead of the website
   - [ ] Still to move in-game: phone apps, shop, base storage, travel map, settings, and the screens the menu tiles open
 - [x] Real gunshot sounds per gun type, bullet hits, ricochets, explosions (robbery.exe only)
 - [x] Named updates in the changelog (robbery.exe … crews.exe, 1.0 = mechs.exe) plus a Coming next box (drugrunning.exe, clans.exe)
