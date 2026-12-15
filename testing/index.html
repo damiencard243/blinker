@@ -2058,6 +2058,7 @@ addEventListener('visibilitychange',()=>{if(!document.hidden&&user&&!conflict)do
 
 /* ---------- profiles, blinker leaderboard, moderation (needs online.sql) ---------- */
 let MOD={me:false,owner:false,ids:new Set(),ownerId:null};
+if(window.TESTBUILD)window.__tb={sb:()=>sb,user:()=>user,mod:()=>MOD,login:()=>login(),logout:()=>logout(),pwOpen:(t,h)=>pwOpen(t,h),pwMsg:h=>pwMsg(h)};
 async function loadMods(){
   if(!sb)return;
   try{const [o,m]=await Promise.all([sb.from('site_owner').select('user_id').maybeSingle(),sb.from('moderators').select('user_id')]);
@@ -6393,25 +6394,27 @@ setTimeout(()=>{const p=J('blk-played',{}),seen=J('blk-seen',{}),nw=[];
 <script>
 (function(){
   var $=function(i){return document.getElementById(i)},ok=false,checked={},esc=function(x){return String(x).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})};
-  function hasSB(){return typeof sb!=='undefined'&&sb}
-  function who(){return typeof user!=='undefined'&&user?user:null}
-  function isMod(){return typeof MOD!=='undefined'&&MOD&&MOD.me}
+  var T=function(){return window.__tb||null};
+  function hasSB(){return T()&&T().sb()}
+  function who(){return T()&&T().user()||null}
+  function mods(){return T()&&T().mod()||null}
+  function isMod(){var m=mods();return !!(m&&m.me)}
   function body(h){var b=$('tb-body');if(b.dataset.h!==h){b.dataset.h=h;b.innerHTML=h;wire()}}
-  function wire(){var l=$('tb-login');if(l)l.onclick=function(){if(typeof login==='function')login()};var o=$('tb-out');if(o)o.onclick=function(){if(typeof logout==='function')logout()}}
+  function wire(){var l=$('tb-login');if(l)l.onclick=function(){if(T())T().login()};var o=$('tb-out');if(o)o.onclick=function(){if(T())T().logout()}}
   function open(){ok=true;$('tb-gate').hidden=true;$('tb-bar').hidden=false;$('tb-testers').hidden=!isMod()}
   function lock(h){ok=false;$('tb-gate').hidden=false;$('tb-bar').hidden=true;body(h)}
-  var seen={};function tester(id){if(checked[id]===true||checked[id]===false)return checked[id];if(checked[id]!=='p'){checked[id]='p';seen[id]=Date.now();sb.from('testers').select('user_id').eq('user_id',id).maybeSingle().then(function(r){checked[id]=!!(r&&r.data)},function(){checked[id]=false})}return null}
+  var seen={};function tester(id){if(checked[id]===true||checked[id]===false)return checked[id];if(checked[id]!=='p'){checked[id]='p';seen[id]=Date.now();hasSB().from('testers').select('user_id').eq('user_id',id).maybeSingle().then(function(r){checked[id]=!!(r&&r.data)},function(){checked[id]=false})}return null}
   function tick(){
     if(!hasSB()){lock('<h2>Loading…</h2><p>Connecting to accounts. The testing build needs the live site\'s login service.</p>');return}
     var u=who();
     if(!u){lock('<h2>Testers only</h2><p>This is the private testing build of robbery.exe. Log in with Discord to check if you\'re on the list (the owner, mods and approved testers).</p><p><small>Tip: if you\'re already logged in on the live site, this page uses the same login.</small></p><div class="row"><button id="tb-login">Log in with Discord</button><a href="../">Back to the live site</a></div>');return}
-    var t=tester(u.id),modsIn=typeof MOD!=='undefined'&&MOD&&MOD.ownerId;
+    var t=tester(u.id),modsIn=!!(mods()&&mods().ownerId);
     if(isMod()||t===true){if(!ok)open();$('tb-testers').hidden=!isMod();return}
     if(t===null||!modsIn&&Date.now()-(seen[u.id]||0)<8000){lock('<h2>Checking…</h2><p>Looking you up on the tester list.</p>');return}
     lock('<h2>Not on the tester list</h2><p>You\'re logged in, but this account isn\'t a tester yet. Ask dclol or a mod to add you.</p><div class="row"><button id="tb-out">Log out</button><a href="../">Back to the live site</a></div>')}
   setInterval(tick,1000);setTimeout(tick,50);
   /* mods: add / remove testers */
-  $('tb-testers').onclick=async function(){if(!isMod()||typeof pwOpen!=='function')return;
+  $('tb-testers').onclick=async function(){if(!isMod()||!hasSB())return;var sb=hasSB(),pwOpen=T().pwOpen,pwMsg=T().pwMsg;
     var draw=async function(){var r=await sb.from('testers').select('user_id,added_at').order('added_at');
       if(r.error){pwMsg('<p>Run <b>testers.sql</b> in Supabase first ('+esc(r.error.message)+').</p>');return}
       var rows=await Promise.all((r.data||[]).map(async function(t){var p=await sb.rpc('public_profile',{uid:t.user_id});return '<div class="row"><b>'+esc(p&&p.data?p.data.name:'?')+'</b><button data-untest="'+t.user_id+'">Remove</button></div>'}));
