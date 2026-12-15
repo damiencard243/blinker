@@ -4160,15 +4160,15 @@ $('tr-ctl').hidden=EDIT;
   let bid=0;
   function shoot(p,quiet,bur){if(p.down||p.stunT>0||p.civ&&!p.armed||robOn&&inCasino())return;if(p.civil&&robOn)return;let C=GS(p),vcl=-1;if(p.car>=0&&cars[p.car]&&cars[p.car].t){const vg=p.misT>0?'cannon':(VEH[cars[p.car].t]||{}).gun;if(vg){vcl=vg==='cannon'?CI('rock'):JI;C=gunStats(vcl,0);if(p.ammo<=0)p.ammo=C.mag}}if(p.dead||p.rl>0||p.cd>0&&!bur)return;if(p.ammo<=0){reload(p);return}
     p.cd=C.rate*(p.storm>0?.5:1);if(!(p.storm>0)&&!C.melee)p.ammo--;if(C.burst&&!bur){p.burst=C.burst-1;p.bT=.07}const seed=(++seedN)*7+(p.id.length*13);const rl=p.rail>0?1:0;if(rl)p.rail--;const o={by:p.id,x:C.melee?p.x:p.x+Math.cos(p.a)*10,y:C.melee?p.y:p.y+Math.sin(p.a)*10,a:p.a,cl:vcl>=0?vcl:p.cls,g:vcl>=0?0:p.gun|0,s:seed,tm:p.team,r:rl};
-    fireBullets(o);if(mode==='online'&&!quiet)net.shot({ar:AR,by:o.by,x:+o.x.toFixed(1),y:+o.y.toFixed(1),a:+o.a.toFixed(3),cl:o.cl,g:o.g,s:o.s,tm:o.tm,r:rl});if(p.ammo<=0&&!C.melee)reload(p)}
+    fireBullets(o);if(mode==='online'&&!quiet)net.shot({ar:AR,by:o.by,x:+o.x.toFixed(1),y:+o.y.toFixed(1),a:+o.a.toFixed(3),cl:o.cl,g:o.g,s:o.s,tm:o.tm,r:rl});if(window.RobNet&&RobNet.on&&!quiet&&p.id===myId)RobNet.shot(o);if(p.ammo<=0&&!C.melee)reload(p)}
   function fireBullets(o){const C=gunStats(o.cl,o.g),r=TR.rng(o.s|0),n=o.ring?20:C.pel||1;if(C.melee&&!o.ring){melee(o,C);return}
-    for(let k=0;k<n;k++){const a=o.ring?k/20*6.283:o.a+(r()-.5)*C.spread*2,rail=o.r;B.push({id:++bid,by:o.by,tm:o.tm,x:o.x,y:o.y,stun:C.stun,vx:Math.cos(a)*(rail?1100:C.bs),vy:Math.sin(a)*(rail?1100:C.bs),dmg:rail?110:o.ring?18:C.dmg,left:rail?1400:o.ring?700:C.range,bounce:o.ring?3:C.bounce||0,splash:rail?0:C.splash||0,cl:o.cl,g:o.g|0,home:C.home?1:0,pierce:rail||C.pierce?1:0,ghost:rail,trail:C.trail,hit:rail||C.pierce?new Set():null})}
+    for(let k=0;k<n;k++){const a=o.ring?k/20*6.283:o.a+(r()-.5)*C.spread*2,rail=o.r;B.push({id:++bid,cos:o.cos?1:0,by:o.by,tm:o.tm,x:o.x,y:o.y,stun:C.stun,vx:Math.cos(a)*(rail?1100:C.bs),vy:Math.sin(a)*(rail?1100:C.bs),dmg:rail?110:o.ring?18:C.dmg,left:rail?1400:o.ring?700:C.range,bounce:o.ring?3:C.bounce||0,splash:rail?0:C.splash||0,cl:o.cl,g:o.g|0,home:C.home?1:0,pierce:rail||C.pierce?1:0,ghost:rail,trail:C.trail,hit:rail||C.pierce?new Set():null})}
     if(onScreen(o.x,o.y))beep(o.r?1200:C.splash?90:C.dmg>40?180:C.pel?140:420,0,o.r||C.dmg>40?.12:.03,'square');FX.push({t:'flash',x:o.x,y:o.y,life:.06})}
   /* melee swing: everyone near the swing arc gets hit (each screen checks its own players), swords also cut bullets */
   function melee(o,C){const sh=P.find(p=>p.id===o.by);if(sh){sh.sw=.2;sh.swd=-sh.swd||1}
     if(onScreen(o.x,o.y))beep(C.dmg>60?90:C.k==='zomb'?120:520,0,C.dmg>60?.14:.05,C.dmg>60?'sawtooth':'triangle');
     for(let i=0;i<5;i++){const a=o.a+(i/4-.5)*C.arc;FX.push({t:'slash',x:o.x+Math.cos(a)*C.reach*.8,y:o.y+Math.sin(a)*C.reach*.8,life:.15,c:CLS[o.cl].col})}
-    for(const p of P){if(p.id===o.by||!mine(p)||p.dead||p.inv>0)continue;if(TM()&&!R().ff&&p.team===o.tm)continue;const px=p.car>=0&&cars[p.car]?cars[p.car].x:p.x,py=p.car>=0&&cars[p.car]?cars[p.car].y:p.y,d=Math.hypot(px-o.x,py-o.y);
+    for(const p of P){if(o.cos||p.id===o.by||!mine(p)||p.dead||p.inv>0)continue;if(TM()&&!R().ff&&p.team===o.tm)continue;const px=p.car>=0&&cars[p.car]?cars[p.car].x:p.x,py=p.car>=0&&cars[p.car]?cars[p.car].y:p.y,d=Math.hypot(px-o.x,py-o.y);
       if(d>C.reach+(p.car>=0?14:7)*(CLS[p.cls].big||1))continue;let da=Math.atan2(py-o.y,px-o.x)-o.a;da=Math.atan2(Math.sin(da),Math.cos(da));if(Math.abs(da)>C.arc/2+.25&&d>9)continue;
       if(p.car>=0&&cars[p.car]){cars[p.car].lastBy=o.by;carHurt(cars[p.car],C.dmg)}else{hurt(p,C.dmg,o.by,o.cl);if(C.kb){p.kbx=(p.kbx||0)+Math.cos(o.a)*C.kb;p.kby=(p.kby||0)+Math.sin(o.a)*C.kb}}}
     if(C.parry)for(const b of B){if(b.by===o.by||b.nade||TM()&&b.tm===o.tm)continue;const d=Math.hypot(b.x-o.x,b.y-o.y);if(d>C.reach+6)continue;let da=Math.atan2(b.y-o.y,b.x-o.x)-o.a;da=Math.atan2(Math.sin(da),Math.cos(da));if(Math.abs(da)<C.arc/2+.3){b.dead=1;FX.push({t:'spark',x:b.x,y:b.y,life:.2})}}
@@ -4190,11 +4190,11 @@ $('tr-ctl').hidden=EDIT;
         if(robOn&&!b.ghost&&window.robCoverHit&&robCoverHit(b.x,b.y,b.dmg)){boom(b);b.dead=1;break}
         if(!b.ghost&&hitWall(b.x,b.y,1)){if(b.bounce>0){b.bounce--;if(hitWall(b.x,oy,1))b.vx=-b.vx;if(hitWall(ox,b.y,1))b.vy=-b.vy;b.x=ox;b.y=oy}else{boom(b);b.dead=1;break}}
         if(b.left<=0){if(b.splash)boom(b);b.dead=1;break}
-        for(const p of P){if(!mine(p)||!canHurt(b,p))continue;const cr=p.car>=0?16:7*(CLS[p.cls].big||1);const px=p.car>=0&&cars[p.car]?cars[p.car].x:p.x,py=p.car>=0&&cars[p.car]?cars[p.car].y:p.y;
+        for(const p of P){if(b.cos||!mine(p)||!canHurt(b,p))continue;const cr=p.car>=0?16:7*(CLS[p.cls].big||1);const px=p.car>=0&&cars[p.car]?cars[p.car].x:p.x,py=p.car>=0&&cars[p.car]?cars[p.car].y:p.y;
           if(Math.hypot(px-b.x,py-b.y)<cr){if(b.stun&&p.car<0)p.stunT=b.stun*(1+.3*(RS().side===1&&b.by===myId?upL('crack'):0));if(b.hit){if(b.hit.has(p.id))continue;b.hit.add(p.id);hurt(p,b.dmg,b.by,b.cl);continue}b.dead=1;if(b.splash)boom(b);else if(p.car>=0&&cars[p.car]){cars[p.car].lastBy=b.by;carHurt(cars[p.car],b.dmg);FX.push({t:'spark',x:b.x,y:b.y,life:.2})}else hurt(p,b.dmg,b.by,b.cl);break}}
         if(!b.dead)for(const cr of cars){if(cr.dead||cr.dr!=null&&cr.dr!=='')continue;if(Math.abs(cr.x-b.x)<16&&Math.abs(cr.y-b.y)<16){b.dead=1;if(b.splash)boom(b);else if(mode!=='online'||net.host()){cr.lastBy=b.by;carHurt(cr,b.dmg)}FX.push({t:'spark',x:b.x,y:b.y,life:.2})}}}}
     B=B.filter(b=>!b.dead)}
-  function boom(b){FX.push({t:'boom',x:b.x,y:b.y,life:.4,r:b.splash||10});if(!b.splash){FX.push({t:'spark',x:b.x,y:b.y,life:.15});return}
+  function boom(b){FX.push({t:'boom',x:b.x,y:b.y,life:.4,r:b.splash||10});if(!b.splash){FX.push({t:'spark',x:b.x,y:b.y,life:.15});return}if(b.cos){if(onScreen(b.x,b.y))beep(70,0,.25,'sawtooth');return}
     if(onScreen(b.x,b.y))beep(70,0,.25,'sawtooth');
     for(const p of P){if(!mine(p)||p.dead||p.inv>0)continue;if(TM()&&!R().ff&&b.tm===p.team&&b.by!==p.id)continue;const d=Math.hypot(p.x-b.x,p.y-b.y);if(d<b.splash)hurt(p,Math.round(b.dmg*(1-d/b.splash)*(b.by===p.id?.5:1)),b.by,b.cl)}
     for(const cr of cars){if(cr.dead)continue;const dm=cr.dr?cr.dr===myId||(mode!=='online'):(mode!=='online'||net.host());if(!dm)continue;const d=Math.hypot(cr.x-b.x,cr.y-b.y);if(d<b.splash+10){cr.lastBy=b.by;carHurt(cr,b.dmg,1)}}}
@@ -4562,7 +4562,7 @@ $('tr-ctl').hidden=EDIT;
   document.querySelectorAll('[data-sxb]').forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();GAME='sx';const m=me(),k=b.dataset.sxb;if(k==='l'){if(robOn)robUI.toggle('home');else if(window.sxLobby)sxLobby(true);return}if(!m)return;if(k==='r')reload(m);if(k==='e'&&!(robOn&&robE()))toggleCar(m);if(k==='v'){vHeld=true;setTimeout(()=>vHeld=false,300)}if(k==='f')toolKey=true;if(k==='ph'){if(robOn)robPhone();return}if(k==='spr'){sprintHeld=true;const up=()=>{sprintHeld=false;removeEventListener('pointerup',up)};addEventListener('pointerup',up)}if(k==='hb'){hbHeld=true;const up=()=>{hbHeld=false;removeEventListener('pointerup',up)};addEventListener('pointerup',up)}if(k==='q')spKey=true;if(k==='l'&&window.sxLobby)sxLobby(true)}));
   /* ---- loop ---- */
   let last=0;
-  function loop(now){const dt=Math.min(.05,(now-last)/1000||0);last=now;if(!$('sxwin').hidden&&pageId()==='p-vf'){if(!(window.vfPaused||lobbyOn)||mode==='online')step(dt);draw()}requestAnimationFrame(loop)}
+  function loop(now){const dt=Math.min(.05,(now-last)/1000||0);last=now;if(!$('sxwin').hidden&&pageId()==='p-vf'){if(!(window.vfPaused||lobbyOn)||mode==='online')step(dt);draw();if(window.RobNet)RobNet.frame(dt)}requestAnimationFrame(loop)}
   /* ---- online ---- */
   const ROOMMAX=12,BIGHUM=10,BIGWHY='Big battles (50 v 50 and 100 v 100) allow up to 10 real players. The site runs online games on a free real-time service that only allows about 100 messages a second for the whole site, and every player sends several updates a second, so more than 10 people in one battle would get everyone disconnected. Bots fill all the other spots. A dedicated game server for bigger battles is planned.';
   const net={room:null,ch:null,players:[],sendT:0,get myId(){return myId},
@@ -5907,7 +5907,14 @@ $('tr-ctl').hidden=EDIT;
   window.sxRob=t=>robUI.open(t||'play');window.sxRobClose=()=>robUI.close();window.sxRobOn=()=>robOn;
   setInterval(()=>{if(robUI.on&&robUI.ig&&(robUI.tab==='inv'||robUI.tab==='home')){const ae=document.activeElement,el=$('rob-ui');if(ae&&el.contains(ae)&&/INPUT|SELECT|TEXTAREA/.test(ae.tagName))return;const st=el.scrollTop;robUI.draw();el.scrollTop=st}},1500);
   window.sxRobToggle=()=>{if(robUI.on){robUI.close();return}robPhone(false);robBigMap(false);robUI.open('home')};
-  function robQuit(){robUI.close();robPhone(false);robBigMap(false);if(mode==='online'){const S0=$('sx-vmode');S0.value='sx';S0.dispatchEvent(new Event('change'))}if(robOn){runMode='';rules=Object.assign({},DEF_RULES);setMap(mapI|0)}}
+  /* testing build: hooks for the dedicated-server client (robbery-client.js) */
+  window.__robBridge={me:()=>me(),robOn:()=>robOn&&mode!=='online',area:()=>AR,bag:()=>Math.floor(bag||0),stars:()=>stars|0,keys:()=>keys,sprint:()=>!!sprintHeld,
+    name:()=>{try{return net.who().name||'player'}catch(e){return 'player'}},accountId:()=>(typeof user!=='undefined'&&user)?user.id:'',role:()=>RS().side?'cop':'criminal',city:()=>curCity().k,
+    addRemote(id,name,tm){let p=P.find(q=>q.id===id);if(!p){p=newPlayer({id,name:String(name||'player').slice(0,24),cls:tm?COPI:CRI,remote:true,srv:1,team:tm|0,col:'#ff6ad5'});respawn(p);p.inv=0;P.push(p)}return p},
+    dropRemote(id){const i=P.findIndex(q=>q.id===id&&q.srv);if(i>=0)P.splice(i,1)},
+    fire(o){if(!M)return;fireBullets({by:'srv-'+o.by,x:+o.x||0,y:+o.y||0,a:+o.a||0,cl:o.cl|0,g:o.g|0,s:o.s|0,tm:o.tm|0,r:o.r?1:0,cos:1})},
+    hurtMe(d,by,k){const m=me();if(m&&d>0)hurt(m,d,'srv-'+by,k)},toast:t=>robMsg(String(t).slice(0,80),3)};
+  function robQuit(){if(window.RobNet)RobNet.leave();robUI.close();robPhone(false);robBigMap(false);if(mode==='online'){const S0=$('sx-vmode');S0.value='sx';S0.dispatchEvent(new Event('change'))}if(robOn){runMode='';rules=Object.assign({},DEF_RULES);setMap(mapI|0)}}
   window.sxRobQuit=robQuit;
   window.sxQuick=m=>{$('sx-mode').value=m;rules.mode=m;if(mode!=='bots'){$('sx-vmode').value='sx';$('sx-vmode').dispatchEvent(new Event('change'))}startBots()};
   opts();setMap(0);ui();requestAnimationFrame(loop);
@@ -6416,5 +6423,6 @@ setTimeout(()=>{const p=J('blk-played',{}),seen=J('blk-seen',{}),nw=[];
     pwOpen('Testing build: testers','<p class="note">Loading…</p>');draw()};
 })();
 </script>
+<script src="robbery-client.js"></script>
 </body>
 </html>
