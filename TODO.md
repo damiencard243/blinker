@@ -19,6 +19,10 @@
 - [x] Named updates in the changelog (robbery.exe … crews.exe, 1.0 = mechs.exe) plus a Coming next box (drugrunning.exe, clans.exe)
 - [x] Bug list (bugs.txt): every item was already fixed on Dec 14; boxes ticked
 - [x] NPC talk menu like BotW (testing build): civilians, clerks, mercs, dealers, fences, arms buyers, luxury dealer and base staff; services open from the menu
+- [ ] mechs.exe Armored Core mechs (testing build)
+  - [x] Movement: thruster skating, Quick Boost (Shift), Assault Boost (hold Shift), flight (Space), EN bar with overheat, plumes, landing shake, sparks, incoming heavy-shot warning
+  - [ ] Four weapon slots, soft lock, impact/stagger
+  - [ ] Mech terminal at the base: parts, weapons, upgrades by level, regular vehicle upgrades
 - [ ] Talk menu for cops (as a cop), guards and the Hideout counter; dialogue trees and quests
 - [ ] Separate robbery.exe from Vapor Frenzy and move it to the robbery-exe repo (made, private, empty); mobile
 - [ ] Real game server on the Ubuntu PC (PM2, cloudflared, ufw)
