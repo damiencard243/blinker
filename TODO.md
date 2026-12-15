@@ -12,7 +12,8 @@
   - [x] Testing build: robbery.exe menus, phone and inventory restyled to the 1.0 look (title font everywhere, vaporwave Win95 windows, pop-open and press animations, click sounds)
   - [ ] Move the menus into the canvas GUI (in-game windows, drag-drop inventory, NPC dialogue menu)
   - [x] Testing build: inventory (I) is now an in-game window drawn in the game: springs open, drag items to sort, click to use or store, quick gun switch
-  - [ ] Still to move in-game: phone apps, shop, base storage, travel map, settings and pause
+  - [x] Testing build: Esc / L open MENU.EXE, an in-game menu with a tile for every robbery.exe screen
+  - [ ] Still to move in-game: phone apps, shop, base storage, travel map, settings, and the screens the menu tiles open
 - [x] Real gunshot sounds per gun type, bullet hits, ricochets, explosions (robbery.exe only)
 - [x] Named updates in the changelog (robbery.exe … crews.exe, 1.0 = mechs.exe) plus a Coming next box (drugrunning.exe, clans.exe)
 - [x] Bug list (bugs.txt): every item was already fixed on Dec 14; boxes ticked
