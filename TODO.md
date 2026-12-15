@@ -14,6 +14,8 @@
 - [x] Real gunshot sounds per gun type, bullet hits, ricochets, explosions (robbery.exe only)
 - [x] Named updates in the changelog (robbery.exe … crews.exe, 1.0 = mechs.exe) plus a Coming next box (drugrunning.exe, clans.exe)
 - [x] Bug list (bugs.txt): every item was already fixed on Dec 14; boxes ticked
+- [x] NPC talk menu like BotW (testing build): civilians, clerks, mercs, dealers, fences, arms buyers, luxury dealer and base staff; services open from the menu
+- [ ] Talk menu for cops (as a cop), guards and the Hideout counter; dialogue trees and quests
 - [ ] Separate robbery.exe from Vapor Frenzy and move it to the robbery-exe repo (made, private, empty); mobile
 - [ ] Real game server on the Ubuntu PC (PM2, cloudflared, ufw)
 - [ ] Rest of todo_list_claude_project.txt and todo_list_robbery.exe.md
