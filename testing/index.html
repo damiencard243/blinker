@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>dclol's blinker counter</title>
+<title>[TEST] dclol's blinker counter</title>
 <meta name="claude:search" content="A blinker and puff counter styled like an old Windows 95 desktop over a vaporwave sunset. Hold the pixel-art cart (with skins), disposable or dab rig to rip it, or set an auto-rip timer, watch it heat up, and get bigger pixel smoke the longer you go. Taskbar pages for rips, stats and a rip log, a shelf of finished carts, a Geek Bar puff counter, a homepage with shortcuts and in-progress chat, account, stream and donation boxes, a Concepts page (stat backup, Bluetooth pairing, chatroom, leaderboard, stream hub, accounts), a Puffco-style dab rig page (Peak Pro and Core) with heat profiles, a session timer, boost and colourway skins, a chiptune music player, a screensaver and settings, plus a pixel-art dancing guy in the corner.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=VT323&family=Press+Start+2P&display=swap" rel="stylesheet">
@@ -25,6 +25,19 @@ input,select{font:16px Tahoma,sans-serif}
 </style>
 </head>
 <body>
+<script>
+/* testing build: keep test play away from live data. Writes to saves / leaderboards / raidable bases become no-ops,
+   and every realtime channel gets a test- prefix so testers only meet testers. Chat, profiles and mod tools work as usual. */
+window.testWrap=function(c){
+  var NO=function(){var p=new Proxy(function(){},{get:function(t,k){if(k==='then')return function(res){res({data:null,error:null})};if(typeof k==='symbol')return undefined;return p},apply:function(){return p}});return p};
+  var RO={saves:1,scores:1,rob_bases:1,rips:1,laps:1,bumps:1},RORPC={rob_mark_raided:1,submit_lap:1,submit_bump:1};
+  var f=c.from.bind(c),r=c.rpc.bind(c),ch=c.channel.bind(c);
+  c.from=function(t){var q=f(t);if(!RO[t])return q;return new Proxy(q,{get:function(o,k){if(k==='insert'||k==='upsert'||k==='update'||k==='delete')return function(){return NO()};var v=o[k];return typeof v==='function'?v.bind(o):v}})};
+  c.rpc=function(n,a,o){return RORPC[n]?NO():r(n,a,o)};
+  c.channel=function(n,o){return ch('test-'+n,o)};
+  return c};
+</script>
+<script>window.TESTBUILD=true;/* robbery.exe testing build: own save, no cloud push, own online rooms, gated to the owner, mods and testers */</script>
 <script>
 /* Lite mode for slow browsers (Kindle Silk, old phones). Plain old JavaScript on purpose so it runs anywhere. */
 (function(){var m=null;try{m=localStorage.getItem('blinker-mode')}catch(e){}
@@ -1065,7 +1078,7 @@ const $=id=>document.getElementById(id);
 const pageId=()=>{const p=document.querySelector('.page.on');return p?p.id:''};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const r1=x=>Math.round(x*10)/10;
-const KEY='blinker-counter-v1';
+const KEY='blinker-counter-test-v1';try{if(!localStorage.getItem(KEY)&&localStorage.getItem('blinker-counter-v1'))localStorage.setItem(KEY,localStorage.getItem('blinker-counter-v1'))}catch(e){}
 const day=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const fmtD=s=>{if(!s)return'';const[y,m,d]=s.split('-');return `${+m}/${+d}/${String(y).slice(2)}`};
 const BGS=['sunset','midnight','tealgrid','mall','win95'];
@@ -1928,7 +1941,7 @@ ampUI();viz();musicUI();setHeat(0);setGeek(0);render();
 const SB_URL='https://lgyblveunloighbxrgkx.supabase.co';
 const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxneWJsdmV1bmxvaWdoYnhyZ2t4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxMzMwODIsImV4cCI6MjExMjcwOTA4Mn0.vX2hZnezRsNTcFS0doniA_s-idFi9so9M6tREayuyYA'; // public anon key: safe in the browser because RLS protects every table
 let sb=null,user=null,profile=null,pushT=0,applying=false,syncMsg='',conflict=null;
-const SM_KEY='blinker-sync';
+const SM_KEY='blinker-sync-test';
 let SM={dirty:false,pulledAt:null};
 try{SM=Object.assign(SM,JSON.parse(localStorage.getItem(SM_KEY))||{})}catch(e){}
 const saveSM=()=>{try{localStorage.setItem(SM_KEY,JSON.stringify(SM))}catch(e){}};
@@ -2003,14 +2016,14 @@ function applyRemote(row){
   SM={dirty:false,pulledAt:row.updated_at};saveSM();syncMsg='Synced from the cloud ✓';acctUI();
 }
 async function push(){
-  if(!user)return;clearTimeout(pushT);
+  if(!user)return;if(window.TESTBUILD){syncMsg='Cloud sync is off in the testing build (your live save is safe).';acctUI();return}clearTimeout(pushT);
   const {data,error}=await sb.from('saves').upsert({user_id:user.id,data:S,updated_at:new Date().toISOString()}).select('updated_at').single();
   if(error){syncMsg='Sync failed: '+error.message+' (will retry)';acctUI();return}
   SM={dirty:false,pulledAt:data.updated_at};saveSM();
   syncMsg='Synced ✓ '+new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});acctUI();
 }
 async function doSync(manual){
-  if(!user)return;
+  if(!user)return;if(window.TESTBUILD){syncMsg='Cloud sync is off in the testing build (your live save is safe).';acctUI();return}
   const {data,error}=await sb.from('saves').select('data,updated_at').eq('user_id',user.id).maybeSingle();
   if(error){syncMsg='Couldn\'t reach the cloud: '+error.message;acctUI();return}
   if(!data){await push();return}                                   // first time: upload this device
@@ -2027,7 +2040,7 @@ async function loadProfile(){
 (async()=>{
   try{
     const lib=await loadSB();
-    sb=lib.createClient(SB_URL,SB_KEY,{auth:{flowType:'pkce',detectSessionInUrl:true,persistSession:true}});
+    sb=lib.createClient(SB_URL,SB_KEY,{auth:{flowType:'pkce',detectSessionInUrl:true,persistSession:true}});if(window.TESTBUILD&&window.testWrap)testWrap(sb);
     sb.auth.onAuthStateChange((ev,session)=>{
       if(ev==='PASSWORD_RECOVERY'){recovering=true;syncMsg='Type your new password below.';setTimeout(()=>{const a=$('hacctwin');if(a)a.scrollIntoView({block:'center'})},400)}
       const was=user&&user.id;user=session?session.user:null;
@@ -6354,5 +6367,54 @@ setTimeout(()=>{const p=J('blk-played',{}),seen=J('blk-seen',{}),nw=[];
  $('vfb-hit').onclick=()=>{try{const S=__S,cost=__cost;if(S.oil<=0)return say('Cart is empty!');record('h',3,cost(3),1);say('Hit logged.');st()}catch(e){}};
  $('vfb-undo').onclick=()=>{try{undo();say('Undone.');st()}catch(e){}};
  $('vfb-lite').onchange=e=>{try{localStorage.setItem('vf-blklite',e.target.checked?'1':'0')}catch(x){}pill()};
- setInterval(pill,1000);pill()})();</script></body>
+ setInterval(pill,1000);pill()})();</script>
+<!-- ===== robbery.exe testing build: banner + access gate (owner, mods, testers.sql testers) ===== -->
+<style>
+#tb-bar{position:fixed;left:50%;top:0;transform:translateX(-50%);z-index:2147483000;background:#ff2fa0;color:#fff;font:bold 11px "Press Start 2P",monospace;padding:4px 10px;border:2px solid #000;border-top:0;box-shadow:2px 2px 0 #000;display:flex;gap:8px;align-items:center}
+#tb-bar button{font:inherit;font-size:9px;padding:2px 6px;cursor:pointer}
+#tb-gate{position:fixed;inset:0;z-index:2147483600;background:radial-gradient(circle at 50% 40%,#3a0a4a,#0a0012 70%);color:#fff;display:flex;align-items:center;justify-content:center;font-family:"Press Start 2P",monospace}
+#tb-gate .w{background:#c0c0c0;color:#000;border:2px solid;border-color:#fff #000 #000 #fff;box-shadow:4px 4px 0 #000;width:min(520px,92vw)}
+#tb-gate .t{background:linear-gradient(90deg,#000080,#ff2fa0);color:#fff;padding:6px 8px;font-size:12px}
+#tb-gate .b{padding:14px;font:13px/1.5 system-ui,sans-serif}
+#tb-gate .b h2{font:14px "Press Start 2P",monospace;margin:0 0 10px;color:#7a0060}
+#tb-gate button{font:12px system-ui,sans-serif;padding:6px 12px;cursor:pointer}
+#tb-gate input{font:13px system-ui,sans-serif;padding:4px;width:60%}
+#tb-gate .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0}
+</style>
+<div id="tb-bar" hidden>TESTING BUILD · NOT LIVE<button id="tb-testers" hidden>TESTERS</button><a href="../" style="color:#fff;font-size:9px">LIVE SITE ↗</a></div>
+<div id="tb-gate"><div class="w"><div class="t">ROBBERY.EXE · TESTING BUILD</div><div class="b" id="tb-body"><h2>Loading…</h2></div></div></div>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},ok=false,checked={},esc=function(x){return String(x).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})};
+  function hasSB(){return typeof sb!=='undefined'&&sb}
+  function who(){return typeof user!=='undefined'&&user?user:null}
+  function isMod(){return typeof MOD!=='undefined'&&MOD&&MOD.me}
+  function body(h){var b=$('tb-body');if(b.dataset.h!==h){b.dataset.h=h;b.innerHTML=h;wire()}}
+  function wire(){var l=$('tb-login');if(l)l.onclick=function(){if(typeof login==='function')login()};var o=$('tb-out');if(o)o.onclick=function(){if(typeof logout==='function')logout()}}
+  function open(){ok=true;$('tb-gate').hidden=true;$('tb-bar').hidden=false;$('tb-testers').hidden=!isMod()}
+  function lock(h){ok=false;$('tb-gate').hidden=false;$('tb-bar').hidden=true;body(h)}
+  var seen={};function tester(id){if(checked[id]===true||checked[id]===false)return checked[id];if(checked[id]!=='p'){checked[id]='p';seen[id]=Date.now();sb.from('testers').select('user_id').eq('user_id',id).maybeSingle().then(function(r){checked[id]=!!(r&&r.data)},function(){checked[id]=false})}return null}
+  function tick(){
+    if(!hasSB()){lock('<h2>Loading…</h2><p>Connecting to accounts. The testing build needs the live site\'s login service.</p>');return}
+    var u=who();
+    if(!u){lock('<h2>Testers only</h2><p>This is the private testing build of robbery.exe. Log in with Discord to check if you\'re on the list (the owner, mods and approved testers).</p><p><small>Tip: if you\'re already logged in on the live site, this page uses the same login.</small></p><div class="row"><button id="tb-login">Log in with Discord</button><a href="../">Back to the live site</a></div>');return}
+    var t=tester(u.id),modsIn=typeof MOD!=='undefined'&&MOD&&MOD.ownerId;
+    if(isMod()||t===true){if(!ok)open();$('tb-testers').hidden=!isMod();return}
+    if(t===null||!modsIn&&Date.now()-(seen[u.id]||0)<8000){lock('<h2>Checking…</h2><p>Looking you up on the tester list.</p>');return}
+    lock('<h2>Not on the tester list</h2><p>You\'re logged in, but this account isn\'t a tester yet. Ask dclol or a mod to add you.</p><div class="row"><button id="tb-out">Log out</button><a href="../">Back to the live site</a></div>')}
+  setInterval(tick,1000);setTimeout(tick,50);
+  /* mods: add / remove testers */
+  $('tb-testers').onclick=async function(){if(!isMod()||typeof pwOpen!=='function')return;
+    var draw=async function(){var r=await sb.from('testers').select('user_id,added_at').order('added_at');
+      if(r.error){pwMsg('<p>Run <b>testers.sql</b> in Supabase first ('+esc(r.error.message)+').</p>');return}
+      var rows=await Promise.all((r.data||[]).map(async function(t){var p=await sb.rpc('public_profile',{uid:t.user_id});return '<div class="row"><b>'+esc(p&&p.data?p.data.name:'?')+'</b><button data-untest="'+t.user_id+'">Remove</button></div>'}));
+      pwMsg('<p class="note">Testers can open the testing build. The owner and mods always can.</p>'+(rows.join('')||'<p>No testers yet.</p>')+'<div class="row"><input id="tb-find" placeholder="Discord name"><button id="tb-search">Find</button></div><div id="tb-res"></div>');
+      document.querySelectorAll('[data-untest]').forEach(function(b){b.onclick=async function(){await sb.from('testers').delete().eq('user_id',b.dataset.untest);checked={};draw()}});
+      $('tb-search').onclick=async function(){var q=$('tb-find').value.trim();if(!q)return;var f=await sb.rpc('find_profiles',{q:q});
+        $('tb-res').innerHTML=f.error?esc(f.error.message):((f.data||[]).map(function(p){return '<div class="row"><b>'+esc(p.name)+'</b><button data-mktest="'+p.id+'">Add tester</button></div>'}).join('')||'Nobody found.');
+        document.querySelectorAll('[data-mktest]').forEach(function(b){b.onclick=async function(){var e=await sb.from('testers').insert({user_id:b.dataset.mktest});if(e.error)$('tb-res').textContent=e.error.message;else{checked={};draw()}}})}};
+    pwOpen('Testing build: testers','<p class="note">Loading…</p>');draw()};
+})();
+</script>
+</body>
 </html>
