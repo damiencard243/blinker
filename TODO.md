@@ -7,9 +7,9 @@
 - [x] Menu quick travel starts the game like Play solo does (check in a browser)
 - [x] Every city map exported to vapor-city-map.json (tools/export-vapor-city-map.mjs)
 - [x] Dedicated-server client: server address, prediction with corrections, smooth remote players, offline fallback to bots (testing/robbery-client.js, PROTOCOL.md, dev-server/)
-- [ ] Decide: is this release 0.2 or 1.0 (early alpha)?
+- [x] Release name: 1.0 early alpha (testing build labels updated)
 - [ ] UI and graphics overhaul (preview first)
-- [ ] Separate robbery.exe from Vapor Frenzy; standalone repo; mobile
+- [ ] Separate robbery.exe from Vapor Frenzy and move it to the robbery-exe repo (made, private, empty); mobile
 - [ ] Real game server on the Ubuntu PC (PM2, cloudflared, ufw)
 - [ ] Rest of todo_list_claude_project.txt and todo_list_robbery.exe.md
 
