@@ -1,5 +1,5 @@
 -- robbery.exe logs: players' games send their logs here, only the site owner can read them.
--- Run once, after online.sql (uses is_owner()). Safe to run again. Adds two tables and two functions,
+-- Run once, after online.sql (uses is_owner()). Safe to run again. Adds three tables and two functions,
 -- and changes nothing that is already there.
 --
 -- Who can do what:
