@@ -1981,10 +1981,10 @@ function acctUI(){
     html+=`<p><b>Two different saves found.</b><br>Cloud: ${esc(summary(conflict.data))}<br>This device: ${esc(summary(S))}</p>
       <div class="row"><button id="ac-cloud">Keep cloud save</button><button id="ac-local">Keep this device</button></div>`;
   }else html+=`<p class="note">${esc(syncMsg)}</p><div class="row"><button id="ac-sync">Sync now</button><button id="ac-out">Log out</button></div>
-    <div class="row"><button id="ac-prof">My profile</button><button id="ac-edit">Edit profile</button>${MOD.me?'<button id="ac-mod">Mod panel</button>':''}</div>${isEmail()?'<div class="row"><button id="ac-cpw">Change password</button></div>':''}`;
+    <div class="row"><button id="ac-prof">My profile</button><button id="ac-edit">Edit profile</button>${MOD.me?'<button id="ac-mod">Mod panel</button>':''}${MOD.owner?'<button id="ac-logs">Game logs</button>':''}</div>${isEmail()?'<div class="row"><button id="ac-cpw">Change password</button></div>':''}`;
   box.innerHTML=html+'</div>';
   if(conflict){$('ac-cloud').onclick=()=>{applyRemote(conflict);conflict=null;acctUI()};$('ac-local').onclick=()=>{conflict=null;push()}}
-  else{$('ac-sync').onclick=()=>doSync(true);$('ac-out').onclick=logout;$('ac-prof').onclick=()=>showProfile(user.id);$('ac-edit').onclick=editProfile;if($('ac-mod'))$('ac-mod').onclick=modPanel;if($('ac-cpw'))$('ac-cpw').onclick=()=>{recovering=true;syncMsg='';acctUI()}}
+  else{$('ac-sync').onclick=()=>doSync(true);$('ac-out').onclick=logout;$('ac-prof').onclick=()=>showProfile(user.id);$('ac-edit').onclick=editProfile;if($('ac-mod'))$('ac-mod').onclick=modPanel;if($('ac-logs'))$('ac-logs').onclick=()=>{location.href='logs/'};if($('ac-cpw'))$('ac-cpw').onclick=()=>{recovering=true;syncMsg='';acctUI()}}
 }
 function loadSB(){return new Promise((res,rej)=>{if(window.supabase)return res(window.supabase);const s=document.createElement('script');
   s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';s.onload=()=>res(window.supabase);s.onerror=rej;document.head.append(s)})}

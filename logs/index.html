@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<!-- Everything in a log was written on somebody else's device. Nothing on this page may run, load or go
+     anywhere but these places, whatever a log says; logs.js only ever puts them on the page as plain text. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://lgyblveunloighbxrgkx.supabase.co; base-uri 'none'; form-action 'none'">
+<title>LOGS.EXE</title>
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link href="logs.css" rel="stylesheet">
+</head>
+<body>
+<div class="sky" aria-hidden="true"></div>
+<main class="win" id="app">
+  <div class="bar"><span>LOGS.EXE: robbery.exe</span><a class="tb" href="../" title="Back to the website" aria-label="Back to the website">×</a></div>
+  <div class="gate" id="gate"><p id="gate-text">Checking who you are…</p><p id="gate-more" hidden><a class="btn" href="../">Open the website</a></p></div>
+  <div id="desk" hidden>
+    <div class="facts" id="facts"></div>
+    <div class="tools">
+      <div class="seg" role="group" aria-label="Which plays"><button data-kind="bad" class="on">Crashes</button><button data-kind="all">All logs</button></div>
+      <div class="seg" role="group" aria-label="Which device"><button data-plat="" class="on">All</button><button data-plat="pc">PC</button><button data-plat="phone">Phone</button></div>
+      <label>Version <select id="ver"><option value="">All</option></select></label>
+      <label class="tick"><input type="checkbox" id="fixed"> Show fixed</label>
+      <input type="search" id="find" placeholder="Search, or a log's number" aria-label="Search">
+      <button id="again">Refresh</button>
+    </div>
+    <div class="cols">
+      <section class="in list" id="groups" aria-label="Crashes, the same ones together"></section>
+      <section class="in one" id="one" aria-label="The picked one"></section>
+    </div>
+    <p class="say" id="say" role="status"></p>
+  </div>
+</main>
+<!-- supabase-js 2.121.0 (MIT), kept here so no other site can change what runs on this page -->
+<script src="supabase-2.121.0.js"></script>
+<script src="logs.js"></script>
+</body>
+</html>
