@@ -10,7 +10,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://lgyblveunloighbxrgkx.supabase.co; base-uri 'none'; form-action 'none'">
 <title>LOGS.EXE</title>
 <link href="https://fonts.googleapis.com/css2?family=VT323&family=Press+Start+2P&display=swap" rel="stylesheet">
-<link href="logs.css" rel="stylesheet">
+<link href="logs.css?v=2" rel="stylesheet">
 </head>
 <body>
 <div class="sky" aria-hidden="true"></div>
@@ -23,7 +23,7 @@
       <div class="seg" role="group" aria-label="Which plays"><button data-kind="bad" class="on">Crashes</button><button data-kind="all">All logs</button></div>
       <div class="seg" role="group" aria-label="Which device"><button data-plat="" class="on">All</button><button data-plat="pc">PC</button><button data-plat="phone">Phone</button></div>
       <label>Version <select id="ver"><option value="">All</option></select></label>
-      <label class="tick"><input type="checkbox" id="fixed"> Show fixed</label>
+      <label class="tick"><input type="checkbox" id="fixed"> Hide fixed</label>
       <input type="search" id="find" placeholder="Search, or a log's number" aria-label="Search">
       <button id="again">Refresh</button>
     </div>
@@ -36,6 +36,6 @@
 </main>
 <!-- supabase-js 2.121.0 (MIT), kept here so no other site can change what runs on this page -->
 <script src="supabase-2.121.0.js"></script>
-<script src="logs.js"></script>
+<script src="logs.js?v=2"></script>
 </body>
 </html>
