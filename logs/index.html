@@ -10,7 +10,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://lgyblveunloighbxrgkx.supabase.co; base-uri 'none'; form-action 'none'">
 <title>LOGS.EXE</title>
 <link href="https://fonts.googleapis.com/css2?family=VT323&family=Press+Start+2P&display=swap" rel="stylesheet">
-<link href="logs.css?v=3" rel="stylesheet">
+<link href="logs.css?v=4" rel="stylesheet">
 </head>
 <body>
 <div class="sky" aria-hidden="true"></div>
@@ -18,17 +18,17 @@
   <div class="bar"><span>LOGS.EXE: robbery.exe</span><a class="tb" href="../" title="Back to the website" aria-label="Back to the website">×</a></div>
   <div class="gate" id="gate"><p id="gate-text">Checking who you are…</p><p id="gate-more" hidden><a class="btn" href="../">Open the website</a></p></div>
   <div id="desk" hidden>
-    <div class="facts" id="facts"></div>
+    <div class="marks" id="marks" role="group" aria-label="Which logs"></div>
+    <p class="facts" id="facts"></p>
+    <div class="all" id="all" hidden></div>
     <div class="tools">
-      <div class="seg" role="group" aria-label="Which plays"><button data-kind="bad" class="on">Crashes</button><button data-kind="all">All logs</button></div>
       <div class="seg" role="group" aria-label="Which device"><button data-plat="" class="on">All</button><button data-plat="pc">PC</button><button data-plat="phone">Phone</button></div>
       <label>Version <select id="ver"><option value="">All</option></select></label>
-      <label class="tick"><input type="checkbox" id="fixed"> Hide fixed</label>
       <input type="search" id="find" placeholder="Search, or a log's number" aria-label="Search">
       <button id="again">Refresh</button>
     </div>
     <div class="cols">
-      <section class="in list" id="groups" aria-label="Crashes, the same ones together"></section>
+      <section class="in list" id="groups" aria-label="Logs, the same ones together"></section>
       <section class="in one" id="one" aria-label="The picked one"></section>
     </div>
     <p class="say" id="say" role="status"></p>
@@ -36,6 +36,6 @@
 </main>
 <!-- supabase-js 2.121.0 (MIT), kept here so no other site can change what runs on this page -->
 <script src="supabase-2.121.0.js"></script>
-<script src="logs.js?v=3"></script>
+<script src="logs.js?v=4"></script>
 </body>
 </html>
