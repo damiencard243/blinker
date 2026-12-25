@@ -222,7 +222,8 @@ function picked() {
 function grouped(rows) {
   const cause = new Map(), by = new Map();              // Claude found two to be one crash: they're one here too
   for (const r of S.rows) { const c = str(card(r).cause); if (c) cause.set(r.sig, 'cause:' + c); }
-  const key = (r) => cause.get(r.sig) || (bug(r) ? `bug:${r.id}` : r.sig);      // (every bug report is its own, until Claude finds two the same)
+  // plays that went well are one row a version (the game sends one each time it's closed)
+  const key = (r) => cause.get(r.sig) || (bug(r) ? `bug:${r.id}` : !r.note && own(r)[0] === 'good' ? `ok:${r.version}` : r.sig);      // (every bug report is its own, until Claude finds two the same)
   for (const r of rows) { const g = by.get(key(r)) || { sig: key(r), rows: [], all: [] }; g.rows.push(r); by.set(g.sig, g); }
   for (const r of S.rows) by.get(key(r))?.all.push(r);
   for (const g of by.values()) { g.k = known(g.all); g.m = marked(g.k, g.all); }
