@@ -15,17 +15,18 @@ const bad = (r) => r.ended === 'crash' || r.ended === 'start';
 const nice = (s) => (s || '').replace(/^(NOW|START): /, '');
 
 /* ---- what's written beside a log. The note column holds a small card: {me: the owner's note, asked: when it
-   was pushed to Claude, title and claude: Claude's own words, looked: when, fixed_in: the build, cause: one
+   was pushed to Claude, title and claude: Claude's own words, looked: when, trying: the build a fix is being
+   tried in, fixed_in: the build where it held, cause: one
    word for crashes that turned out to be the same}. An older plain note counts as the owner's. Only the
    owner and Claude can write it, never a game. */
 const card = (r) => { if (!(r.note || '').startsWith('{')) return { me: r.note || '' }; try { const j = JSON.parse(r.note); return j && typeof j === 'object' ? j : { me: '' }; } catch { return { me: r.note }; } };
 const str = (x) => (typeof x === 'string' ? x : '');
 /* What is known about a crash: the newest words of Claude's in its group, and whether it's waiting for Claude. */
 function known(rows) {
-  const k = { claude: '', title: '', looked: '', asked: '', me: '', fixed_in: '' };
+  const k = { claude: '', title: '', looked: '', asked: '', me: '', trying: '', fixed_in: '' };
   for (const r of rows) {
     const c = card(r);
-    if (str(c.claude) && str(c.looked) >= k.looked) Object.assign(k, { claude: c.claude, title: str(c.title), looked: str(c.looked), fixed_in: r.state === 'fixed' ? str(c.fixed_in) : '' });
+    if (str(c.claude) && str(c.looked) >= k.looked) Object.assign(k, { claude: c.claude, title: str(c.title), looked: str(c.looked), trying: str(c.trying), fixed_in: r.state === 'fixed' ? str(c.fixed_in) : '' });
     if (str(c.asked) > k.asked) Object.assign(k, { asked: c.asked, me: str(c.me) });
     if (!k.me) k.me = str(c.me);
   }
@@ -162,7 +163,7 @@ function draw() {
 }
 
 /* Where a crash stands: [colour, words]. */
-const stage = (k) => (k.waiting ? ['asked', 'PUSHED TO CLAUDE'] : k.fixed ? ['fixed', k.fixed_in ? `FIXED IN ${k.fixed_in}` : 'FIXED'] : k.looked ? ['looked', 'LOOKED AT'] : ['new', 'NEW']);
+const stage = (k) => (k.waiting ? ['asked', 'PUSHED TO CLAUDE'] : k.fixed ? ['fixed', k.fixed_in ? `FIXED IN ${k.fixed_in}` : 'FIXED'] : k.looked ? ['looked', k.trying ? `LOOKED AT, FIX IN ${k.trying}` : 'LOOKED AT'] : ['new', 'NEW']);
 /* On a phone the picked one is under the list: go to it. */
 const show = () => { if (matchMedia('(max-width: 820px)').matches) $('one').scrollIntoView({ block: 'start' }); };
 
@@ -173,7 +174,7 @@ function wrong(r, g) {
   if (!k.claude && !S.bodies.has(r.id)) body(r).then((t) => { words.textContent = plainly(r, t); });
   const line = el('p', 'known'), dev = new Set(g.rows.map((x) => x.device_id)).size;
   line.append(el('b', 'st-' + stage(k)[0], stage(k)[1]), ` ${g.rows.length === 1 ? 'Seen once so far.' : `Seen ${g.rows.length} times on ${plural(dev, 'device')}.`} ` + (k.waiting ? `Pushed ${when(k.asked)}.` : k.fixed ? (k.fixed_in ? 'Older builds can still send it.' : 'If it comes back, the new log shows up here.')
-    : k.looked ? "Claude knows about it, and it isn't fixed yet." : 'Push it to have Claude look at it.'));
+    : k.looked ? (k.trying ? "The fix is out but not proven yet. If the crash stays away there, it's fixed." : "Claude knows about it, and it isn't fixed yet.") : 'Push it to have Claude look at it.'));
   box.append(line);
   const note = el('textarea'); note.value = k.me; note.maxLength = 500; note.placeholder = 'A short note for Claude, if you like'; note.setAttribute('aria-label', 'Note for Claude');
   const row = el('div', 'row');
