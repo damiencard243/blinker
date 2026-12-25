@@ -5,9 +5,9 @@
 const URL_ = 'https://lgyblveunloighbxrgkx.supabase.co', KEY = 'sb_publishable_mhw9B3wQxKy4HE8Tokncpw_hzwnz2yZ'; // public by design
 const $ = (id) => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
-const COLS = 'id,code,at,played_at,device_id,version,plat,device,os,gpu,renderer,ended,exit_code,last_step,error,secs,by_hand,sig,state,note';
+const COLS = 'quiet,id,code,at,played_at,device_id,version,plat,device,os,gpu,renderer,ended,exit_code,last_step,error,secs,by_hand,sig,state,note';
 const HOW = { crash: 'Closed by itself', start: 'Never got going', closed: 'Closed normally', away: 'Put away', now: 'Sent while playing' };
-const S = { rows: [], mark: 'fix', plat: '', ver: '', find: '', sig: '', id: 0, more: false, bodies: new Map(), flags: null };
+const S = { rows: [], mark: 'fix', plat: '', ver: '', find: '', sig: '', id: 0, more: false, unread: 0, bodies: new Map(), flags: null };
 let sb = null;
 
 const phone = (r) => /android|ios/i.test(r.plat);
@@ -63,6 +63,7 @@ function own(r) {                                      // what one log says by i
     if (NO_WORD.includes(x) && !r.error) return ['sure', `It stopped without closing and nothing says why. It can be a crash, or the ${phone(r) ? 'phone' : 'PC'} was switched off.`];
     return ['fix', 'The game crashed.'];
   }
+  if (r.quiet) return ['good', 'It closed normally, and the game found nothing wrong in it.'];      // (LogKeep.found looks for the same things)
   if (!S.flags) return ['sure', "The page couldn't read this log just now. Press Refresh."];
   if (S.flags.crash.has(r.id)) return ['fix', 'It was put away, and then it crashed.'];
   if (S.flags.script.has(r.id) || r.error) return ['fix', "It closed normally, but there's a mistake in the game's code in its log."];
@@ -184,12 +185,20 @@ async function start() {
 async function load() {
   say('Loading…');
   const rows = [];
-  for (let from = 0; from < 3000; from += 1000) {
-    const { data, error } = await sb.from('game_logs').select(COLS).order('at', { ascending: false }).range(from, from + 999);
+  for (let from = 0; from < 3000; from += 1000) {          // everything but the short logs of plays that went well
+    const { data, error } = await sb.from('game_logs').select(COLS).eq('quiet', false).order('at', { ascending: false }).range(from, from + 999);
     if (error) { say(`Couldn't load the logs: ${error.message}`); return; }
     rows.push(...data);
     if (data.length < 1000) break;
   }
+  // those can be thousands: the newest, any with a note, and how many there are
+  const [well, noted] = await Promise.all([sb.from('game_logs').select(COLS, { count: 'exact' }).eq('quiet', true).order('at', { ascending: false }).limit(300),
+    sb.from('game_logs').select(COLS).eq('quiet', true).neq('note', '').order('at', { ascending: false }).limit(300)]);
+  if (well.error || noted.error) { say(`Couldn't load the logs: ${(well.error || noted.error).message}`); return; }
+  S.unread = Math.max(0, (well.count ?? well.data.length) - well.data.length);
+  const have = new Set(well.data.map((r) => r.id));
+  rows.push(...well.data, ...noted.data.filter((r) => !have.has(r.id)));
+  rows.sort((a, b) => new Date(b.at) - new Date(a.at));
   S.rows = rows;
   S.flags = await look();
   const v = $('ver'); v.replaceChildren(new Option('All', ''), ...versions(rows).map((x) => new Option(x, x))); v.value = S.ver;
@@ -201,9 +210,9 @@ async function load() {
    closed normally, which have a script error, a crash after they were put away, or four times and more
    under 15 pictures a second. */
 async function look() {
-  if (!S.rows.some((r) => !bad(r))) return { whole: new Set(), crash: new Set(), script: new Set(), slow: new Set() };
+  if (!S.rows.some((r) => !bad(r) && !r.quiet)) return { whole: new Set(), crash: new Set(), script: new Set(), slow: new Set() };
   const ask = async (op, val) => {
-    const { data, error } = await sb.from('game_logs').select('id').in('ended', ['closed', 'away', 'now']).filter('body', op, val).limit(1000);
+    const { data, error } = await sb.from('game_logs').select('id').eq('quiet', false).in('ended', ['closed', 'away', 'now']).filter('body', op, val).limit(1000);
     if (error) throw error;
     return new Set(data.map((r) => r.id));
   };
@@ -240,7 +249,7 @@ function draw() {
     b.onclick = () => { S.mark = m; S.find = ''; $('find').value = ''; draw(); };
     return b;
   }));
-  $('facts').textContent = `${plural(crashes.length, 'crash')} this week on ${plural(new Set(crashes.map((r) => r.device_id)).size, 'device')}. ${plural(S.rows.length, 'log')} kept, the same ones together.`;
+  $('facts').textContent = `${plural(crashes.length, 'crash')} this week on ${plural(new Set(crashes.map((r) => r.device_id)).size, 'device')}. ${plural(S.rows.length + S.unread, 'log')} kept, the same ones together.${S.unread ? ` ${S.unread} older ones where all went well aren't listed.` : ''}`;
   pushAll(many('fix'));
   const groups = S.find.trim() ? all : many(S.mark);     // a search looks through all of them
   if (!groups.some((g) => g.sig === S.sig)) { S.sig = groups[0]?.sig || ''; S.id = 0; }

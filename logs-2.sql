@@ -1,5 +1,5 @@
 -- logs-2.sql: room for the short logs of plays where nothing went wrong (SEND LOGS: ALWAYS).
--- NOT LIVE. Run once in the blinker project, after the owner's yes; logs.sql stays as it was before it.
+-- Live since Dec 24, 2026, on the owner's yes. Run after logs.sql.
 -- Quiet logs are kept 14 days, up to 40,000 of them and 5,000 a day (about 2.2 KB each: 90 MB when full), apart from
 -- the 1,500 and 1,000 a day of crashes, bug reports and logs sent by hand, which stay as they are. Who can read what doesn't change.
 alter table public.game_logs add column if not exists quiet boolean not null default false;
